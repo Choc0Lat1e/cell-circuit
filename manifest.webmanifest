@@ -1,7 +1,7 @@
 {
- "name": "세포 회로",
- "short_name": "세포 회로",
- "description": "세포호흡과 광합성 회로 학습",
+ "name": "CIRCUIT",
+ "short_name": "CIRCUIT",
+ "description": "생명과학 회로와 코돈표 학습",
  "lang": "ko",
  "start_url": "./",
  "scope": "./",
