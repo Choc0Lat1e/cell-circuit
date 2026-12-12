@@ -4130,9 +4130,8 @@ function renderNav() {
   $$('[data-unit]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.unit === state.unit)));
   const br = $('.brand'); if (br) { br.setAttribute('href', '#' + UNITS[state.unit][2]); $('span', br).textContent = UNITS[state.unit][1]; }
 }
-function pager(B) {
-  const i = ORDER.indexOf(B.id); const p = ORDER[i - 1], n = ORDER[i + 1];
-  return `<nav class="pager" aria-label="앞뒤 화면">${p ? `<a href="#${p}"><small>이전</small>${BOARDS[p].nav}</a>` : '<span></span>'}${n ? `<a href="#${n}"><small>다음</small>${BOARDS[n].nav}</a>` : ''}</nav>`;
+function pager(B) {   /* 아래 이전 · 다음 링크는 뺐다(옆 목록으로 이동) */
+  return '';
 }
 state.full = state.full || {};   // 판마다 '상세'를 켰는지
 /* 상세일 때 고를 수 있는 경로가 따로 있으면(fullVariants) 그것을, 없으면 기본 경로를 쓴다 */
