@@ -3952,7 +3952,7 @@ function aaInfo(k) {
 <p>코돈 <b>${cs.length}개</b>: ${cs.map(c => `<code>${c}</code>`).join(' ')}</p>${NOTE_AA[k] ? `<p class="dim">${rich(NOTE_AA[k])}</p>` : ''}</div>`;
 }
 BOARDS.codon = {
-  id: 'codon', nav: '코돈표', title: '코돈표', group: '유전자의 발현', custom: true,
+  id: 'codon', nav: '코돈표', title: '코돈표', group: 'DNA', custom: true,
   lead: 'mRNA의 코돈 64개와 아미노산. 첫째 염기는 줄, 둘째 염기는 칸, 셋째 염기는 칸 안의 줄이다. 아미노산을 누르면 그 아미노산의 코돈이 모두 표시된다.',
   render() {
     const blank = state.mode === 'blank', sel = state.cdsel;
@@ -3975,7 +3975,7 @@ function miniMap(fn, label) {
 }
 const box4 = (a, b) => BASES.every(c => aaOf(a + b + c) === aaOf(a + b + 'U'));
 BOARDS.codonrule = {
-  id: 'codonrule', nav: '외우는 법', title: '코돈표 외우는 법', group: '유전자의 발현', custom: true,
+  id: 'codonrule', nav: '외우는 법', title: '코돈표 외우는 법', group: 'DNA', custom: true,
   lead: '64칸을 통째로 외우지 말고 규칙부터 잡는다. 시작 · 종결 → 코돈 수 → 셋째 자리 규칙 순서로 줄여 나간다.',
   render() {
     const sec = (n, t, body, cls = '') => `<section class="cr${cls}"><div class="cr-h"><span class="cr-n">${n}</span><h2>${t}</h2></div>${body}</section>`;
@@ -4073,7 +4073,7 @@ ${q.done ? `<p class="cq-exp">${aaFull(q.aa)}의 코돈 ${codonsOf(q.aa).length}
   return `${stats}<div class="cq-card">${strandHTML(q)}${dna && !q.done ? `<button type="button" class="btn sm" data-cqm-show>${q.showM ? 'mRNA 숨기기' : 'mRNA로 바꿔 보기'}</button>` : ''}${ask}${chain}${fin}${next}</div>`;
 }
 BOARDS.codonquiz = {
-  id: 'codonquiz', nav: '연습 문제', title: '코돈 연습 문제', group: '유전자의 발현', custom: true,
+  id: 'codonquiz', nav: '연습 문제', title: '코돈 연습 문제', group: 'DNA', custom: true,
   lead: '문제는 매번 새로 만들어진다. 코돈과 아미노산을 짝짓고, mRNA나 DNA 주형 가닥을 직접 번역해 본다.',
   render() {
     if (!cdq || cdq.m !== state.cqm) cdq = newQ();
@@ -4350,7 +4350,7 @@ const gBox = (x, y, w, h, cls, s) => `<rect class="gbox ${cls || ''}" x="${x}" y
 
 /* ---------- Ⅰ-1 사람의 유전 ---------- */
 BOARDS.inherit = {
-  id: 'inherit', nav: '사람의 유전', title: '사람의 유전 방식', group: '유전자와 유전물질',
+  id: 'inherit', nav: '사람의 유전', title: '사람의 유전 방식', group: '유전',
   lead: '형질을 결정하는 *유전자의 수*와 유전자가 있는 *염색체*, 두 기준으로 나눈다.',
   build() {
     const d = Dia(400, 452);
@@ -4401,7 +4401,7 @@ BOARDS.inherit = {
 
 /* ---------- Ⅰ-2 사람의 유전병 ---------- */
 BOARDS.disease = {
-  id: 'disease', nav: '사람의 유전병', title: '사람의 유전병', group: '유전자와 유전물질',
+  id: 'disease', nav: '사람의 유전병', title: '사람의 유전병', group: '유전',
   lead: '염색체나 유전자에 *돌연변이*가 생겨 나타난다. 원인이 염색체인지 유전자인지로 먼저 나눈다.',
   variants: [{ id: 'kind', label: '원인별 분류' }, { id: 'nd', label: '염색체비분리' }],
   build({ v }) {
@@ -4487,7 +4487,7 @@ function ndBuild() {
 
 /* ---------- Ⅰ-3 DNA가 유전물질인 증거 ---------- */
 BOARDS.evidence = {
-  id: 'evidence', nav: '유전물질의 증거', title: 'DNA가 유전물질인 증거', group: '유전자와 유전물질',
+  id: 'evidence', nav: '유전물질의 증거', title: 'DNA가 유전물질인 증거', group: 'DNA',
   lead: '그리피스 → 에이버리 → 허시와 체이스. 형질전환을 일으키는 물질과 세균 안으로 들어가는 물질이 *DNA*였다.',
   variants: [{ id: 'griffith', label: '그리피스' }, { id: 'avery', label: '에이버리' }, { id: 'hershey', label: '허시와 체이스' }],
   build({ v }) {
@@ -4595,7 +4595,7 @@ function hersheyBuild() {
 
 /* ---------- Ⅰ-3 DNA의 구조 ---------- */
 BOARDS.dnastruct = {
-  id: 'dnastruct', nav: 'DNA의 구조', title: 'DNA의 구조', group: '유전자와 유전물질',
+  id: 'dnastruct', nav: 'DNA의 구조', title: 'DNA의 구조', group: 'DNA',
   lead: '뉴클레오타이드가 이어진 두 가닥이 *반대 방향*으로 마주 보며 꼬인 이중나선. 염기는 안쪽에서 *상보적*으로 결합한다.',
   build() {
     const d = Dia(400, 430);
@@ -4639,7 +4639,7 @@ BOARDS.dnastruct = {
 
 /* ---------- Ⅰ-3 원핵세포와 진핵세포의 유전체 ---------- */
 BOARDS.genome = {
-  id: 'genome', nav: '원핵 · 진핵 유전체', title: '원핵세포와 진핵세포의 유전체', group: '유전자와 유전물질',
+  id: 'genome', nav: '원핵 · 진핵 유전체', title: '원핵세포와 진핵세포의 유전체', group: 'DNA',
   lead: '한 생명체의 유전정보가 저장된 DNA 전체가 *유전체*, 그중 특정 유전정보를 가진 염기서열이 *유전자*다.',
   build() {
     const d = Dia(400, 440);
@@ -4682,7 +4682,7 @@ BOARDS.genome = {
 
 /* ---------- Ⅰ-3 DNA의 복제 ---------- */
 BOARDS.replication = {
-  id: 'replication', nav: 'DNA 복제', title: 'DNA의 복제', group: '유전자와 유전물질',
+  id: 'replication', nav: 'DNA 복제', title: 'DNA의 복제', group: 'DNA',
   lead: '기존 두 가닥이 각각 주형이 되어 새 가닥과 짝을 이루는 *반보존적 복제*. 새 가닥은 *5′ → 3′* 방향으로만 길어진다.',
   variants: [{ id: 'model', label: '복제 모델 · 메셀슨과 스탈' }, { id: 'fork', label: '복제 과정' }],
   build({ v }) {
@@ -4772,7 +4772,7 @@ function forkBuild() {
 
 /* ---------- Ⅱ-1 유전자와 단백질 ---------- */
 BOARDS.onegene = {
-  id: 'onegene', nav: '1유전자 1효소설', title: '유전자와 단백질 · 비들과 테이텀', group: '유전자의 발현',
+  id: 'onegene', nav: '1유전자 1효소설', title: '유전자와 단백질 · 비들과 테이텀', group: 'DNA',
   lead: '붉은빵곰팡이 영양요구주로 *유전자 하나가 효소 하나*의 합성에 관여함을 밝혔다.',
   build() {
     const d = Dia(400, 500);
@@ -4815,7 +4815,7 @@ BOARDS.onegene = {
 
 /* ---------- Ⅱ-1 센트럴도그마와 전사 ---------- */
 BOARDS.transcription = {
-  id: 'transcription', nav: '센트럴도그마 · 전사', title: '센트럴도그마와 전사', group: '유전자의 발현',
+  id: 'transcription', nav: '센트럴도그마 · 전사', title: '센트럴도그마와 전사', group: 'DNA',
   lead: 'DNA의 유전정보는 *전사*로 mRNA에, *번역*으로 폴리펩타이드에 전달된다. 이 흐름이 *센트럴도그마*다.',
   build() {
     const d = Dia(400, 470);
@@ -4861,7 +4861,7 @@ BOARDS.transcription = {
 
 /* ---------- Ⅱ-1 번역 ---------- */
 BOARDS.translation = {
-  id: 'translation', nav: '번역', title: '번역 · 단백질합성', group: '유전자의 발현',
+  id: 'translation', nav: '번역', title: '번역 · 단백질합성', group: 'DNA',
   lead: 'mRNA의 *코돈*에 맞는 아미노산을 *tRNA*가 운반하고, *라이보솜*이 mRNA를 5′ → 3′로 읽으며 이어 붙인다.',
   build() {
     const d = Dia(400, 470);
@@ -4909,7 +4909,7 @@ BOARDS.translation = {
 
 /* ---------- Ⅱ-2 원핵생물: 젖당오페론 ---------- */
 BOARDS.operon = {
-  id: 'operon', nav: '젖당오페론', title: '원핵생물의 유전자발현 조절 · 젖당오페론', group: '유전자의 발현',
+  id: 'operon', nav: '젖당오페론', title: '원핵생물의 유전자발현 조절 · 젖당오페론', group: 'DNA',
   lead: '프로모터 하나로 함께 조절되는 유전자 집단이 *오페론*. 원핵생물은 주로 *전사 단계*에서 조절한다.',
   variants: [{ id: 'off', label: '젖당이 없을 때' }, { id: 'on', label: '젖당이 있을 때' }],
   build({ v }) {
@@ -4969,7 +4969,7 @@ BOARDS.operon = {
 
 /* ---------- Ⅱ-2 진핵생물의 유전자발현 조절 ---------- */
 BOARDS.eukreg = {
-  id: 'eukreg', nav: '진핵생물의 조절', title: '진핵생물의 유전자발현 조절', group: '유전자의 발현',
+  id: 'eukreg', nav: '진핵생물의 조절', title: '진핵생물의 유전자발현 조절', group: 'DNA',
   lead: '진핵생물은 DNA 응축을 푸는 단계부터 단백질 변형까지 *모든 단계*에서 조절한다. 전사는 *전사인자*가 조절한다.',
   variants: [{ id: 'stage', label: '조절 단계' }, { id: 'tf', label: '전사 개시' }],
   build({ v }) {
@@ -5038,7 +5038,7 @@ function tfBuild() {
 
 /* ---------- Ⅱ-2 발생과 세포분화 ---------- */
 BOARDS.develop = {
-  id: 'develop', nav: '발생 · 세포분화', title: '발생과 세포분화에서의 유전자발현 조절', group: '유전자의 발현',
+  id: 'develop', nav: '발생 · 세포분화', title: '발생과 세포분화에서의 유전자발현 조절', group: 'DNA',
   lead: '모든 세포는 *유전체가 같다*. 어떤 유전자를 발현하느냐가 달라 세포가 분화한다.',
   variants: [{ id: 'diff', label: '세포분화 · 핵심조절유전자' }, { id: 'hox', label: '호미오유전자' }],
   build({ v }) {
@@ -5257,11 +5257,11 @@ function skBoard(id, nav, title, group, topics, lead) {
     },
   };
 }
-skBoard('skped', '가계도 스킬', '가계도 분석 스킬', '유전자와 유전물질', ['ped'], '우열 → 상염색체/X → 유전자형 순서로 좁힌다. 돌연변이가 없다는 가정.');
-skBoard('skpoly', '다유전자 · 복대립 스킬', '다유전자유전 · 복대립유전 스킬', '유전자와 유전물질', ['poly', 'abo'], '대문자 수와 "차이"로 가짓수와 확률을 바로 낸다. ABO식 혈액형은 직계 관계부터 본다.');
-skBoard('sknd', '비분리 스킬', '염색체비분리 판별 스킬', '유전자와 유전물질', ['nd'], '누구의 어느 분열에서 일어났는지를 생식세포의 구성과 표현형으로 찾는다.');
-skBoard('skdna', 'DNA 계산 스킬', 'DNA 구조 · 복제 계산 스킬', '유전자와 유전물질', ['dna'], '상보성과 반보존적 복제만으로 비율 · 개수를 바로 계산한다.');
-skBoard('skexp', '유전자발현 스킬', '유전자발현 문제 스킬', '유전자의 발현', ['exp'], '주형가닥 읽기, 돌연변이 효과, 조절 실험 결과를 표처럼 정리한다.');
+skBoard('skped', '가계도 스킬', '가계도 분석 스킬', '유전', ['ped'], '우열 → 상염색체/X → 유전자형 순서로 좁힌다. 돌연변이가 없다는 가정.');
+skBoard('skpoly', '다유전자 · 복대립 스킬', '다유전자유전 · 복대립유전 스킬', '유전', ['poly', 'abo'], '대문자 수와 "차이"로 가짓수와 확률을 바로 낸다. ABO식 혈액형은 직계 관계부터 본다.');
+skBoard('sknd', '비분리 스킬', '염색체비분리 판별 스킬', '유전', ['nd'], '누구의 어느 분열에서 일어났는지를 생식세포의 구성과 표현형으로 찾는다.');
+skBoard('skdna', 'DNA 계산 스킬', 'DNA 구조 · 복제 계산 스킬', 'DNA', ['dna'], '상보성과 반보존적 복제만으로 비율 · 개수를 바로 계산한다.');
+skBoard('skexp', '유전자발현 스킬', '유전자발현 문제 스킬', 'DNA', ['exp'], '주형가닥 읽기, 돌연변이 효과, 조절 실험 결과를 표처럼 정리한다.');
 
 /* ---------- 스킬 그림 (작은 SVG) ---------- */
 const SZ = { tn: 10.5, pl: 11, st: 11, em: 12, tm: 12.5 };
@@ -5780,7 +5780,7 @@ PRAC.renz = ['reT'];
 
 /* ---------- 보드 ---------- */
 BOARDS.renz = {
-  id: 'renz', nav: '제한 효소', title: '제한 효소', group: '유전자의 발현', custom: true,
+  id: 'renz', nav: '제한 효소', title: '제한 효소', group: 'DNA', custom: true,
   lead: '평가원 생명과학Ⅱ 기출(2021~2027학년도)에 나온 제한 효소 13가지. 문제에서 그림을 주지만, 인식 서열과 절단 위치가 손에 익으면 서열에서 자리를 바로 찾는다.',
   render() {
     const blank = state.mode === 'blank';
@@ -7541,12 +7541,12 @@ const NAVS = {
   ['정리', ['compare', 'ledger', 'ox']],
 ],
   gene: [
-    ['유전자와 유전물질', ['inherit', 'skped', 'skpoly', 'disease', 'sknd', 'evidence', 'dnastruct', 'genome', 'replication', 'skdna']],
-    ['유전자의 발현', ['onegene', 'transcription', 'translation', 'codon', 'codonrule', 'codonquiz', 'operon', 'eukreg', 'develop', 'renz', 'skexp']],
+    ['유전', ['inherit', 'skped', 'skpoly', 'disease', 'sknd']],
+    ['DNA', ['evidence', 'dnastruct', 'genome', 'replication', 'skdna', 'onegene', 'transcription', 'translation', 'codon', 'codonrule', 'codonquiz', 'operon', 'eukreg', 'develop', 'renz', 'skexp']],
     ['기출 · 심화', ['gexam', 'deep1', 'deep2']],
   ],
 };
-const UNITS = { gene: ['생물의 유전', '유전물질 · 유전자발현', 'inherit'], meta: ['세포와 물질대사', '세포호흡 · 광합성', 'home'] };   // 생물의 유전을 먼저
+const UNITS = { gene: ['생물의 유전', '유전 · DNA', 'inherit'], meta: ['세포와 물질대사', '세포호흡 · 광합성', 'home'] };   // 생물의 유전을 먼저
 state.unit = store.get('unit', 'gene') === 'meta' ? 'meta' : 'gene';   // 처음 열면 생물의 유전
 let NAV = NAVS[state.unit], ORDER = NAV.flatMap(g => g[1]);
 const unitOf = id => NAVS.gene.some(g => g[1].includes(id)) ? 'gene' : 'meta';
