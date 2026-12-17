@@ -618,6 +618,7 @@ svg.skv.trl{max-width:340px}
 .dq-subs{background:transparent;padding:0}
 .dq-subs button{font-size:13px}
 .xm .xm-sub{margin:12px 0 2px;text-indent:0}
+.dq-aa{display:block;text-align:center;margin:8px 0 4px;letter-spacing:.01em;word-break:keep-all;line-height:1.7}
 .xm .xm-sub b{font-family:var(--font);font-weight:700;margin-right:4px}
 
 svg.stepping .keep.fut{opacity:1}
@@ -6354,7 +6355,7 @@ DG.dAux = { name: '1유전자 1효소 · 영양 요구', gen() {
 /* 심화 유형: 큰 틀(분류) 안에 세부 틀을 넣는다. '융합'은 하나의 버튼에서 모든 융합이 나온다. */
 const DEEP_CAT = {
   deep1: [['가계도', ['dPed2', 'dLink', 'dMulti']], ['가족 · 비분리', ['dNd']], ['세포 · DNA 상대량', ['dMei2', 'dCellP', 'dRR']], ['다유전자 · 복대립', ['dPoly']], ['염색체 · 핵상', ['dChr', 'dChr2']]],
-  deep2: [['DNA 구조 · 복제', ['dDna3', 'dRep', 'dMs']], ['전사 · 번역', ['dCod2', 'dXY', 'dTrl']], ['발현 조절', ['dOpr', 'dEuk', 'dEuk2']], ['유전자와 효소', ['dAux']], ['제한 효소', ['dRe']]],
+  deep2: [['DNA 구조 · 복제', ['dDna3', 'dRep', 'dMs']], ['전사 · 번역', ['dCod2', 'dAa', 'dXY', 'dTrl']], ['발현 조절', ['dOpr', 'dEuk', 'dEuk2']], ['유전자와 효소', ['dAux']], ['제한 효소', ['dRe']]],
 };
 const DEEP = Object.fromEntries(Object.entries(DEEP_CAT).map(([id, cs]) => [id, cs.flatMap(c => c[1])]));
 /* 틀끼리 맞물린 융합(같은 대상을 함께 쓰는 것) + 아무 두 틀을 자료 1·자료 2로 엮는 융합 */
@@ -6401,9 +6402,9 @@ function dqNew(id, sel) {
   state.dq[id] = { k: kk, sel, p, pick: null };
 }
 /* 평가원 시험지처럼: 문항 번호 · 발문 · ◦ 조건 · 그림/표 · <보기> · 선지 한 줄 */
-const DQ_NO = { dPed2: 19, dLink: 19, dMulti: 17, dNd: 17, dFzNdPed: 17, dFzPedCell: 19, dMei2: 16, dCellP: 16, dRR: 8, dPoly: 18, dChr: 12, dChr2: 11, dDna3: 12, dRep: 14, dMs: 13,
+const DQ_NO = { dAa: 20, dPed2: 19, dLink: 19, dMulti: 17, dNd: 17, dFzNdPed: 17, dFzPedCell: 19, dMei2: 16, dCellP: 16, dRR: 8, dPoly: 18, dChr: 12, dChr2: 11, dDna3: 12, dRep: 14, dMs: 13,
   dCod2: 18, dXY: 11, dTrl: 13, dOpr: 20, dEuk: 15, dEuk2: 16, dAux: 9, dRe: 20, dFzRepCod: 14 };
-const DQ_3 = new Set(['dPed2', 'dLink', 'dMulti', 'dNd', 'dFzNdPed', 'dFzPedCell', 'dMei2', 'dCellP', 'dPoly', 'dChr', 'dDna3', 'dRep', 'dCod2', 'dOpr', 'dEuk', 'dEuk2', 'dRe', 'dFzRepCod']);
+const DQ_3 = new Set(['dAa', 'dPed2', 'dLink', 'dMulti', 'dNd', 'dFzNdPed', 'dFzPedCell', 'dMei2', 'dCellP', 'dPoly', 'dChr', 'dDna3', 'dRep', 'dCod2', 'dOpr', 'dEuk', 'dEuk2', 'dRe', 'dFzRepCod']);
 const DQ_STEM = { dPed2: '어떤 집안의 유전 형질 (가)와 (나)', dFzPedCell: '어떤 집안의 유전 형질 (가)와 (나)', dNd: '어떤 가족의 유전 형질 (가)~(다)', dFzNdPed: '어떤 가족의 유전 형질 (가)~(다)',
   dPoly: '사람의 유전 형질 (가)와 (나)', dOpr: '야생형 대장균과 돌연변이 대장균의 젖당 오페론 조절', dAux: '붉은빵곰팡이의 유전자 발현', dRe: '이중 가닥 DNA x와 제한 효소' };
 const dqRef = l => /가계도는|그림은|그림과 같|표는|다음과 같/.test(l) && !/유전부호를 나타낸/.test(l);
@@ -6415,7 +6416,8 @@ function dqBlock(k, intro, figH) {
   else { stem = intro[0]; items = intro.slice(1); }
   const bullet = /^다음은/.test(stem);
   const refs = items.map((l, i) => dqRef(l) ? i : -1).filter(i => i >= 0);
-  const at = !figH ? -1 : refs.length ? (/dq-code|dq-seq/.test(figH) ? refs[0] : refs[refs.length - 1]) : items.length - 1;
+  const codeOnly = figH && /dq-code/.test(figH) && !/dq-seq|<svg/.test(figH);   // 유전부호 표만 있으면 마지막 조건 옆에
+  const at = !figH ? -1 : codeOnly ? items.length - 1 : refs.length ? (/dq-code|dq-seq/.test(figH) ? refs[0] : refs[refs.length - 1]) : items.length - 1;
   const fig = figH ? `<figure class="xm-fig">${figH}</figure>` : '';
   const figFirst = figH && !refs.length && dqRef(stem);
   const body = (figFirst ? fig : '') + items.map((l, i) => (bullet ? `<p class="xm-b"><span>◦</span><span>${mixed(l)}</span></p>` : `<p class="xm-p">${mixed(l)}</p>`) + (i === at && !figFirst ? fig : '')).join('') + (at < 0 && !figFirst ? fig : '');
@@ -7527,6 +7529,165 @@ DG.dFzRepCod = { name: '융합 · DNA 복제 + 번역', fuse: true, gen() {
     const sol = `프라이머 ㉮는 Ⅰ의 3′ 쪽 끝 3개 염기와 상보적이다. ⓐ를 5′/3′로 바꿔 넣어 ㉮의 서열과 맞는 쪽을 찾으면 ⓐ는 ${ori ? '3′' : '5′'}이다. 이 방향으로 Ⅰ과 Ⅱ를 각각 mRNA처럼 읽으면 아미노산 ${k}개짜리 폴리펩타이드가 나오는 쪽은 ${isT ? 'Ⅱ와 같은 서열' : 'Ⅰ과 같은 서열'}이므로 Ⅰ은 전사 주형 가닥${isT ? '이다' : '이 아니다'}. mRNA: 5′-${dnaRna(coding)}-3′, X = ${X.aa.map(KO).join('-')}(종결 ${X.stop}).`;
     return { pool, intro: ['다음은 유전자 x가 있는 이중 가닥 DNA가 복제되는 과정과 x의 발현에 대한 자료이다.', `이중 가닥 DNA를 구성하는 단일 가닥 Ⅰ과 Ⅱ는 각각 ${N}개의 염기로 구성되며, 서로 상보적이다. Ⅰ의 염기 서열은 다음과 같고, ⓐ와 ⓑ는 각각 5′ 말단과 3′ 말단 중 하나이다.`, 'Ⅰ을 주형으로 선도 가닥이 합성되며, 선도 가닥의 프라이머 ㉮는 3개의 염기로 구성된다.', ...facts.map(f => f.t), `Ⅰ과 Ⅱ 중 하나는 x의 전사 주형 가닥이고, x로부터 ${k}개의 아미노산으로 구성된 폴리펩타이드 X가 합성된다. X의 합성은 개시 코돈 AUG에서 시작하여 종결 코돈에서 끝난다.`],
       fig: seq + dCodeTab(), note: '(단, 돌연변이는 고려하지 않는다.)', sol };
+  }
+  return null;
+} };
+
+/* ---------- 심화 문제 (7): 코돈 추론 · 아미노산 서열 제시형 ----------
+   평가원 2306-20, 2311-18, 2411-17처럼 X의 아미노산 서열(메싸이오닌–세린–(가)–…)과
+   돌연변이 y의 설명, Y의 아미노산 서열(ⓐ 포함)을 주고 코돈을 거꾸로 추론한다.
+   DNA 염기 서열은 주지 않는다. 가능한 모든 x(코돈 선택)와 돌연변이 위치를 세어
+   모든 경우에 참/거짓이 같은 문장만 보기로 쓴다. */
+DG.dAa = { name: '코돈 추론 · 아미노산 서열', gen() {
+  const KO = a => AA1[a][1];
+  const STOPS = ['UAA', 'UAG', 'UGA'];
+  const NS = ALLC.filter(c => aaOf(c) !== '*');
+  const M2T = { A: 'T', U: 'A', G: 'C', C: 'G' }, T2M = { A: 'U', T: 'A', G: 'C', C: 'G' };
+  const BKT = { A: '아데닌(A)', C: '사이토신(C)', G: '구아닌(G)', T: '타이민(T)' };
+  const BKR = { A: '아데닌(A)', C: '사이토신(C)', G: '구아닌(G)', U: '유라실(U)' };
+  const PUR = b => b === 'A' || b === 'G';   // 주형 가닥(DNA) 염기 기준
+  const AAS = Object.keys(AA1).filter(a => a !== '*');
+  const seqH = (arr, blank, mk) => `<span class="dq-aa">${arr.map((a, i) => i === blank ? mk : KO(a)).join('–<wbr>')}</span>`;
+
+  /* 주어진 조건을 만족하는 모든 (x의 코돈, 돌연변이) 쌍 */
+  function solve(k, XS, YS, yl, kind, spec, cat) {
+    const sols = [];
+    const ibs = kind === 'ins1' ? (spec ? [T2M[spec]] : ['A', 'U', 'G', 'C']) : [null];
+    const d = kind === 'del2' ? 2 : 1;
+    for (let p = 3; p < 3 * k + 3; p++) for (const ib of ibs) {
+      const cp = Math.floor(p / 3);
+      if (cp < 1) continue;
+      // p보다 앞의 코돈은 X와 Y에서 같다
+      let ga = null, ok = true;
+      if (yl < cp) continue;
+      for (let j = 1; j < cp; j++) {
+        const xa = XS[j], ya = YS[j];
+        if (xa != null && ya != null && xa !== ya) { ok = false; break; }
+        if (xa == null) ga = ya == null ? '?' : ya;
+      }
+      if (!ok) continue;
+      const c = new Array(k + 1).fill(null); c[0] = 'AUG';
+      const x = [];   // x의 염기 (알려진 만큼)
+      const ymap = q => kind === 'ins1' ? (q < p ? q : q === p ? -1 : q - 1) : (q < p ? q : q + d);
+      const ybase = q => { const m = ymap(q); return m === -1 ? ib : x[m]; };
+      const L = 3 * k + 3;
+      const rec = (i, jy, ysc, ya) => {
+        // i: 다음에 정할 x 코돈 번호, jy: 다음에 확인할 Y 코돈 번호
+        const known = 3 * i;   // x[0..known-1]이 정해짐 (i<cp인 코돈은 염기를 모르지만 p 앞이라 Y 확인에 쓰지 않는다)
+        // 돌연변이 자리 조건
+        if (kind !== 'ins1' && p + d - 1 < known && known <= p + d + 2) {
+          const b0 = x[p];
+          if (kind === 'del1' && spec && M2T[b0] !== spec) return;
+          if (kind === 'del2' && (x[p] !== x[p + 1] || PUR(M2T[x[p]]) !== cat)) return;
+        }
+        // 확인할 수 있는 Y 코돈
+        while (jy <= yl) {
+          if (jy < cp) { jy++; continue; }
+          const hi = Math.max(ymap(3 * jy), ymap(3 * jy + 1), ymap(3 * jy + 2));
+          if (hi >= L) return;   // Y가 x의 번역 구간 안에서 끝나지 않음
+          if (hi >= known) break;
+          const yc = ybase(3 * jy) + ybase(3 * jy + 1) + ybase(3 * jy + 2), a = aaOf(yc);
+          if (jy < yl) { if (a === '*' || (YS[jy] != null && YS[jy] !== a)) return; if (YS[jy] == null) ya = a; }
+          else { if (a !== '*') return; ysc = yc; }
+          jy++;
+        }
+        if (i > k) { if (jy <= yl) return; sols.push({ p, ib, cp, c: c.slice(), ga: ga, ya, ysc, del: kind === 'ins1' ? null : x[p] }); return; }
+        const opts = i === k ? STOPS : XS[i] == null ? NS : codonsOf(XS[i]);
+        for (const cc of opts) {
+          c[i] = cc; x[3 * i] = cc[0]; x[3 * i + 1] = cc[1]; x[3 * i + 2] = cc[2];
+          const g0 = ga; if (XS[i] == null && i >= cp) ga = aaOf(cc);
+          rec(i + 1, jy, ysc, ya);
+          ga = g0;
+        }
+        c[i] = null;
+      };
+      // p 앞의 코돈은 고정하지 않고(null), cp부터 정한다
+      for (let i = 1; i < cp; i++) { x[3 * i] = x[3 * i + 1] = x[3 * i + 2] = undefined; }
+      rec(cp, cp, null, null);
+      if (sols.length > 30000) return null;
+    }
+    return sols;
+  }
+  // 코돈 i의 성질 f가 모든 경우에 같은지 (p 앞 코돈은 그 아미노산의 모든 코돈을 본다)
+  const codVals = (S, XS, i, f) => { const v = new Set(); for (const s of S) { if (s.c[i]) v.add(f(s.c[i])); else if (XS[i] != null) codonsOf(XS[i]).forEach(cc => v.add(f(cc))); else v.add('?'); } return v; };
+  const one = v => v.size === 1 && !v.has('?') ? [...v][0] : undefined;
+
+  const T0 = Date.now();
+  for (let t = 0; t < 400 && Date.now() - T0 < 1500; t++) {
+    let k, cod, xs, xm, Xaa, kind, p, ib = null, ym, Y = null;
+    for (let u = 0; u < 500 && !Y; u++) {
+      k = rI(6, 8); cod = ['AUG']; for (let i = 1; i < k; i++) cod.push(randCodon());
+      xs = pick(STOPS); cod.push(xs); xm = cod.join(''); Xaa = cod.slice(0, k).map(aaOf);
+      kind = pick(['del1', 'del1', 'del2', 'ins1', 'ins1']); ib = null;
+      if (kind === 'del1') { p = rI(4, 3 * k - 1); ym = xm.slice(0, p) + xm.slice(p + 1); }
+      else if (kind === 'del2') { const runs = []; for (let i = 4; i < 3 * k - 1; i++) if (xm[i] === xm[i + 1]) runs.push(i); if (!runs.length) continue; p = pick(runs); ym = xm.slice(0, p) + xm.slice(p + 2); }
+      else { p = rI(4, 3 * k - 1); ib = pick(['A', 'U', 'G', 'C']); ym = xm.slice(0, p) + ib + xm.slice(p); }
+      const y = orf(ym);
+      // Y는 돌연변이 뒤로 최소 2코돈 이상 읽고, x의 끝 가까이까지 읽을 것
+      if (!y || y.st !== 0 || y.aa.length < Math.floor(p / 3) + 2 || y.aa.join() === Xaa.join()) continue;
+      const d = kind === 'del2' ? 2 : kind === 'del1' ? 1 : -1, endX = 3 * y.aa.length + 2 + d;
+      if (endX < 3 * k - 4) continue;
+      Y = y;
+    }
+    if (!Y) continue;
+    const yl = Y.aa.length, cp = Math.floor(p / 3);
+    // (가)와 ⓐ: 돌연변이 뒤쪽에서 고른다
+    const dd = kind === 'del2' ? 2 : kind === 'del1' ? 1 : -1, lastX = Math.floor((3 * yl + 2 + dd) / 3);
+    const gaC = [...Array(k).keys()].filter(i => i >= Math.max(1, cp) && i < k && i <= lastX), yaC = [...Array(yl).keys()].filter(j => j > cp && j < yl && Y.aa[j] !== Xaa[j]);
+    const useGa = gaC.length && Math.random() < 0.8, useYa = yaC.length && (Math.random() < 0.7 || !useGa);
+    if (!useGa && !useYa) continue;
+    const ga = useGa ? pick(gaC) : -1, ya = useYa ? pick(yaC) : -1;
+    const XS = Xaa.map((a, i) => i === ga ? null : a), YS = Y.aa.map((a, j) => j === ya ? null : a);
+    const spec = kind === 'del1' ? (Math.random() < 0.5 ? M2T[xm[p]] : null) : kind === 'ins1' ? (Math.random() < 0.7 ? M2T[ib] : null) : null;
+    const cat = kind === 'del2' ? PUR(M2T[xm[p]]) : null;
+    const S = solve(k, XS, YS, yl, kind, spec, cat);
+    if (!S || !S.length) continue;
+    // 안전 확인: 실제로 만든 x와 돌연변이가 경우 목록에 들어 있어야 한다
+    if (!S.some(z => z.p === p && (kind !== 'ins1' || z.ib === ib) && z.c.every((cc, i) => !cc || cc === cod[i]))) continue;
+    // 빈칸은 모든 경우에 하나로 정해져야 한다
+    if (ga >= 0 && one(new Set(S.map(s => s.c[ga] ? aaOf(s.c[ga]) : s.ga == null ? '?' : s.ga))) !== Xaa[ga]) continue;
+    if (ya >= 0 && one(new Set(S.map(s => s.ya || '?'))) !== Y.aa[ya]) continue;
+    const pool = [];
+    const altAa = tv => pick(AAS.filter(a => a !== tv && a !== 'M'));
+    if (ga >= 0) { const tr = coinV(), q = tr ? Xaa[ga] : altAa(Xaa[ga]); pool.push({ g: 'ga', t: `(가)는 ${KO(q)}이다.`, v: tr, w: `(가)는 ${KO(Xaa[ga])}이다.` }); }
+    if (ya >= 0) { const tr = coinV(), q = tr ? Y.aa[ya] : altAa(Y.aa[ya]); pool.push({ g: 'ya', t: `ⓐ는 ${KO(q)}이다.`, v: tr, w: `ⓐ는 ${KO(Y.aa[ya])}이다.` }); }
+    const sxv = one(new Set(S.map(s => s.c[k])));
+    if (sxv) { const q = coinV() ? sxv : pick(STOPS.filter(z => z !== sxv)); pool.push({ g: 'sx', t: `X가 합성될 때 사용된 종결 코돈은 ${q}이다.`, v: q === sxv, w: `X의 종결 코돈은 ${sxv}이다.` }); }
+    const syv = one(new Set(S.map(s => s.ysc)));
+    if (syv) {
+      if (coinV()) { const q = coinV() ? syv : pick(STOPS.filter(z => z !== syv)); pool.push({ g: 'sy', t: `Y가 합성될 때 사용된 종결 코돈은 ${q}이다.`, v: q === syv, w: `Y의 종결 코돈은 ${syv}이다.` }); }
+      else { const b = coinV() ? syv[2] : pick(['A', 'G'].filter(z => z !== syv[2])); pool.push({ g: 'sy', t: `Y가 합성될 때 사용된 종결 코돈의 3′ 말단 염기는 ${BKR[b]}이다.`, v: b === syv[2], w: `Y의 종결 코돈은 ${syv}이다.` }); }
+    }
+    const same = one(new Set(S.map(s => s.c[k] === s.ysc)));
+    if (same !== undefined && !sxv) pool.push({ g: 'sx', t: 'X와 Y가 합성될 때 사용된 종결 코돈의 염기 서열은 같다.', v: same, w: same ? '두 종결 코돈은 같다.' : '두 종결 코돈은 서로 다르다.' });
+    // 코돈 말단 염기
+    const cdC = [];
+    for (let i = 1; i < k; i++) for (const [end, ix] of [['5′', 0], ['3′', 2]]) { if (i === ga) continue; const v = one(codVals(S, XS, i, cc => cc[ix])); if (v && new Set(codonsOf(Xaa[i]).map(cc => cc[ix])).size > 1) cdC.push([i, end, v, ix]); }   // 유전부호 표만 보고 바로 알 수 있는 것은 뺀다
+    if (ga >= 0) for (const [end, ix] of [['5′', 0], ['3′', 2]]) { const v = one(codVals(S, XS, ga, cc => cc[ix])); if (v && new Set(codonsOf(Xaa[ga]).map(cc => cc[ix])).size > 1) cdC.push([ga, end, v, ix, '(가)']); }
+    if (cdC.length) { const [i, end, v, , lab] = pick(cdC), b = coinV() ? v : pick(['A', 'U', 'G', 'C'].filter(z => z !== v));
+      pool.push({ g: 'cd', t: `${lab ? '(가)를' : `X의 ${i + 1}번째 아미노산을`} 암호화하는 코돈의 ${end} 말단 염기는 ${BKR[b]}이다.`, v: b === v, w: `${lab ? '(가)' : `X의 ${i + 1}번째 아미노산`}의 코돈은 ${end} 말단 염기가 ${BKR[v]}인 것만 가능하다.` }); }
+    // 같은 아미노산 2개
+    const cnt = {}; XS.forEach((a, i) => { if (a && i > 0) (cnt[a] = cnt[a] || []).push(i); });
+    const twos = Object.entries(cnt).filter(([, v]) => v.length === 2);
+    if (twos.length) { const [a, [i1, i2]] = pick(twos); const v = one(new Set(S.flatMap(s => (s.c[i1] && s.c[i2]) ? [s.c[i1] === s.c[i2]] : ['?'])));
+      if (v !== undefined) pool.push({ g: 'tw', t: `X에 있는 2개의 ${KO(a)}을 암호화하는 각 코돈의 염기 서열은 서로 같다.`, v, w: v ? '두 코돈은 같다.' : '두 코돈은 서로 다르다.' }); }
+    // 결실 · 삽입된 염기 (주형 가닥 기준)
+    if (kind === 'del1' && !spec) { const v = one(new Set(S.map(s => M2T[s.del]))); if (v) { const q = coinV() ? v : pick(['A', 'C', 'G', 'T'].filter(z => z !== v)); pool.push({ g: 'dl', t: `y에서 결실된 염기는 ${BKT[q]}이다.`, v: q === v, w: `결실된 염기는 주형 가닥 기준 ${BKT[v]}이다.` }); } }
+    if (kind === 'ins1' && !spec) { const v = one(new Set(S.map(s => M2T[s.ib]))); if (v) { const q = coinV() ? v : pick(['A', 'C', 'G', 'T'].filter(z => z !== v)); pool.push({ g: 'dl', t: `y에서 삽입된 염기는 ${BKT[q]}이다.`, v: q === v, w: `삽입된 염기는 주형 가닥 기준 ${BKT[v]}이다.` }); } }
+    if (kind === 'del2') { const v = one(new Set(S.map(s => M2T[s.del]))); if (v) { const q = coinV() ? v : pick((cat ? ['A', 'G'] : ['C', 'T']).filter(z => z !== v)); pool.push({ g: 'dl', t: `y에서 결실된 염기는 ${BKT[q]}이다.`, v: q === v, w: `결실된 2개의 염기는 주형 가닥 기준 모두 ${BKT[v]}이다.` }); } }
+    if (new Set(pool.map(s => s.g)).size < 4) continue;
+    const desc = kind === 'del1' ? `y는 x의 전사 주형 가닥에서 ${spec ? `1개의 ${BKT[spec]}이` : '1개의 염기가'} 결실된 것이다.`
+      : kind === 'del2' ? `y는 x의 전사 주형 가닥에서 ${cat ? '퓨린' : '피리미딘'} 계열에 속하는 연속된 2개의 동일한 염기가 1회 결실된 것이다.`
+      : `y는 x의 전사 주형 가닥에서 ${spec ? `1개의 ${BKT[spec]}이` : '1개의 염기가'} 삽입된 것이다.`;
+    const intro = ['다음은 어떤 진핵생물의 유전자 x와, x에서 돌연변이가 일어난 유전자 y의 발현에 대한 자료이다.',
+      'x와 y로부터 각각 폴리펩타이드 X와 Y가 합성된다.',
+      `X는 ${k}개의 아미노산으로 구성되고, X의 아미노산 서열은 다음과 같다.${seqH(Xaa, ga, '(가)')}`,
+      desc,
+      `Y는 ${yl}개의 아미노산으로 구성되고, Y의 아미노산 서열은 다음과 같다.${seqH(Y.aa, ya, 'ⓐ')}`,
+      'X와 Y의 합성은 개시 코돈 AUG에서 시작하여 종결 코돈에서 끝나며, 표는 유전부호를 나타낸 것이다.'];
+    const mdesc = kind === 'ins1' ? `mRNA ${p + 1}번째 자리에 ${ib}가 들어가` : kind === 'del2' ? `mRNA ${p + 1}~${p + 2}번째 ${xm[p]}${xm[p + 1]}가 빠져` : `mRNA ${p + 1}번째 ${xm[p]}가 빠져`;
+    const sol = `Y는 ${cp + 1}번째 아미노산 부근부터 X와 달라지므로, 그 자리에서 읽는 틀이 ${kind === 'ins1' ? '한 칸 뒤로' : kind === 'del2' ? '두 칸 앞으로' : '한 칸 앞으로'} 밀렸다. X의 각 아미노산에 가능한 코돈을 넣고, 밀린 틀로 읽은 코돈이 Y의 아미노산과 맞는 경우만 남긴다. 가능한 경우는 ${S.length}가지이고, 보기의 문장은 모든 경우에 참 · 거짓이 같다.<br>한 가지 예: x의 mRNA 5′-${xm}-3′ (X = ${Xaa.map(KO).join('–')}, 종결 ${xs}) → ${mdesc} y의 mRNA 5′-${ym.slice(0, 3 * yl + 3)}…-3′ (Y = ${Y.aa.map(KO).join('–')}, 종결 ${Y.stop}).`;
+    return { pool, intro, fig: dCodeTab(), note: '(단, 제시된 돌연변이 이외의 핵산 염기 서열 변화는 고려하지 않는다.)', sol };
   }
   return null;
 } };
