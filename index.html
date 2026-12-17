@@ -6448,7 +6448,7 @@ const dqBoard = (id, title, lead) => ({
     if (!state.dq[id]) dqNew(id);
     const s = state.dq[id], sel = s.sel || { cat: null, sub: null }, cats = DEEP_CAT[id];
     const b = (attr, on, txt) => `<button type="button" ${attr} aria-pressed="${on}">${txt}</button>`;
-    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${b('data-dqc=""', sel.cat == null, '유형 섞기')}${cats.map((c, i) => b(`data-dqc="${i}"`, sel.cat === i, c[0])).join('')}${b('data-dqc="fuse"', sel.cat === 'fuse', '융합')}</div>`;
+    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${b('data-dqc=""', sel.cat == null || sel.cat === 'fuse', '유형 섞기 · 융합')}${cats.map((c, i) => b(`data-dqc="${i}"`, sel.cat === i, c[0])).join('')}</div>`;
     const subs = typeof sel.cat === 'number' && cats[sel.cat][1].length > 1 ? cats[sel.cat][1] : null;
     const row2 = subs ? `<div class="seg dq-subs" role="group" aria-label="세부 틀 고르기">${b('data-dqu=""', !sel.sub, '전체')}${subs.map(k => b(`data-dqu="${k}"`, sel.sub === k, DG[k].name)).join('')}</div>` : '';
     return `${boardHead(this)}<div class="toolbar dq-bar">${row1}${row2}</div><div class="crs"><section class="cr sk-pr dq" id="dq-${id}">${dqHTML(id)}</section></div>`;
