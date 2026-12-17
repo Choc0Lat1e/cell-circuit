@@ -397,6 +397,23 @@ svg .loop{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:4 4}
 .sk-ex[open] summary::after{content:'답 접기'}
 .sk-ex p{margin:0;padding:0 14px 12px;font-size:14px;color:var(--ink)}
 .cr p.sk-trap{font-size:13px;color:var(--ink-3)}
+.sk-body{display:grid;gap:12px;margin-top:2px}
+@media (min-width:1100px){.sk-body{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.sk-fig{order:2}}
+.sk-fig{margin:0;background:var(--sunk);border-radius:14px;padding:10px 12px}
+.skv{display:block;width:100%;max-width:330px;height:auto;margin:0 auto}
+.skv text{fill:var(--ink-2);font-weight:600}
+.skv .tn{font-size:10.5px;fill:var(--ink-3)} .skv .pl{font-size:11px} .skv .st{font-size:11px;fill:var(--ink);font-weight:700} .skv .em{font-size:12px;fill:var(--accent-strong);font-weight:800} .skv .tm{font-size:12.5px}
+.skv .pd{fill:var(--surface);stroke:var(--ink);stroke-width:1.6} .skv .pd.on{fill:var(--ink)}
+.skv .pln{fill:none;stroke:var(--ink-3);stroke-width:1.3}
+.skv .sx{fill:none;stroke:var(--hp);stroke-width:2.4;stroke-linecap:round} .skv .sok{fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.skv .sc{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.1} .skv .sc.a{fill:var(--accent-soft);stroke:var(--accent)} .skv .sc.r{fill:none;stroke:var(--hp);stroke-dasharray:4 3} .skv .sc.g{opacity:.4}
+.skv .sar{fill:none;stroke:var(--ink-3);stroke-width:1.4} .skv .sah{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-linecap:round} .skv .sah.nwh{stroke:var(--accent)}
+.skv .chr{fill:var(--zone-hi);stroke:var(--ink-3);stroke-width:1.2} .skv .chr.b{fill:var(--nadh-bg);stroke:var(--nadh)}
+.skv .gm{fill:var(--surface);stroke:var(--ink-3);stroke-width:1.4} .skv .gm.bad{stroke:var(--hp);stroke-dasharray:4 3}
+.skv .sbar{fill:var(--co2);opacity:.55} .skv .sbar.hi{fill:var(--accent);opacity:1}
+.skv .dotn{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.skv .hb{fill:none;stroke:var(--ink-3);stroke-width:1.3;stroke-dasharray:3 2.5}
+.skv .dn{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round} .skv .dn.nw{stroke:var(--accent)}
 
 svg.stepping .keep.fut{opacity:1}
 svg [data-s]{transition:opacity .28s}
@@ -3732,7 +3749,7 @@ function aaInfo(k) {
 <p>코돈 <b>${cs.length}개</b>: ${cs.map(c => `<code>${c}</code>`).join(' ')}</p>${NOTE_AA[k] ? `<p class="dim">${rich(NOTE_AA[k])}</p>` : ''}</div>`;
 }
 BOARDS.codon = {
-  id: 'codon', nav: '코돈표', title: '코돈표', group: '코돈표 암기', custom: true,
+  id: 'codon', nav: '코돈표', title: '코돈표', group: '유전자의 발현', custom: true,
   lead: 'mRNA의 코돈 64개와 아미노산. 첫째 염기는 줄, 둘째 염기는 칸, 셋째 염기는 칸 안의 줄이다. 아미노산을 누르면 그 아미노산의 코돈이 모두 표시된다.',
   render() {
     const blank = state.mode === 'blank', sel = state.cdsel;
@@ -3755,7 +3772,7 @@ function miniMap(fn, label) {
 }
 const box4 = (a, b) => BASES.every(c => aaOf(a + b + c) === aaOf(a + b + 'U'));
 BOARDS.codonrule = {
-  id: 'codonrule', nav: '외우는 법', title: '코돈표 외우는 법', group: '코돈표 암기', custom: true,
+  id: 'codonrule', nav: '외우는 법', title: '코돈표 외우는 법', group: '유전자의 발현', custom: true,
   lead: '64칸을 통째로 외우지 말고 규칙부터 잡는다. 시작 · 종결 → 코돈 수 → 셋째 자리 규칙 순서로 줄여 나간다.',
   render() {
     const sec = (n, t, body, cls = '') => `<section class="cr${cls}"><div class="cr-h"><span class="cr-n">${n}</span><h2>${t}</h2></div>${body}</section>`;
@@ -3853,7 +3870,7 @@ ${q.done ? `<p class="cq-exp">${aaFull(q.aa)}의 코돈 ${codonsOf(q.aa).length}
   return `${stats}<div class="cq-card">${strandHTML(q)}${dna && !q.done ? `<button type="button" class="btn sm" data-cqm-show>${q.showM ? 'mRNA 숨기기' : 'mRNA로 바꿔 보기'}</button>` : ''}${ask}${chain}${fin}${next}</div>`;
 }
 BOARDS.codonquiz = {
-  id: 'codonquiz', nav: '연습 문제', title: '코돈 연습 문제', group: '코돈표 암기', custom: true,
+  id: 'codonquiz', nav: '연습 문제', title: '코돈 연습 문제', group: '유전자의 발현', custom: true,
   lead: '문제는 매번 새로 만들어진다. 코돈과 아미노산을 짝짓고, mRNA나 DNA 주형 가닥을 직접 번역해 본다.',
   render() {
     if (!cdq || cdq.m !== state.cqm) cdq = newQ();
@@ -4888,10 +4905,10 @@ function hoxBuild() {
   };
 }
 
-/* ---------- 유전 문제 풀이 스킬 ----------
+/* ---------- 유전 문제 풀이 스킬: 단원별 화면에 나눠 넣는다 ----------
    각 규칙은 전수 대조로 확인했다(다유전자 표현형 가짓수, ABO 4인 배치, 3대립 표현형 수, 메셀슨 일반식).
-   모두 돌연변이 · 교차가 없다는 가정. */
-const SKT = [['all', '전체'], ['ped', '가계도'], ['poly', '다유전자'], ['abo', '복대립'], ['nd', '비분리'], ['dna', 'DNA'], ['exp', '유전자발현']];
+   모두 돌연변이 · 교차가 없다는 가정(비분리 스킬 제외). 그림은 SKFIG(같은 순서). */
+const SKN = { ped: '가계도', poly: '다유전자', abo: '복대립', nd: '비분리', dna: 'DNA', exp: '유전자발현' };
 const SK = [
   ['ped', '우열 판정과 상염색체 확정을 한 번에',
     '같은 표현형 부모에게서 *다른 표현형 자녀*가 나오면 부모 쪽이 우성이다. 그 자녀가 *딸*이면 상염색체까지 확정된다.',
@@ -5019,25 +5036,74 @@ const SK = [
     ['마이오디유전자가 발현되지 않으면 마이오신유전자는?', '*발현되지 않는다*. 근육세포로 분화하지 못한다.'],
     ''],
 ];
-BOARDS.skills = {
-  id: 'skills', nav: '문제 풀이 스킬', title: '유전 문제 풀이 스킬', group: '스킬', custom: true,
-  lead: '자주 나오는 판단을 한 줄 규칙으로. 모든 규칙은 돌연변이와 교차가 없다는 가정이다(비분리 스킬 제외).',
-  render() {
-    const f = state.skf || 'all';
-    const bar = `<div class="seg wrap sk-f" role="group" aria-label="주제">${SKT.map(([k, t]) => `<button type="button" data-skf="${k}" aria-pressed="${k === f}">${t}</button>`).join('')}</div>`;
-    let n = 0;
-    const cards = SK.filter(s => f === 'all' || s[0] === f).map(([k, t, rule, why, ex, trap]) => `<section class="cr sk"><div class="cr-h"><span class="cr-n">${++n}</span><h2>${fh(t)}</h2><span class="sk-tag">${SKT.find(x => x[0] === k)[1]}</span></div>
-<p class="sk-rule">${rich(rule)}</p><p class="sk-why"><b>왜</b> ${rich(why)}</p>
+
+function skBoard(id, nav, title, group, topics, lead) {
+  BOARDS[id] = {
+    id, nav, title, group, lead, custom: true,
+    render() {
+      let n = 0;
+      const cards = SK.map((s, i) => [s, i]).filter(([s]) => topics.includes(s[0])).sort((a, b) => topics.indexOf(a[0][0]) - topics.indexOf(b[0][0]) || a[1] - b[1]).map(([[k, t, rule, why, ex, trap], i]) => `<section class="cr sk"><div class="cr-h"><span class="cr-n">${++n}</span><h2>${fh(t)}</h2>${topics.length > 1 ? `<span class="sk-tag">${SKN[k]}</span>` : ''}</div>
+<div class="sk-body"><figure class="sk-fig">${SKFIG[i] ? SKFIG[i]() : ''}</figure><div class="sk-txt"><p class="sk-rule">${rich(rule)}</p><p class="sk-why"><b>왜</b> ${rich(why)}</p></div></div>
 <details class="sk-ex"><summary><span>예</span>${rich(ex[0])}</summary><p>${rich(ex[1])}</p></details>${trap ? `<p class="sk-trap"><b>주의</b> ${rich(trap)}</p>` : ''}</section>`).join('');
-    return `${boardHead(this)}${bar}<div class="crs">${cards}</div>`;
-  },
-};
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('[data-skf]'); if (!b) return;
-  state.skf = b.dataset.skf; try { store.set('skf', state.skf); } catch (_) {}
-  render();
-});
-try { state.skf = store.get('skf', 'all'); } catch (_) {}
+      return `${boardHead(this)}<div class="crs">${cards}</div>`;
+    },
+  };
+}
+skBoard('skped', '가계도 스킬', '가계도 분석 스킬', '유전자와 유전물질', ['ped'], '우열 → 상염색체/X → 유전자형 순서로 좁힌다. 돌연변이가 없다는 가정.');
+skBoard('skpoly', '다유전자 · 복대립 스킬', '다유전자유전 · 복대립유전 스킬', '유전자와 유전물질', ['poly', 'abo'], '대문자 수와 "차이"로 가짓수와 확률을 바로 낸다. ABO식 혈액형은 직계 관계부터 본다.');
+skBoard('sknd', '비분리 스킬', '염색체비분리 판별 스킬', '유전자와 유전물질', ['nd'], '누구의 어느 분열에서 일어났는지를 생식세포의 구성과 표현형으로 찾는다.');
+skBoard('skdna', 'DNA 계산 스킬', 'DNA 구조 · 복제 계산 스킬', '유전자와 유전물질', ['dna'], '상보성과 반보존적 복제만으로 비율 · 개수를 바로 계산한다.');
+skBoard('skexp', '유전자발현 스킬', '유전자발현 문제 스킬', '유전자의 발현', ['exp'], '주형가닥 읽기, 돌연변이 효과, 조절 실험 결과를 표처럼 정리한다.');
+
+/* ---------- 스킬 그림 (작은 SVG) ---------- */
+const SZ = { tn: 10.5, pl: 11, st: 11, em: 12, tm: 12.5 };
+const sv = (h, body, label) => `<svg class="skv" viewBox="0 0 300 ${h}" role="img" aria-label="${esc(label)}">${body}</svg>`;
+const sT = (x, y, s, c = 'pl', a = 'middle') => `<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${fs(s, SZ[c] || 11)}</text>`;
+const pM = (x, y, on) => `<rect class="pd${on ? ' on' : ''}" x="${x - 8}" y="${y - 8}" width="16" height="16" rx="2"/>`;
+const pF = (x, y, on) => `<circle class="pd${on ? ' on' : ''}" cx="${x}" cy="${y}" r="8.5"/>`;
+const pMar = (x1, x2, y) => `<path class="pln" d="M${x1 + 9},${y} H${x2 - 9}"/>`;
+const pKid = (xm, y, xs, yk) => { const ym = (y + yk) / 2; return `<path class="pln" d="M${xm},${y} V${ym}${xs.length > 1 ? ` M${Math.min(...xs)},${ym} H${Math.max(...xs)}` : ''} ${xs.map(x => `M${x},${ym} V${yk - 9}`).join(' ')}"/>`; };
+const pV = (x, y1, y2) => `<path class="pln" d="M${x},${y1 + 9} V${y2 - 9}"/>`;
+const sX = (x, y) => `<path class="sx" d="M${x - 5},${y - 5} l10,10 m0,-10 l-10,10"/>`;
+const sOK = (x, y) => `<path class="sok" d="M${x - 6},${y} l4,4.5 l8,-9"/>`;
+const sC = (x, y, w, s, c = '') => `<rect class="sc ${c}" x="${x - w / 2}" y="${y - 11}" width="${w}" height="22" rx="11"/>` + sT(x, y + 4, s, 'st');
+const sA = (x1, y1, x2, y2) => `<path class="sar" d="M${x1},${y1} L${x2},${y2}"/><path class="sah" d="M${x2},${y2} l${x1 === x2 ? -4 : -6},${x1 === x2 ? -6 : -4} M${x2},${y2} l${x1 === x2 ? 4 : -6},${x1 === x2 ? -6 : 4}"/>`;
+const SKFIG = [
+  // 가계도
+  () => sv(112, pF(110, 24) + pM(170, 24) + pMar(110, 170, 24) + pKid(140, 24, [140], 78) + pF(140, 78, 1) + sT(92, 28, '정상', 'tn', 'end') + sT(140, 104, '발현 딸 → 열성 · 상염색체', 'em') + sT(188, 20, 'X 열성이라면', 'tn', 'start') + sT(188, 34, '아버지도 발현이어야', 'tn', 'start') + sX(178, 44), '정상 부모와 발현 딸'),
+  () => sv(132, pF(70, 18, 1) + pV(70, 18, 62) + pM(70, 62, 1) + pV(70, 62, 106) + pF(70, 106, 1) + sT(86, 66, '← 기준', 'tn', 'start') + sT(70, 128, 'X 우성: 발현 남자', 'em')
+    + pM(220, 18, 1) + pV(220, 18, 62) + pF(220, 62, 1) + pV(220, 62, 106) + pM(220, 106, 1) + sT(236, 66, '← 기준', 'tn', 'start') + sT(220, 128, 'X 열성: 발현 여자', 'em'), '우남열녀'),
+  () => sv(96, [[60, 'AA', 'aa', 0], [150, 'AA', 'Aa', 1], [240, 'aa', 'Aa', 1]].map(([x, p, c, ok]) => sC(x, 18, 46, p) + sA(x, 31, x, 52) + sC(x, 64, 46, c, ok ? '' : 'r') + (ok ? sOK(x + 34, 64) : sX(x + 34, 64)) + sT(x, 90, (p.split('A').length - 1) + ' → ' + (c.split('A').length - 1), 'tn')).join(''), '부모-자식 상대량 2와 0은 불가'),
+  () => sv(104, pF(110, 24) + pM(170, 24) + pMar(110, 170, 24) + pKid(140, 24, [140], 78) + pM(140, 78, 1) + sT(94, 28, 'Aa', 'em', 'end') + sT(186, 28, '?', 'tn', 'start') + sT(156, 82, 'aa', 'pl', 'start') + sT(150, 102, '우성 표현형 쪽은 이형접합', 'tn'), '표현형이 다른 어머니와 아들'),
+  () => sv(98, sT(70, 16, '구성원', 'tn') + sT(140, 16, 'A', 'tn') + sT(180, 16, 'a', 'tn') + sT(225, 16, '합', 'tn') + `<rect class="sc a" x="40" y="70" width="206" height="24" rx="8"/>` + [['1', 1, 1, 2], ['2', 2, 0, 2], ['3', 1, 0, 1]].map(([n, a, b, t], i) => sT(70, 38 + i * 25, n) + sT(140, 38 + i * 25, '' + a) + sT(180, 38 + i * 25, '' + b) + sT(225, 38 + i * 25, '' + t, i === 2 ? 'em' : 'pl')).join('') + sT(296, 87, '남자 · X', 'em', 'end'), '상대량 합이 1이면 X 유전 남자'),
+  // 복대립
+  () => sv(112, pM(110, 22) + pF(190, 22) + pMar(110, 190, 22) + pKid(150, 22, [120, 180], 76) + pM(120, 76) + pF(180, 76) + sT(94, 26, 'A형', 'em', 'end') + sT(206, 26, 'B형', 'em', 'start') + sT(104, 80, 'AB형', 'em', 'end') + sT(196, 80, 'O형', 'em', 'start') + sT(150, 106, '모두 다르면: AB · O는 같은 줄, A · B도 같은 줄', 'tn'), '혈액형 4인 배치'),
+  () => sv(100, [[55, 'D > E > F', '3가지'], [150, 'D = E > F', '4가지'], [245, 'D = E = F', '6가지']].map(([x, r, n]) => sT(x, 22, r, 'pl') + sC(x, 56, 64, n, 'a')).join('') + sT(150, 92, '유전자형은 언제나 6가지', 'tn'), '대립유전자 3개의 표현형 가짓수'),
+  () => sv(118, sT(180, 16, '아버지 I^Ai', 'tn') + sT(96, 70, '어머니', 'tn', 'end') + sT(96, 84, 'I^Bi', 'tn', 'end') + sT(150, 34, 'I^A', 'pl') + sT(210, 34, 'i', 'pl') + sT(112, 62, 'I^B', 'pl') + sT(112, 96, 'i', 'pl') + [[150, 58, 'AB'], [210, 58, 'B'], [150, 92, 'A'], [210, 92, 'O']].map(([x, y, t]) => `<rect class="sc" x="${x - 28}" y="${y - 14}" width="56" height="30" rx="6"/>` + sT(x, y + 5, t, 'em')).join('') + sT(272, 78, '각 1/4', 'tn'), '혈액형 퍼넷 사각형'),
+  // 다유전자
+  () => sv(118, [[50, ['A', 'B'], ['a', 'b'], '2 / 0', '2차이 · 연관'], [150, ['A', 'b'], ['a', 'B'], '1 / 1', '0차이'], [250, ['A'], ['a'], '1 / 0', '1차이']].map(([x, t, b, n, l]) => `<rect class="chr" x="${x - 18}" y="10" width="14" height="${t.length * 22 + 6}" rx="6"/><rect class="chr" x="${x + 4}" y="10" width="14" height="${t.length * 22 + 6}" rx="6"/>` + t.map((c, i) => sT(x - 11, 28 + i * 22, c, 'st')).join('') + b.map((c, i) => sT(x + 11, 28 + i * 22, c, 'st')).join('') + sT(x, 80, n, 'pl') + sT(x, 100, l, 'em')).join(''), '상동염색체 쌍의 대문자 수 차이'),
+  () => sv(96, Array.from({ length: 7 }, (_, i) => `<circle class="dotn" cx="${42 + i * 36}" cy="28" r="9"/>` + sT(42 + i * 36, 32, '' + i, 'st')).join('') + sT(150, 64, '1차이 4쌍 · 2차이 1쌍', 'tn') + sT(150, 86, '1 + 4 + 2 × 1 = 7가지', 'em'), '표현형 가짓수 공식'),
+  () => sv(118, [1, 4, 6, 4, 1].map((v, i) => `<rect class="sbar${i === 2 ? ' hi' : ''}" x="${62 + i * 38}" y="${90 - v * 12}" width="28" height="${v * 12}" rx="3"/>` + sT(76 + i * 38, 106, '' + i, 'tn') + sT(76 + i * 38, 84 - v * 12, '' + v, 'tn')).join('') + sT(286, 40, '2개일 확률', 'tn', 'end') + sT(286, 56, '6/16 = 3/8', 'em', 'end'), 'AaBb x AaBb 분포 1 4 6 4 1'),
+  // 비분리
+  () => sv(112, `<circle class="gm" cx="80" cy="46" r="36"/><circle class="gm" cx="220" cy="46" r="36"/>` + `<rect class="chr" x="62" y="22" width="13" height="46" rx="6"/><rect class="chr b" x="86" y="34" width="13" height="26" rx="6"/>` + sT(68, 76, 'X^R', 'st') + sT(92, 76, 'Y', 'st') + `<rect class="chr b" x="202" y="34" width="13" height="26" rx="6"/><rect class="chr b" x="226" y="34" width="13" height="26" rx="6"/>` + sT(208, 72, 'Y', 'st') + sT(232, 72, 'Y', 'st') + sT(80, 100, '짝 2개 → 감수 1분열', 'em') + sT(220, 100, '같은 것 2개 → 감수 2분열', 'em'), '비분리 생식세포 판별'),
+  () => sv(112, pF(110, 22, 1) + pM(190, 22) + pMar(110, 190, 22) + pKid(150, 22, [150], 76) + pM(150, 76) + sT(94, 26, 'X^rX^r', 'pl', 'end') + sT(206, 26, 'X^RY', 'pl', 'start') + sT(166, 80, 'X^RX^rY', 'em', 'start') + sT(150, 106, '색맹 어머니의 아들이 정상 → XXY', 'tn'), '반성유전 규칙 위반'),
+  () => sv(100, [['1분열', ['n+1', 'n+1', 'n−1', 'n−1'], '정상 0', 26], ['2분열', ['n+1', 'n−1', 'n', 'n'], '정상 2', 72]].map(([l, a, r, y]) => sT(44, y + 4, l, 'pl') + a.map((t, i) => `<circle class="gm${t === 'n' ? '' : ' bad'}" cx="${100 + i * 44}" cy="${y}" r="16"/>` + sT(100 + i * 44, y + 4, t, 'st')).join('') + sT(294, y + 4, r, 'em', 'end')).join(''), '정상 생식세포 개수'),
+  () => sv(96, sC(36, 22, 44, '47', 'a') + sC(104, 22, 64, '다운 21') + sC(186, 22, 78, '에드워드 18') + sC(264, 22, 64, 'XXY') + sC(36, 62, 44, '45', 'a') + sC(104, 62, 64, '터너 X') + sT(150, 90, '상염색체 45개 → 상염색체 비분리', 'tn'), '염색체 수로 분류'),
+  // DNA
+  () => { const a = 'AGCTTA', b = 'TCGAAT'; return sv(104, sT(30, 30, '5′', 'tn') + sT(30, 62, '3′', 'tn') + [...a].map((c, i) => `<rect class="sc ${'AT'.includes(c) ? 'a' : ''}" x="${56 + i * 36}" y="16" width="26" height="22" rx="5"/>` + sT(69 + i * 36, 31, c, 'st') + `<rect class="sc ${'AT'.includes(b[i]) ? 'a' : ''}" x="${56 + i * 36}" y="48" width="26" height="22" rx="5"/>` + sT(69 + i * 36, 63, b[i], 'st')).join('') + sT(150, 94, 'A+T는 그대로, A+G ↔ T+C는 맞바뀐다', 'tn'), '상보 가닥에서 염기 비율'); },
+  () => sv(96, sC(40, 24, 30, 'A') + sC(110, 24, 30, 'T') + `<path class="hb" d="M58,20 H92 M58,28 H92"/>` + sC(190, 24, 30, 'G') + sC(260, 24, 30, 'C') + `<path class="hb" d="M208,17 H242 M208,24 H242 M208,31 H242"/>` + sT(75, 52, '2개', 'tn') + sT(225, 52, '3개', 'tn') + sT(150, 82, 'G-C 쌍 = H − 2N', 'em'), '수소결합 수'),
+  () => sv(100, Array.from({ length: 8 }, (_, i) => `<path class="dn${i < 2 ? '' : ' nw'}" d="M${30 + i * 34},14 V54"/><path class="dn nw" d="M${38 + i * 34},14 V54"/>`).join('') + sT(48, 74, '중간 2', 'em') + sT(186, 74, '가벼운 2^n − 2', 'em') + sT(150, 94, '3세대: 8개 중 중간 2 · 가벼운 6', 'tn'), '메셀슨과 스탈 3세대'),
+  () => sv(104, `<path class="dn" d="M20,28 H190 C214,28 220,52 240,52 H290"/><path class="dn" d="M20,80 H190 C214,80 220,60 240,60 H290"/>` + `<path class="dn nw" d="M30,40 H176"/><path class="sah nwh" d="M176,40 l-7,-4 M176,40 l-7,4"/>` + [[176, 130], [120, 74]].map(([a, b]) => `<path class="dn nw" d="M${a},68 H${b}"/><path class="sah nwh" d="M${b},68 l7,-4 M${b},68 l7,4"/>`).join('') + sT(12, 32, '3′', 'tn') + sT(104, 56, '선도 · 3′ 끝이 갈림점 쪽', 'em') + sT(150, 98, '지연 · 반대쪽으로 짧게 여러 번', 'tn'), '선도가닥 판별'),
+  // 유전자발현
+  () => { const t = 'GCTACAAAG', m = 'CGAUGUUUC'; return sv(104, sT(24, 30, '3′', 'tn') + sT(24, 74, '5′', 'tn') + `<rect class="sc a" x="84" y="14" width="72" height="24" rx="6"/><rect class="sc a" x="84" y="58" width="72" height="24" rx="6"/>` + [...t].map((c, i) => sT(48 + i * 24, 31, c, 'st') + sT(48 + i * 24, 75, m[i], 'st')).join('') + sT(298, 30, '주형', 'tn', 'end') + sT(298, 74, 'mRNA', 'tn', 'end') + sT(150, 100, '주형을 3′→5′로: TAC = AUG', 'em'), '주형가닥에서 개시코돈 찾기'); },
+  () => sv(114, sT(30, 22, '치환', 'pl', 'start') + sC(140, 18, 50, 'GAA') + sA(170, 18, 196, 18) + sC(226, 18, 50, 'GAG') + sT(286, 22, '그대로', 'em', 'end')
+    + sT(30, 58, '1개 결실', 'pl', 'start') + ['AUG', 'GUU', 'GAA'].map((c, i) => sC(118 + i * 54, 54, 46, c)).join('') + sX(160, 54) + sT(286, 58, '틀 밀림', 'em', 'end')
+    + sT(30, 94, '3개 결실', 'pl', 'start') + ['AUG', '---', 'GAA'].map((c, i) => sC(118 + i * 54, 90, 46, c, i === 1 ? 'r' : '')).join('') + sT(286, 94, '1개 빠짐', 'em', 'end'), '돌연변이 효과'),
+  () => sv(96, sC(44, 24, 64, '선구물질') + sA(78, 24, 96, 24) + sC(128, 24, 58, '오르니틴', 'a') + `<path class="sar" d="M158,24 L176,24"/>` + sX(167, 24) + sC(206, 24, 54, '시트룰린') + sA(234, 24, 246, 24) + sC(274, 24, 46, '아르지닌') + sT(128, 54, '↑ 쌓인다', 'em') + sT(150, 84, '자라게 하는 물질이 많을수록 앞 단계 결함', 'tn'), '영양요구주 Ⅱ형'),
+  () => sv(144, sT(186, 16, '젖당 없음', 'tn') + sT(254, 16, '젖당 있음', 'tn') + [['정상', '×', '○'], ['조절유전자 결실', '○', '○'], ['작동부위 결실', '○', '○'], ['프로모터 결실', '×', '×']].map(([l, a, b], i) => `<path class="pln" d="M12,${26 + i * 26} H290"/>` + sT(16, 44 + i * 26, l, 'pl', 'start') + sT(186, 44 + i * 26, a, a === '○' ? 'em' : 'pl') + sT(254, 44 + i * 26, b, b === '○' ? 'em' : 'pl')).join('') + sT(150, 140, '○ 전사됨 · × 전사 안 됨', 'tn'), '오페론 돌연변이 표'),
+  () => sv(100, [['Ⅰ', 'a', 'c', 0], ['Ⅱ', 'a', 'b', 1], ['Ⅲ', 'b', 'c', 0]].map(([n, p, q, on], i) => `<rect class="sc${on ? ' a' : ''}" x="${16 + i * 96}" y="10" width="84" height="54" rx="12"/>` + sT(58 + i * 96, 28, '세포 ' + n, 'pl') + sT(58 + i * 96, 50, p + ' · ' + q, 'em') + (on ? sOK(58 + i * 96, 80) : sX(58 + i * 96, 80))).join('') + sT(150, 98, 'X에 필요한 전사인자 a, b가 모두 있어야', 'tn'), '전사인자 조합'),
+  () => sv(100, sC(56, 24, 92, '마이오디') + sA(104, 24, 120, 24) + sC(166, 24, 84, '전사인자', 'g') + sA(210, 24, 222, 24) + sC(260, 24, 70, '마이오신', 'g') + sX(56, 50) + sT(56, 72, '위가 멈추면', 'tn') + sT(210, 72, '아래가 모두 멈춘다', 'em'), '핵심조절유전자 연쇄'),
+];
 
 /* 화면 전환, 단계 보기, 빈칸 풀이 */
 /* 단원: 세포와 물질대사(세포호흡 · 광합성) / 생물의 유전(코돈표). 단원마다 목록이 따로다 */
@@ -5049,10 +5115,8 @@ const NAVS = {
   ['정리', ['compare', 'ledger', 'ox', 'exam']],
 ],
   gene: [
-    ['유전자와 유전물질', ['inherit', 'disease', 'evidence', 'dnastruct', 'genome', 'replication']],
-    ['유전자의 발현', ['onegene', 'transcription', 'translation', 'operon', 'eukreg', 'develop']],
-    ['스킬', ['skills']],
-    ['코돈표 암기', ['codon', 'codonrule', 'codonquiz']],
+    ['유전자와 유전물질', ['inherit', 'skped', 'skpoly', 'disease', 'sknd', 'evidence', 'dnastruct', 'genome', 'replication', 'skdna']],
+    ['유전자의 발현', ['onegene', 'transcription', 'translation', 'codon', 'codonrule', 'codonquiz', 'operon', 'eukreg', 'develop', 'skexp']],
   ],
 };
 const UNITS = { gene: ['생물의 유전', '유전물질 · 유전자발현', 'inherit'], meta: ['세포와 물질대사', '세포호흡 · 광합성', 'home'] };   // 생물의 유전을 먼저
