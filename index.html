@@ -512,6 +512,9 @@ table.dq-ct td span{display:block;white-space:nowrap}
 .dq-prom b{padding:3px 10px;border-radius:4px;background:var(--sunk);color:var(--ink-2)}
 .dq-prom em{font-style:normal;padding:3px 14px;border:1.5px solid var(--ink-2);border-radius:4px}
 @media (max-width:520px){.dq-bogi,.dq-ask,.dq-opts{font-size:14px}}
+.skv .pd.ga{fill:url(#dqh)} .skv .pd.gb{fill:var(--line-strong)} .skv .pd.gab{fill:var(--ink)}
+.skv .dqh-bg{fill:var(--surface)} .skv .dqh-ln{stroke:var(--ink);stroke-width:1.6}
+.dq-seq b.sym{font-weight:700;color:var(--accent-strong,var(--accent));font-family:var(--font)}
 
 svg.stepping .keep.fut{opacity:1}
 svg [data-s]{transition:opacity .28s}
@@ -6238,7 +6241,7 @@ DG.dAux = { name: '1유전자 1효소 · 영양 요구', gen() {
 } };
 
 /* ===== 화면 ===== */
-const DEEP = { deep1: ['dPed', 'dMei', 'dDna', 'dMs'], deep2: ['dCod', 'dOpr', 'dEuk', 'dAux'] };
+const DEEP = { deep1: ['dPed2', 'dMei2', 'dMs'], deep2: ['dCod2', 'dOpr', 'dEuk', 'dAux'] };
 state.dq = {};
 function dqNew(id, k) {
   const keys = DEEP[id], kk = k || pick(keys);
@@ -6253,7 +6256,7 @@ function dqHTML(id) {
   return `<div class="cr-h"><span class="cr-n">✦</span><h2>심화 문제</h2><span class="sk-tag">${DG[s.k].name}</span></div>
 <div class="dq-body"><ul class="pz-intro">${p.intro.map(l => `<li>${mixed(l)}</li>`).join('')}</ul>${p.fig ? `<figure class="dq-fig">${p.fig}</figure>` : ''}
 <p class="dq-ask">이에 대한 설명으로 옳은 것만을 <span class="dq-bx">&lt;보기&gt;</span>에서 있는 대로 고른 것은? ${fh(p.note || '')}</p>
-<div class="dq-bogi"><b>&lt;보 기&gt;</b>${p.st.map((x, i) => `<p><span>${KR[i]}.</span>${mixed(x.t)}</p>`).join('')}</div>
+<div class="dq-bogi"><b>&lt;보 기&gt;</b>${p.st.map((x, i) => `<p><span>${KR[i]}.</span><span>${mixed(x.t)}</span></p>`).join('')}</div>
 <div class="dq-opts">${p.opts.map((o, i) => `<span>${CIRC[i]} ${o[1]}</span>`).join('')}</div>
 <div class="ex-btns" role="group" aria-label="답 고르기">${[1, 2, 3, 4, 5].map(k => `<button type="button" class="ex-btn${cls(k)}" data-dqp="${k}" ${done ? 'disabled' : ''} aria-label="${k}번">${CIRC[k - 1]}</button>`).join('')}</div>
 ${done ? `<div class="ex-fb" aria-live="polite"><b class="${peek ? '' : ok ? 'ok' : 'no'}">${peek ? '' : ok ? '맞혔습니다 · ' : '틀렸습니다 · '}정답 ${CIRC[p.ans - 1]} ${p.opts[p.ans - 1][1]}</b>
@@ -6270,8 +6273,8 @@ const dqBoard = (id, title, lead) => ({
     return `${boardHead(this)}<div class="toolbar">${seg}</div><div class="crs"><section class="cr sk-pr dq" id="dq-${id}">${dqHTML(id)}</section></div>`;
   },
 });
-BOARDS.deep1 = dqBoard('deep1', '심화 · 유전자와 유전물질', '평가원 기출에서 자주 나온 조건(가계도와 DNA 상대량, 감수 분열 세포의 DNA 상대량, 이중 가닥 DNA의 염기 조성, DNA 복제 실험)을 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
-BOARDS.deep2 = dqBoard('deep2', '심화 · 유전자의 발현', '평가원 기출에서 자주 나온 조건(전사 주형 가닥과 돌연변이, 젖당 오페론 돌연변이, 진핵생물 전사 조절, 영양 요구 돌연변이)을 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
+BOARDS.deep1 = dqBoard('deep1', '심화 · 유전자와 유전물질', '평가원 기출에서 자주 나온 조건(두 형질 가계도와 ㉠~㉢으로 가린 DNA 상대량 표, ㉠~㉣으로 가린 감수 분열 세포 표, DNA 복제 실험)을 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
+BOARDS.deep2 = dqBoard('deep2', '심화 · 유전자의 발현', '평가원 기출에서 자주 나온 조건(㉠~㉣으로 가린 염기 서열과 돌연변이를 푸는 코돈 추론, 젖당 오페론 돌연변이, 진핵생물 전사 조절, 영양 요구 돌연변이)을 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
 function dqPaint(id) { const el = document.getElementById('dq-' + id); if (el) el.innerHTML = tx(dqHTML(id)); }
 document.addEventListener('click', e => {
   const id = state.board; if (!DEEP[id]) return;
@@ -6282,6 +6285,267 @@ document.addEventListener('click', e => {
   if (t.dataset.dqs) { s.pick = 0; dqPaint(id); return; }
   if (t.dataset.dqp) { if (s.pick != null) return; s.pick = +t.dataset.dqp; dqPaint(id); }
 });
+
+/* ---------- 심화 문제 (2): 평가원식 ? 표 · 기호 추론 문항 ----------
+   ㉠~㉣처럼 값을 숨긴 기호와 ? 칸을 넣고, 모든 경우를 세어 답이 하나로 정해질 때만 낸다. */
+const SYM = ['㉠', '㉡', '㉢', '㉣'];
+
+/* ===== 가계도 2형질 + 기호로 가린 DNA 상대량 표 ===== */
+function ped2Svg(F) {
+  const P = { 1: [70, 22], 2: [150, 22], 3: [44, 82], 4: [150, 82], 5: [236, 82], 6: [168, 142], 7: [222, 142] };
+  const cls = f => f.on[0] && f.on[1] ? 'gab' : f.on[0] ? 'ga' : f.on[1] ? 'gb' : '';
+  const sym = i => { const [x, y] = P[i], c = cls(F[i]); return (F[i].sex === 'm' ? `<rect class="pd ${c}" x="${x - 8}" y="${y - 8}" width="16" height="16" rx="2"/>` : `<circle class="pd ${c}" cx="${x}" cy="${y}" r="8.5"/>`) + sT(x, y + 25, String(i), 'tn'); };
+  let s = `<defs><pattern id="dqh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" class="dqh-bg"/><line x1="0" y1="0" x2="0" y2="4" class="dqh-ln"/></pattern></defs>`;
+  s += pMar(70, 150, 22) + `<path class="pln" d="M110,22 V52 M44,52 H150 M44,52 V73 M150,52 V73"/>` + pMar(150, 236, 82) + `<path class="pln" d="M193,82 V112 M168,112 H222 M168,112 V133 M222,112 V133"/>`;
+  for (let i = 1; i <= 7; i++) s += sym(i);
+  const lg = [['', '정상'], ['ga', '(가) 발현'], ['gb', '(나) 발현'], ['gab', '(가), (나) 발현']];
+  lg.forEach(([c, t], k) => { const x = 14 + (k % 2) * 140, y = 186 + Math.floor(k / 2) * 22; s += `<rect class="pd ${c}" x="${x - 7}" y="${y - 7}" width="14" height="14" rx="2"/>` + sT(x + 12, y + 4, t, 'tn', 'start'); });
+  return sv(222, s, '가계도');
+}
+const MD2 = []; for (const xt of [0, 1]) for (const d0 of [0, 1]) for (const d1 of [0, 1]) MD2.push({ xt, m: [0, 1].map(k => (k === xt ? 'X' : 'A') + ([d0, d1][k] ? 'D' : 'R')) });
+const md2Txt = c => `(가) ${MODE_KO[c.m[0]]}, (나) ${MODE_KO[c.m[1]]}`;
+DG.dPed2 = { name: '가계도 · ? 표 추론', gen() {
+  const AL = [['A', 'a'], ['B', 'b']];
+  const cnt = (mode, sex, g, al) => { const n = nAl(mode, sex), dom = mode[1] === 'D', up = dom ? g : n - g; return al === al.toUpperCase() ? up : n - up; };   // 대문자 수 → 해당 대립유전자 수
+  for (let t = 0; t < 500; t++) {
+    const F = [null, { sex: 'm' }, { sex: 'f' }, { sex: pick(['m', 'f']) }, { sex: pick(['m', 'f']) }];
+    F[5] = { sex: F[4].sex === 'm' ? 'f' : 'm' }; F[6] = { sex: pick(['m', 'f']) }; F[7] = { sex: pick(['m', 'f']) };
+    const C = pick(MD2);
+    const G = [0, 1].map(k => {
+      const m = C.m[k], g = [null]; g[1] = pick(genos(m, 'm')); g[2] = pick(genos(m, 'f'));
+      const kid = (fa, mo, sex) => { const d = kidDist(m, fa, mo, sex); let r = Math.random(); for (const [kk, p] of Object.entries(d)) { if ((r -= p) <= 1e-12) return +kk; } return +Object.keys(d).pop(); };
+      g[3] = kid(g[1], g[2], F[3].sex); g[4] = kid(g[1], g[2], F[4].sex); g[5] = pick(genos(m, F[5].sex));
+      const [fa, mo] = F[4].sex === 'm' ? [g[4], g[5]] : [g[5], g[4]];
+      g[6] = kid(fa, mo, F[6].sex); g[7] = kid(fa, mo, F[7].sex); return g;
+    });
+    for (let i = 1; i <= 7; i++) F[i].on = [0, 1].map(k => phenoOf(C.m[k], F[i].sex, G[k][i]));
+    if ([0, 1].some(k => { const n = F.slice(1).filter(f => f.on[k]).length; return n < 2 || n > 5; })) continue;
+    const Fk = k => F.map(f => f && { sex: f.sex, on: f.on[k] });
+    const byPed = MD2.filter(c => [0, 1].every(k => pedAll(c.m[k], Fk(k)).length));
+    if (byPed.length < 3) continue;
+    // 표: 구성원 3~4명 × 두 대립유전자(각 형질에서 하나씩), 값은 ㉠㉡㉢ = 0, 1, 2 순서 없이
+    const who = shuffle([1, 2, 3, 4, 5, 6, 7]).slice(0, rI(3, 4)).sort((a, b) => a - b);
+    const al = [pick(AL[0]), pick(AL[1])];
+    const lab = shuffle([0, 1, 2]);   // ㉠㉡㉢의 값
+    const truth = who.map(i => [0, 1].map(k => cnt(C.m[k], F[i].sex, G[k][i], al[k])));
+    const cell = truth.map(r => r.map(v => ({ s: lab.indexOf(v), show: true })));
+    if (new Set(truth.flat()).size < 3) continue;
+    const perms3 = permsOf([0, 1, 2]);
+    const solve = () => {
+      const out = [];
+      for (const c of byPed) {
+        const R = [0, 1].map(k => pedAll(c.m[k], Fk(k)));
+        for (const lb of perms3) {
+          const ok = k => R[k].filter(g => who.every((i, r) => { const x = cell[r][k]; return !x.show || lb[x.s] === cnt(c.m[k], F[i].sex, g[i], al[k]); }));
+          const R0 = ok(0), R1 = ok(1); if (!R0.length || !R1.length) continue;
+          out.push({ c, lb, R0, R1 });
+        }
+      }
+      return out;
+    };
+    const key = o => o.c.m.join() + o.lb.join();
+    let S = solve(); if (uniqBy(S, key).length !== 1 || S[0].c !== C) continue;
+    for (const [r, k] of shuffle(who.flatMap((_, r) => [[r, 0], [r, 1]]))) { if (cell.flat().filter(x => !x.show).length >= 3) break; cell[r][k].show = false; S = solve(); if (uniqBy(S, key).length !== 1) { cell[r][k].show = true; S = solve(); } }
+    const { R0, R1 } = S[0], RR = [R0, R1];
+    const pool = [], kp = rI(0, 1), nm = ['(가)', '(나)'];
+    pool.push({ ...pick([{ g: 'dom', t: `${nm[kp]}는 우성 형질이다.`, v: C.m[kp][1] === 'D' }, { g: 'dom', t: `${nm[kp]}는 열성 형질이다.`, v: C.m[kp][1] === 'R' }]), w: `${md2Txt(C)} 형질이다.` });
+    const kx = rI(0, 1);
+    pool.push({ g: 'chr', t: `${nm[kx]}의 유전자는 X 염색체에 있다.`, v: C.xt === kx, w: `${nm[C.xt]}의 유전자가 X 염색체에 있다.` });
+    const sI = rI(0, 2), sv2 = pick([0, 1, 2]);
+    pool.push({ g: 'sym', t: `${SYM[sI]}은 ${sv2}이다.`, v: lab[sI] === sv2, w: `㉠=${lab[0]}, ㉡=${lab[1]}, ㉢=${lab[2]}이다.` });
+    const both = [1, 2, 3, 4, 5, 6, 7].filter(i => [0, 1].every(k => same(RR[k], g => g[i])));
+    const hetI = both.filter(i => [0, 1].every(k => nAl(C.m[k], F[i].sex) === 2));
+    if (hetI.length) { const i = pick(hetI), v = [0, 1].every(k => RR[k][0][i] === 1);
+      pool.push({ g: 'het', t: `${i}의 (가)와 (나)의 유전자형은 모두 이형 접합성이다.`, v, w: `${i}의 유전자형은 ${gName2(C.m[0], F[i].sex, RR[0][0][i], 'A')}, ${gName2(C.m[1], F[i].sex, RR[1][0][i], 'B')}이다.` }); }
+    // 가계도 구성원 중 특정 대립유전자를 가진 사람 수 (모든 경우에 같을 때)
+    const qk = rI(0, 1), qa = pick(AL[qk]);
+    const has = g => [1, 2, 3, 4, 5, 6, 7].filter(i => cnt(C.m[qk], F[i].sex, g[i], qa) > 0).length;
+    if (same(RR[qk], has)) { const n = has(RR[qk][0]), ok = Math.random() < 0.5, nv = ok ? n : pick([n - 1, n + 1].filter(x => x >= 0));
+      pool.push({ g: 'has', t: `이 가계도 구성원 1~7 중 ${qa}를 가진 사람은 ${nv}명이다.`, v: nv === n, w: `${qa}를 가진 사람은 ${[1, 2, 3, 4, 5, 6, 7].filter(i => cnt(C.m[qk], F[i].sex, RR[qk][0][i], qa) > 0).join(', ')}(${n}명)이다.` }); }
+    const pf = g => F[4].sex === 'm' ? [g[4], g[5]] : [g[5], g[4]];
+    const pBoth = (g0, g1) => ['m', 'f'].reduce((s, sx) => s + 0.5 * pOn(C.m[0], ...pf(g0), sx) * pOn(C.m[1], ...pf(g1), sx), 0);
+    const vals = new Set(); R0.forEach(a => R1.forEach(b => vals.add(fracP(pBoth(a, b)))));
+    if (vals.size === 1) { const tv = [...vals][0], ok = Math.random() < 0.5, alt = pick(['1/2', '1/4', '1/8', '3/8', '3/16', '1/16', '0'].filter(x => x !== tv));
+      pool.push({ g: 'prob', t: `6의 동생이 태어날 때, 이 아이에게서 (가)와 (나)가 모두 발현될 확률은 ${ok ? tv : alt}이다.`, v: ok, w: `4와 5의 유전자형으로 계산하면 ${tv}이다.` }); }
+    if (pool.length < 4) continue;
+    const head = ['구성원', ...who.map(String)];
+    const rows = [0, 1].map(k => [`${al[k]}의 DNA 상대량`, ...who.map((_, r) => cell[r][k].show ? SYM[cell[r][k].s] : '?')]);
+    const gl = i => `${i}: ${gName2(C.m[0], F[i].sex, R0[0][i], 'A')}${same(R0, g => g[i]) ? '' : '(?)'} ${gName2(C.m[1], F[i].sex, R1[0][i], 'B')}${same(R1, g => g[i]) ? '' : '(?)'}`;
+    const sol = `가계도만 보면 가능한 경우가 ${byPed.length}가지이다(${byPed.map(md2Txt).join(' / ')}). 표의 ㉠~㉢에 0, 1, 2를 하나씩 넣어 보면 모두 맞는 경우는 *${md2Txt(C)}*, ㉠=${lab[0]}, ㉡=${lab[1]}, ㉢=${lab[2]}뿐이다.<br>구성원의 유전자형(괄호 ?는 하나로 정해지지 않음) — ${[1, 2, 3, 4, 5, 6, 7].map(gl).join(', ')}.`;
+    return { pool, intro: ['(가)는 대립유전자 A와 a에 의해, (나)는 대립유전자 B와 b에 의해 결정된다. A는 a에 대해, B는 b에 대해 각각 완전 우성이다.', '(가)와 (나)의 유전자 중 하나는 X 염색체에, 나머지 하나는 상염색체에 있다.', '가계도는 구성원 1~7에게서 (가)와 (나)의 발현 여부를 나타낸 것이다.', `표는 구성원 ${who.join(', ')}에서 체세포 1개당 ${al[0]}와 ${al[1]}의 DNA 상대량을 나타낸 것이다. ㉠~㉢은 0, 1, 2를 순서 없이 나타낸 것이다.`],
+      fig: ped2Svg(F) + dTab(head, rows), note: `(단, 돌연변이와 교차는 고려하지 않으며, A, a, B, b 각각의 1개당 DNA 상대량은 1이다.)`, sol };
+  }
+  return null;
+} };
+function gName2(m, sex, g, U) {   // g: 발현 대립유전자 수 → 문자 유전자형
+  const L = U.toLowerCase(), dom = m[1] === 'D', n = nAl(m, sex), up = dom ? g : n - g;
+  if (m[0] !== 'X') return up === 2 ? U + U : up === 1 ? U + L : L + L;
+  if (sex === 'm') return `X^${up ? U : L}Y`;
+  return up === 2 ? `X^${U}X^${U}` : up === 1 ? `X^${U}X^${L}` : `X^${L}X^${L}`;
+}
+
+/* ===== 감수 분열 세포 + 대립유전자를 ㉠~㉣로 가린 표 ===== */
+DG.dMei2 = { name: '감수 분열 · ? 표 추론', gen() {
+  const all = [];
+  for (const sex of ['m', 'f']) for (const xt of ['A', 'B']) for (const gA of [0, 1, 2]) for (const gB of (sex === 'm' ? [0, 1] : [0, 1, 2])) all.push({ sex, xt, gA, gB });
+  const hs = [[0, 0], [0, 1], [1, 0], [1, 1]], TY = MEI.map(x => x[0]), P4 = permsOf(TY), L4 = permsOf([0, 1, 2, 3]);
+  // 미리 계산: 사람 × 세포 종류 → 가능한 [A, a, B, b] 목록
+  const memo = all.map(Q => Object.fromEntries(TY.map(ty => [ty, uniqBy(hs.map(h => meiCells(Q.sex, Q.xt, Q.gA, Q.gB, ty, h)), v => v.join())])));
+  const ALN = ['A', 'a', 'B', 'b'];
+  for (let t = 0; t < 200; t++) {
+    const qi = pick(all.map((q, i) => i).filter(i => all[i].sex === 'm')), P = all[qi];
+    const perm = shuffle(TY.slice());
+    const k1 = pick([0, 1]), k2 = pick([2, 3]), rest = [0, 1, 2, 3].filter(x => x !== k1 && x !== k2);
+    const lab = [k1, k2, ...shuffle(rest)];   // lab[c] = 열 c가 가리키는 대립유전자 번호 (앞 두 열은 이름을 보여 준다)
+    const HD = [ALN[k1], ALN[k2], '㉠', '㉡'];
+    const LBS = L4.filter(l => l[0] === k1 && l[1] === k2);
+    const vals = perm.map(ty => pick(memo[qi][ty]));
+    const disp = vals.map(v => lab.map(j => v[j]));   // 표에 보이는 값
+    const shown = disp.map(r => r.map(() => true));
+    const solve = () => {
+      const out = [];
+      all.forEach((Q, q) => { for (const pm of P4) {
+        const opts = pm.map((ty, i) => memo[q][ty]);
+        for (const lb of LBS) {
+          if (opts.every((o, i) => o.some(v => lb.every((j, c) => !shown[i][c] || v[j] === disp[i][c])))) out.push({ q, pm, lb });
+        } } });
+      return out;
+    };
+    const key = o => o.q + o.pm.join() + o.lb.join();
+    let S = solve(); if (S.length !== 1) continue;
+    for (const [i, c] of shuffle([0, 1, 2, 3].flatMap(i => [0, 1, 2, 3].map(c => [i, c])))) {
+      if (shown.flat().filter(x => !x).length >= 6) break;
+      shown[i][c] = false; S = solve(); if (S.length !== 1) { shown[i][c] = true; }
+    }
+    S = solve();
+    const name = ty => MEI.find(x => x[0] === ty)[1];
+    const pool = [];
+    const c0 = rI(2, 3), a0 = pick(rest);
+    pool.push({ g: 'lab', t: `${HD[c0]}은 ${ALN[a0]}이다.`, v: lab[c0] === a0, w: `㉠은 ${ALN[lab[2]]}, ㉡은 ${ALN[lab[3]]}이다.` });
+    const i0 = rI(0, 3), ty0 = pick(TY);
+    pool.push({ g: 'type', t: `${J(i0, '은', '는')} ${name(ty0)}이다.`, v: perm[i0] === ty0, w: `${perm.map((ty, i) => `${RMN[i]} ${name(ty)}`).join(', ')}.` });
+    pool.push({ ...pick([{ g: 'xt', t: '(가)의 유전자는 X 염색체에 있다.', v: P.xt === 'A' }, { g: 'xt', t: '(나)의 유전자는 X 염색체에 있다.', v: P.xt === 'B' }]), w: `2n 세포에서 대립유전자가 하나뿐인 ${P.xt === 'A' ? '(가)' : '(나)'}의 유전자가 X 염색체에 있고, P는 남자이다.` });
+    const gAt = P.xt === 'B' ? P.gA : P.gB;
+    if (!(P.xt === 'A')) pool.push({ g: 'hom', t: 'P의 (가)의 유전자형은 동형 접합성이다.', v: gAt !== 1, w: `P의 (가)의 유전자형은 ${gAt === 2 ? 'AA' : gAt === 1 ? 'Aa' : 'aa'}이다.` });
+    else { const gb = P.gA; pool.push({ g: 'hom', t: 'P의 (나)의 유전자형은 동형 접합성이다.', v: gb !== 1, w: `P의 (나)의 유전자형은 ${gb === 2 ? 'BB' : gb === 1 ? 'Bb' : 'bb'}이다.` }); }
+    const hid = [0, 1, 2, 3].flatMap(i => [0, 1, 2, 3].map(c => [i, c])).filter(([i, c]) => !shown[i][c]);
+    for (const _ of [0, 1, 2, 3]) {
+      if (hid.length < 2) break;
+      const [[i, c], [k, d]] = shuffle(hid.slice()).slice(0, 2);
+      const vs = new Set(); memo[qi][perm[i]].forEach(u => memo[qi][perm[k]].forEach(v => {
+        if ([0, 1, 2, 3].every(cc => !shown[i][cc] || u[lab[cc]] === disp[i][cc]) && [0, 1, 2, 3].every(cc => !shown[k][cc] || v[lab[cc]] === disp[k][cc])) vs.add(u[lab[c]] + v[lab[d]]); }));
+      if (vs.size !== 1) continue;
+      const tv = disp[i][c] + disp[k][d], ok = Math.random() < 0.5, alt = pick([0, 1, 2, 3, 4, 6].filter(x => x !== tv));
+      pool.push({ g: 'sum', t: `${RMN[i]}의 ${HD[c]}의 DNA 상대량과 ${RMN[k]}의 ${HD[d]}의 DNA 상대량을 더한 값은 ${ok ? tv : alt}이다.`, v: ok, w: `${disp[i][c]} + ${disp[k][d]} = ${tv}이다.` });
+      break;
+    }
+    if (pool.length < 4) continue;
+    const rows = disp.map((r, i) => [RMN[i], ...r.map((v, c) => shown[i][c] ? v : '?')]);
+    const sol = `G_1기 세포와 감수 1분열 중기 세포는 2n, 감수 2분열 중기 세포와 생식세포는 n이다. 복제된 세포(감수 1분열·2분열 중기)는 값이 모두 짝수다. ㉠과 ㉡에 남은 두 대립유전자를 넣고 세포 종류를 맞춰 보면 모두 맞는 경우는 하나뿐이다: ㉠ ${ALN[lab[2]]}, ㉡ ${ALN[lab[3]]}; ${perm.map((ty, i) => `${RMN[i]} ${name(ty)}`).join(', ')}.<br>2n 세포에서 대립유전자 쌍의 값을 더하면 상염색체 쪽은 2(복제 후 4), X 염색체 쪽은 1(복제 후 2)이므로 P는 남자이고 ${P.xt === 'A' ? '(가)' : '(나)'}의 유전자가 X 염색체에 있다.`;
+    return { pool, intro: ['사람의 유전 형질 (가)는 대립유전자 A와 a에 의해, (나)는 대립유전자 B와 b에 의해 결정된다. (가)와 (나)의 유전자 중 하나는 상염색체에, 나머지 하나는 X 염색체에 있다.', `표는 사람 P의 세포 Ⅰ~Ⅳ에서 ${HD[0]}, ${HD[1]}, ㉠, ㉡의 DNA 상대량을 나타낸 것이다. Ⅰ~Ⅳ는 G_1기 세포, 감수 1분열 중기 세포, 감수 2분열 중기 세포, 생식세포를 순서 없이 나타낸 것이고, ㉠과 ㉡은 ${ALN[rest[0]]}와 ${ALN[rest[1]]}를 순서 없이 나타낸 것이다.`],
+      fig: dTab(['세포', ...HD], rows), note: '(단, 돌연변이와 교차는 고려하지 않으며, A, a, B, b 각각의 1개당 DNA 상대량은 1이다.)', sol };
+  }
+  return null;
+} };
+
+/* ===== 코돈 추론: ㉠~㉣로 가린 염기 서열 + 돌연변이 ===== */
+const DCOMP = { A: 'T', T: 'A', G: 'C', C: 'G' };
+DG.dCod2 = { name: '코돈 추론 · ㉠~㉣ 서열', gen() {
+  const NB = ['A', 'C', 'G', 'T'], KO = c => AA1[c][1];
+  const PROPS = [['퓨린 계열', ['A', 'G']], ['피리미딘 계열', ['C', 'T']]];
+  for (let t = 0; t < 400; t++) {
+    const k = rI(6, 8);
+    let lead = ''; for (let i = 0; i < rI(3, 5); i++) lead += pick(NB);
+    const cod = []; for (let i = 0; i < k - 1; i++) cod.push(randCodon());
+    const stop = pick(['UAA', 'UAG', 'UGA']);
+    let tail = ''; for (let i = 0; i < rI(6, 9); i++) tail += pick(NB);
+    const coding = lead + 'ATG' + cod.join('').replace(/U/g, 'T') + stop.replace(/U/g, 'T') + tail;
+    const X = orf(dnaRna(coding)); if (!X || X.st !== lead.length || X.aa.length !== k) continue;
+    const isT = Math.random() < 0.5, shown = isT ? revc(coding) : coding, L = shown.length;
+    // 가릴 구간: 시작 코돈과 겹치게 넓게
+    const a = rI(2, 5), b = Math.min(L - 3, a + rI(16, 22));
+    const map = shuffle(NB.slice());   // ㉠~㉣ → 염기
+    const [pn, pb] = pick(PROPS); const prop = [0, 1, 2, 3].filter(i => pb.includes(map[i]));   // 성질을 공유하는 두 기호
+    const masked = [...shown].map((c, i) => i >= a && i < b ? SYM[map.indexOf(c)] : c);
+    // 돌연변이 y: 두 가지 중 하나
+    const typ = pick(['d2i1', 'del1', 'sub']);
+    const stIdx = coding.length;   // coding 기준
+    let mc = null, desc = '';
+    if (typ === 'd2i1') {   // 연속된 같은 염기 2개 결실 + 다른 위치에 1개 삽입 (coding 기준)
+      const runs = []; for (let i = lead.length + 3; i + 1 < lead.length + 3 * k; i++) if (coding[i] === coding[i + 1]) runs.push(i);
+      if (!runs.length) continue;
+      const r = pick(runs), ip = rI(lead.length + 3, lead.length + 3 * k - 1), ib = pick(NB);
+      const d = coding.slice(0, r) + coding.slice(r + 2), ip2 = ip > r ? ip - 2 : ip; if (Math.abs(ip - r) < 3) continue;
+      mc = d.slice(0, ip2) + ib + d.slice(ip2);
+      desc = 'y는 x의 전사 주형 가닥에서 연속된 2개의 동일한 염기가 1회 결실되고, 다른 위치에 1개의 염기가 삽입된 것이다.';
+    } else if (typ === 'del1') {
+      const p = rI(lead.length + 3, lead.length + 3 * k - 1); mc = coding.slice(0, p) + coding.slice(p + 1);
+      desc = 'y는 x의 전사 주형 가닥에서 1개의 염기가 결실된 것이다.';
+    } else {
+      const p = rI(lead.length + 3, lead.length + 3 * k - 1), nb = pick(NB.filter(x => x !== coding[p])); mc = coding.slice(0, p) + nb + coding.slice(p + 1);
+      desc = 'y는 x의 전사 주형 가닥에서 1개의 염기가 다른 염기로 치환된 것이다.';
+    }
+    const Y = orf(dnaRna(mc)); if (!Y || Y.st !== X.st || Y.aa.length < 3 || Y.aa.join() === X.aa.join()) continue;
+    // 가능한 모든 y (같은 종류의 돌연변이)
+    const allY = cd => {
+      // 돌연변이 위치는 X의 번역 구간(시작 코돈 뒤 ~ 종결 코돈) 안으로 한정한다
+      const out = [], x0 = orf(dnaRna(cd)), lo = x0.st + 3, hi = Math.min(cd.length, x0.st + 3 * x0.aa.length + 3);
+      if (typ === 'd2i1') { for (let r = lo; r + 1 < hi; r++) { if (cd[r] !== cd[r + 1]) continue; const d = cd.slice(0, r) + cd.slice(r + 2); for (let ip = lo; ip <= hi - 2; ip++) { if (ip === r) continue; for (const ib of NB) out.push({ s: d.slice(0, ip) + ib + d.slice(ip), m: { r, ip, ib, del: cd[r] } }); } } }
+      else if (typ === 'del1') { for (let p = lo; p < hi; p++) out.push({ s: cd.slice(0, p) + cd.slice(p + 1), m: { p, del: cd[p] } }); }
+      else { for (let p = lo; p < hi; p++) for (const nb of NB) if (nb !== cd[p]) out.push({ s: cd.slice(0, p) + nb + cd.slice(p + 1), m: { p, nb } }); }
+      return out;
+    };
+    // 조건: X는 k개, Y는 m개, 그리고 필요하면 아미노산 단서를 더한다
+    const facts = [{ t: `X는 ${k}개의 아미노산으로 구성된다.`, fx: x => x.aa.length === k }, { t: `Y는 ${Y.aa.length}개의 아미노산으로 구성된다.`, fy: y => y.aa.length === Y.aa.length }];
+    const extra = shuffle([
+      ...[2, 3, 4].filter(i => i <= k).map(i => ({ t: `X의 ${i}번째 아미노산은 ${KO(X.aa[i - 1])}이다.`, fx: x => x.aa[i - 1] === X.aa[i - 1] })),
+      ...[2, 3].filter(i => i <= Y.aa.length).map(i => ({ t: `Y의 ${i}번째 아미노산은 ${KO(Y.aa[i - 1])}이다.`, fy: y => y.aa[i - 1] === Y.aa[i - 1] })),
+      { t: `X의 합성에 사용된 종결 코돈은 ${X.stop}이다.`, fx: x => x.stop === X.stop },
+    ]);
+    const cands = [];
+    for (const orient of [0, 1]) for (const mp of permsOf(NB)) {
+      if (![0, 1, 2, 3].filter(i => pb.includes(mp[i])).every(i => prop.includes(i)) || prop.some(i => !pb.includes(mp[i]))) continue;
+      const sh = masked.map(c => SYM.includes(c) ? mp[SYM.indexOf(c)] : c).join(''), cd = orient ? revc(sh) : sh;
+      const x = orf(dnaRna(cd)); if (!x) continue;
+      cands.push({ orient, mp, cd, x, ys: null });
+    }
+    const ysOf = c => c.ys || (c.ys = allY(c.cd).map(v => ({ y: orf(dnaRna(v.s)), m: v.m })).filter(o => o.y && o.y.st === c.x.st));
+    const evalF = (fs) => {
+      const sols = [];
+      for (const c of cands) {
+        if (!fs.every(f => !f.fx || f.fx(c.x))) continue;
+        for (const { y, m } of ysOf(c)) if (fs.every(f => !f.fy || f.fy(y))) sols.push({ ...c, y, m });
+      }
+      return sols;
+    };
+    let fs = facts.slice(), S = evalF(fs);
+    const ck = s => s.orient + s.mp.join();
+    for (const e of extra) { if (uniqBy(S, ck).length === 1) break; const nf = [...fs, e], nS = evalF(nf); if (nS.length && nS.length < S.length) { fs = nf; S = nS; } }
+    if (uniqBy(S, ck).length !== 1 || !S.length || S[0].mp.join() !== map.join() || S[0].orient !== (isT ? 1 : 0)) continue;
+    if (fs.length > 4) continue;
+    const pool = [];
+    const si = rI(0, 3), sb = pick(NB);
+    const BK = { A: '아데닌(A)', C: '사이토신(C)', G: '구아닌(G)', T: '타이민(T)' };
+    pool.push({ g: 'lab', t: `${SYM[si]}은 ${BK[sb]}이다.`, v: map[si] === sb, w: `㉠은 ${map[0]}, ㉡은 ${map[1]}, ㉢은 ${map[2]}, ㉣은 ${map[3]}이다.` });
+    pool.push({ ...pick([{ g: 'tm', t: '제시된 가닥은 전사 주형 가닥이다.', v: isT }, { g: 'tm', t: '제시된 가닥은 전사 주형 가닥이 아니다.', v: !isT }]), w: `mRNA는 ${isT ? '제시된 가닥과 상보적' : '제시된 가닥과 서열이 같다(T 대신 U)'}이다.` });
+    if (same(S, s => s.y.stop)) { const q = pick(['UAA', 'UAG', 'UGA']); pool.push({ g: 'sy', t: `Y의 합성에 사용된 종결 코돈은 ${q}이다.`, v: q === Y.stop, w: `Y의 종결 코돈은 ${Y.stop}이다.` }); }
+    if (!fs.some(f => /종결 코돈/.test(f.t))) { const q = pick(['UAA', 'UAG', 'UGA']); pool.push({ g: 'sx', t: `X의 합성에 사용된 종결 코돈은 ${q}이다.`, v: q === X.stop, w: `X의 종결 코돈은 ${X.stop}이다.` }); }
+    const ix = [2, 3, 4, 5, 6].filter(i => i <= k && !fs.some(f => f.t.startsWith(`X의 ${i}번째`)));
+    if (ix.length) { const i = pick(ix), tr = Math.random() < 0.5, wa = pick(Object.keys(AA1).filter(c => c !== '*' && c !== X.aa[i - 1]));
+      pool.push({ g: 'ax', t: `X의 ${i}번째 아미노산은 ${KO(tr ? X.aa[i - 1] : wa)}이다.`, v: tr, w: `X는 ${X.aa.map(KO).join('-')}이다.` }); }
+    const iy = [2, 3, 4, 5].filter(i => i <= Math.min(Y.aa.length, k) && same(S, s => s.y.aa[i - 1]));
+    if (iy.length) { const i = pick(iy); pool.push({ g: 'xy', t: `X와 Y의 ${i}번째 아미노산은 같다.`, v: X.aa[i - 1] === Y.aa[i - 1], w: `X의 ${i}번째는 ${KO(X.aa[i - 1])}, Y의 ${i}번째는 ${KO(Y.aa[i - 1])}이다.` }); }
+    if (typ !== 'sub' && same(S, s => 'AG'.includes(s.m.del))) { const pu = 'AG'.includes(S[0].m.del), ask = pick(['퓨린', '피리미딘']);
+      pool.push({ g: 'del', t: `y에서 결실된 염기${typ === 'd2i1' ? '들' : ''}은 ${ask} 계열 염기이다.`, v: (ask === '퓨린') === pu, w: `결실된 염기는 (전사 주형이 아닌 가닥 기준) ${S[0].m.del}${typ === 'd2i1' ? S[0].m.del : ''}이므로 전사 주형 가닥에서는 ${DCOMP[S[0].m.del]}${typ === 'd2i1' ? DCOMP[S[0].m.del] : ''}이다. 두 가닥 모두에서 ${pu ? '퓨린 · 피리미딘' : '피리미딘 · 퓨린'}이 짝을 이루므로 이 문장은 주형 가닥 기준으로 판단한다.` });
+      const last = pool[pool.length - 1], tb = DCOMP[S[0].m.del], tpu = 'AG'.includes(tb); last.v = (ask === '퓨린') === tpu; last.w = `결실된 염기는 전사 주형 가닥 기준 ${tb}${typ === 'd2i1' ? tb : ''}로, ${tpu ? '퓨린' : '피리미딘'} 계열이다.`; }
+    if (pool.length < 4) continue;
+    const seq = `<div class="dq-seq">5′-${masked.map(c => SYM.includes(c) ? `<b class="sym">${c}</b>` : c).join('')}-3′</div>`;
+    const sol = `㉠~㉣에 ${pn} 조건을 만족하도록 A, C, G, T를 넣고, 제시된 가닥이 주형 가닥인 경우와 아닌 경우를 모두 읽어 본다. 조건(X ${k}개${fs.slice(2).length ? ', ' + fs.slice(2).map(f => f.t.replace(/이다\.$/, '')).join(', ') : ''})을 모두 만족하는 경우는 ㉠ ${map[0]}, ㉡ ${map[1]}, ㉢ ${map[2]}, ㉣ ${map[3]}이고 제시된 가닥은 ${isT ? '전사 주형 가닥' : '전사 주형 가닥이 아닌 가닥'}이다.<br>mRNA: 5′-${dnaRna(coding)}-3′ → X = ${X.aa.map(KO).join('-')}(종결 ${X.stop}).<br>Y = ${Y.aa.map(KO).join('-')}(종결 ${Y.stop}).`;
+    return { pool, intro: ['다음은 어떤 진핵생물의 유전자 x와, x에서 돌연변이가 일어난 유전자 y의 발현에 대한 자료이다.', 'x와 y로부터 각각 폴리펩타이드 X와 Y가 합성된다.', `x의 DNA 이중 가닥 중 한 가닥의 염기 서열은 다음과 같다. ㉠~㉣은 A, C, G, T를 순서 없이 나타낸 것이고, ${SYM[prop[0]]}과 ${SYM[prop[1]]}은 ${pn} 염기이다.`, desc, ...fs.map(f => f.t), 'X와 Y의 합성은 개시 코돈 AUG에서 시작하여 종결 코돈에서 끝나며, 표는 유전부호를 나타낸 것이다.'],
+      fig: seq + dCodeTab(), note: '(단, 제시된 돌연변이 이외의 핵산 염기 서열 변화는 고려하지 않는다.)', sol };
+  }
+  return null;
+} };
 
 /* 화면 전환, 단계 보기, 빈칸 풀이 */
 /* 단원: 세포와 물질대사(세포호흡 · 광합성) / 생물의 유전(코돈표). 단원마다 목록이 따로다 */
