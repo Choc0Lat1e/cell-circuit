@@ -882,7 +882,7 @@ figure{margin:0}
 <div class="top"><button type="button" class="menu-btn" aria-label="회로 목록 열기" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><a class="brand" href="#home"><b>CIRCUIT</b><span>세포호흡 · 광합성</span></a><button type="button" class="btn sm ghost prefs-btn" aria-expanded="false" aria-controls="prefs">표기 · 범위</button></div>
 <div class="prefs" id="prefs" data-open="0">
 <div class="pref"><span>표기</span><div class="seg wrap" role="group" aria-label="용어 표기"><button type="button" id="term-new" data-term="new" aria-pressed="true">2022 교과서</button><button type="button" id="term-old" data-term="old" aria-pressed="false">2015 · 기출</button></div><small>마이토콘드리아 · 타이라코이드 · 바탕질처럼 새 교과서 표기로 볼지, 기출 문제의 표기로 볼지 고릅니다.</small></div>
-<div class="pref"><span>범위</span><div class="seg wrap" role="group" aria-label="내용 범위"><button type="button" id="adv-off" data-adv="0" aria-pressed="true">교과서</button><button type="button" id="adv-on" data-adv="1" aria-pressed="false">심화 이름 포함</button></div><small>심화를 켜면 해당 과정과 TCA 회로의 중간 산물, 캘빈회로 물질의 풀네임, 전자운반체, 효소 이름이 함께 나오고, 각 과정 그림 위에 상세 회로 스위치가 생깁니다. 해당 과정, TCA 회로, 발효, 호흡기질, 캘빈회로에는 반응 하나하나를 구조식으로 보여 주는 완전 상세도 있습니다. 교과서 범위에서는 둘 다 나오지 않습니다.</small></div>
+<div class="pref"><span>범위</span><div class="seg wrap" role="group" aria-label="내용 범위"><button type="button" id="adv-off" data-adv="0" aria-pressed="true">교과서</button><button type="button" id="adv-on" data-adv="1" aria-pressed="false">심화 이름 포함</button></div><small>심화를 켜면 해당 과정과 TCA 회로의 중간 산물, 캘빈회로 물질의 풀네임, 전자운반체, 효소 이름이 함께 나오고, 교과서에서는 이 이름들이 탄소 수나 약어로만 나옵니다. 해당 과정, TCA 회로, 발효, 호흡기질, 캘빈회로는 그림 위의 '화학적 메커니즘'으로 반응 하나하나를 구조식으로 볼 수 있습니다.</small></div>
 <div class="pref"><span>기록</span><div><button type="button" class="btn sm ghost" data-wipeall>처음부터 다시</button></div><small>선지 O/X, 기출 문제, 빈칸에서 풀던 것과 푼 기록을 모두 지우고 처음 상태로 돌립니다. 표기와 범위 설정은 그대로 둡니다.</small><small id="sync-st">이 기기에만 저장됩니다.</small></div>
 </div>
 <nav class="nav" id="nav" aria-label="회로 목록"></nav>
@@ -2463,8 +2463,8 @@ function c4Cam() {
 /* 연결: 마이토콘드리아에 '상세'를, 캘빈회로 '상세'에 광호흡 · C₄·CAM을 더한다 */
 (() => {
   const mi = BOARDS.mito, mb = mi.build;
-  mi.detail = true; mi.fullVariants = [{ id: 'trans', label: '막 운반' }, { id: 'shuttle', label: 'NADH 셔틀' }];
-  mi.build = function (ctx) { return !ctx.full ? mb.call(this, ctx) : ctx.v === 'shuttle' ? mitoShuttle(ctx) : mitoTrans(ctx); };
+  mi.detail = true; mi.fullVariants = [{ id: 'struct', label: '구조' }, { id: 'trans', label: '막 운반' }, { id: 'shuttle', label: 'NADH 셔틀' }];
+  mi.build = function (ctx) { return !ctx.full || ctx.v === 'struct' ? mb.call(this, ctx) : ctx.v === 'shuttle' ? mitoShuttle(ctx) : mitoTrans(ctx); };
   const ca = BOARDS.calvin, cb = ca.build;
   ca.fullVariants = [{ id: 'cycle', label: '캘빈회로' }, { id: 'photoresp', label: '광호흡' }, { id: 'c4', label: 'C₃ · C₄ · CAM' }];
   ca.build = function (ctx) { if (ctx.full && ctx.v === 'photoresp') return photoResp(ctx); if (ctx.full && ctx.v === 'c4') return c4Cam(ctx); return cb.call(this, ctx); };
@@ -3933,12 +3933,12 @@ ${fb}</article>
 const POP_IDS = ['glycolysis', 'tca', 'oxphos', 'fermentation', 'substrate', 'light', 'calvin', 'mito', 'chloroplast'];
 const pop = { id: null, v: {}, full: {}, hist: false };
 function popRender() {
-  const B = BOARDS[pop.id]; const full = !!(B.detail && state.adv && pop.full[B.id]); const vars = varsOf(B, full); const v = pickV(vars, pop.v[B.id]);
+  const B = BOARDS[pop.id]; const full = !!B.detail; const vars = varsOf(B, full); const v = pickV(vars, pop.v[B.id]);
   const built = B.build({ m: B.bases ? B.bases[0].m : 1, v, adv: state.adv, full });
   const box = $('#pop-in');
   box.innerHTML = tx(`<div class="pop-h"><b>${fh(B.title)}</b><button type="button" class="btn sm pri" data-pop="close">닫고 문제로</button></div>
 <div class="scroller"><div class="seg" role="group" aria-label="회로 고르기">${POP_IDS.map(id => `<button type="button" data-pop="${id}" aria-pressed="${id === B.id}">${BOARDS[id].nav}</button>`).join('')}</div></div>
-<div class="pop-opts">${B.detail && state.adv ? `<div class="seg" role="group" aria-label="자세히 보기"><button type="button" data-popfull="0" aria-pressed="${!full}">교과서</button><button type="button" data-popfull="1" aria-pressed="${full}">상세</button></div>` : ''}${vars ? `<div class="seg pop-v" role="group" aria-label="경로 고르기">${vars.map(x => `<button type="button" data-popv="${x.id}" aria-pressed="${x.id === v}">${x.label}</button>`).join('')}</div>` : ''}</div>
+<div class="pop-opts">${vars ? `<div class="seg pop-v" role="group" aria-label="경로 고르기">${vars.map(x => `<button type="button" data-popv="${x.id}" aria-pressed="${x.id === v}">${x.label}</button>`).join('')}</div>` : ''}</div>
 <div class="pop-fig">${built.dia.svg(built.aria)}</div>
 ${(built.legend || B.legend) ? `<div class="legend">${(built.legend || B.legend).map(k => LEG[k]).join('')}</div>` : ''}
 <section class="block notes pop-notes"><h3>핵심</h3><ul>${built.notes.map(n => `<li>${rich(n)}</li>`).join('')}</ul></section>`);
@@ -4137,9 +4137,9 @@ state.full = state.full || {};   // 판마다 '상세'를 켰는지
 /* 상세일 때 고를 수 있는 경로가 따로 있으면(fullVariants) 그것을, 없으면 기본 경로를 쓴다 */
 const varsOf = (B, full, chem) => (chem ? B.chemVariants : full && B.fullVariants !== undefined ? B.fullVariants : B.variants) || null;
 /* 자세히 보기 단계: 0 교과서, 1 상세, 2 완전 상세(반응별 구조식) */
-const lvOf = (B, raw) => !(B.detail && state.adv && raw) ? 0 : (raw === 'chem' && B.chem ? 2 : 1);
-const lvRaw = k => k === '2' ? 'chem' : k === '1';
-const lvSeg = (B, lv, attr) => `<div class="seg" role="group" aria-label="자세히 보기"><button type="button" ${attr}="0" aria-pressed="${lv === 0}">교과서</button><button type="button" ${attr}="1" aria-pressed="${lv === 1}">상세</button>${B.chem && attr === 'data-full' ? `<button type="button" ${attr}="2" aria-pressed="${lv === 2}">완전 상세</button>` : ''}</div>`;
+const lvOf = (B, raw) => !B.detail ? 0 : (raw === 'chem' && B.chem ? 2 : 1);   // 교과서 단계는 없앰: 상세가 기본
+const lvRaw = k => k === '2' ? 'chem' : true;
+const lvSeg = (B, lv, attr) => B.chem && attr === 'data-full' ? `<div class="seg" role="group" aria-label="자세히 보기"><button type="button" ${attr}="1" aria-pressed="${lv !== 2}">기본</button><button type="button" ${attr}="2" aria-pressed="${lv === 2}">화학적 메커니즘</button></div>` : '';
 const pickV = (vars, v) => vars ? (vars.some(x => x.id === v) ? v : vars[0].id) : null;
 /* 상세 회로는 범위가 '심화'일 때만 */
 const ctxOf = B => { const lv = lvOf(B, state.full[B.id]), full = lv > 0, chem = lv === 2; return { m: state.m[B.id] ?? (B.bases ? B.bases[0].m : 1), v: pickV(varsOf(B, full, chem), state.v[B.id]), adv: state.adv, full, chem }; };
@@ -4166,7 +4166,7 @@ function render() {
   cur = { B, ctx, built, n: built.steps.length, vars };
   if (state.step > cur.n) state.step = 0;
   const opts = [];
-  if (B.detail && state.adv) opts.push(lvSeg(B, ctx.full ? 1 : 0, 'data-full'));
+  if (B.detail && B.chem) opts.push(lvSeg(B, 1, 'data-full'));
   if (vars) opts.push(`<div class="seg" role="group" aria-label="경로 고르기">${vars.map(v => `<button type="button" data-v="${v.id}" aria-pressed="${v.id === ctx.v}">${v.label}</button>`).join('')}</div>`);
   if (B.bases) opts.push(`<div class="seg" role="group" aria-label="분자 수 기준">${B.bases.map(b => `<button type="button" data-m="${b.m}" aria-pressed="${b.m === ctx.m}">${b.label}</button>`).join('')}</div>`);
   main.innerHTML = tx(`${boardHead(B)}
