@@ -557,6 +557,60 @@ table.dq-ct td span{display:block;white-space:nowrap}
 .xm p,.xm span,.xm li{color:#111}
 .dq .xm p,.dq .xm .xm-ask,.dq .xm span{color:#111 !important}
 .dq .xm .dq-seq .g i{color:#666 !important}
+/* 평가원 그림·표 모양 (PDF 참고) */
+.xm .xm-box{border:1px solid #000;padding:8px 12px 10px;margin:8px 0 4px}
+.xm .xm-box .xm-b{margin:2px 0}
+.xm-fig{margin:8px 0;justify-items:center}
+.xm table.pt{font-size:13px;line-height:1.35;border:1px solid #000}
+.xm table.pt th,.xm table.pt td{border:1px solid #000 !important;padding:3px 8px;min-width:22px}
+.xm table.pt thead th{border-top:1px solid #000;border-bottom:1px solid #000}
+.xm table.pt tbody tr:last-child>*{border-bottom:1px solid #000}
+.xm table.pt tr>*:first-child{border-left:1px solid #000}.xm table.pt tr>*:last-child{border-right:1px solid #000}
+.xm table.pt tbody th{font-weight:400}
+.xm .xm-leg{margin:2px 0 0 !important;text-align:right;font-size:12.5px !important;justify-self:end}
+.xm .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.82em;margin:0 1px}
+.xm .fr i{font-style:normal;padding:0 2px}.xm .fr i:first-child{border-bottom:1px solid currentColor}
+.xm-bogi{position:relative;margin:18px 0 0;padding:12px 14px 8px}
+.xm-bh{position:absolute;top:0;left:50%;transform:translate(-50%,-55%);background:#fff;padding:0 6px;margin:0;font-size:14px;letter-spacing:0;color:#111}
+.xm-opts{justify-content:space-between;margin:10px 0 0}
+.xm .dq-seq{text-align:center;letter-spacing:.02em;line-height:1.9;margin:4px 0}
+.xm .dq-seq .g{margin-right:0;letter-spacing:.02em}.xm .dq-seq .g i{display:none}
+.xm .dq-code{border:0;padding:0;justify-self:center}
+.xm .dq-code summary{display:none}
+.xm table.dq-ct{font-size:9.5px;line-height:1.25}
+.xm table.dq-ct td{padding:2px 4px;text-align:left;vertical-align:middle;white-space:nowrap}
+.xm table.dq-ct td.cd{font-family:'Noto Serif KR',serif;border-right:0 !important}
+.xm table.dq-ct td.an{border-left:0 !important;font-size:9px}
+.xm .dq-prom-list{display:grid;gap:3px;justify-items:start}
+.xm .dq-prom{gap:0;font-weight:400;font-size:12px}
+.xm .dq-prom span{width:22px;height:18px;border:1px solid #000;border-radius:0;margin-right:-1px}
+.xm .dq-prom span.no{border-color:transparent;border-left-color:#000}
+.xm .dq-prom b{background:#cfcfcf;border:1px solid #000;border-radius:0;padding:0 8px;font-weight:400;line-height:16px}
+.xm .dq-prom em{border:1px solid #000;border-left:0;border-radius:0;padding:0 10px;line-height:16px}
+.xm svg.ref text{fill:#000 !important;font-family:'Noto Serif KR',serif;font-weight:400}
+.xm svg.ref .cut{stroke:#000 !important;stroke-dasharray:2 2}
+.xm .re-figs{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px}
+.xm .re-figs svg.ref{width:120px}
+svg.skv.ped2{max-width:360px}
+.skv.ped2 .pd{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.skv.ped2 .pd.ga{fill:url(#dqh)}.skv.ped2 .pd.gb{fill:url(#dqg)}.skv.ped2 .pd.gab{fill:var(--line-strong)}
+.skv.ped2 .pn{font-size:11px;fill:var(--ink)}.skv.ped2 .pl2{font-size:10.5px;fill:var(--ink)}
+.xm .skv.ped2 .pd{fill:#fff;stroke:#000}.xm .skv.ped2 .pd.ga{fill:url(#dqh)}.xm .skv.ped2 .pd.gb{fill:url(#dqg)}.xm .skv.ped2 .pd.gab{fill:#a8a8a8}
+.xm .skv .pn,.xm .skv .pl2,.xm .skv .sq{fill:#000;font-family:'Noto Serif KR',serif}
+svg.skv.trl{max-width:340px}
+.skv.trl .rib{fill:none;stroke:var(--ink);stroke-width:1.2}.skv.trl .trna{fill:var(--surface);stroke:var(--ink);stroke-width:1.1}
+.skv.trl .pl2,.skv.trl .sq{font-size:10.5px;fill:var(--ink)}
+.xm .skv.trl .rib,.xm .skv.trl .trna{stroke:#000}.xm .skv.trl .trna{fill:#fff}
+@media (max-width:520px){.xm .xm-box{padding:6px 9px 8px}.xm table.pt{font-size:12px}.xm table.pt th,.xm table.pt td{padding:3px 5px}.xm table.dq-ct{font-size:8.5px}.xm .re-figs svg.ref{width:46%}}
+.xm .dq-prom{display:flex;align-items:stretch;font-size:12px}
+.xm .dq-prom span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:18px;line-height:1;border:1px solid #000;margin-right:-1px;padding:0}
+.xm .dq-prom span.no{border-color:#000}
+.xm .dq-prom b,.xm .dq-prom em{display:inline-flex;align-items:center;height:18px;line-height:1}
+.xm .dq-seq,.xm .re-seq{word-break:break-all;text-align:center}
+.xm .dq-seq .g,.xm .re-seq .g{display:inline;margin:0}
+.xm .re-seq{font-family:'Noto Serif KR',serif;color:#000;letter-spacing:.02em;line-height:1.9;margin:4px 0}
+.xm .re-seq .g i{display:none}
+@media (max-width:520px){.xm table.dq-ct{font-size:7.6px}.xm table.dq-ct td{padding:1px 2px}.xm table.dq-ct td.an{font-size:7.4px}}
 
 svg.stepping .keep.fut{opacity:1}
 svg [data-s]{transition:opacity .28s}
@@ -5847,7 +5901,12 @@ const DG = {};
 const RJ = i => /[ⅠⅢⅥ]/.test(RMN[i]) ? 1 : 0, NJ = n => /[013678]$/.test(String(n)) ? 1 : 0;
 const J = (i, a, b) => RMN[i] + (RJ(i) ? a : b), JN = (n, a, b) => n + (NJ(n) ? a : b);
 const RMN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ'];
-const dTab = (head, rows) => `<div class="pz-wrap"><table class="pt pz dq-t"><thead><tr>${head.map(h => `<th>${fh(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${fh(String(c))}</td>` : `<th>${fh(String(c))}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const dTab = (head, rows) => {
+  const grp = head.some(h => Array.isArray(h));
+  const h1 = head.map(h => Array.isArray(h) ? `<th colspan="${h[1].length}">${fh(h[0])}</th>` : `<th${grp ? ' rowspan="2"' : ''}>${fh(h)}</th>`).join('');
+  const h2 = grp ? `<tr>${head.filter(h => Array.isArray(h)).flatMap(h => h[1]).map(x => `<th>${fh(x)}</th>`).join('')}</tr>` : '';
+  return `<div class="pz-wrap"><table class="pt pz dq-t"><thead><tr>${h1}</tr>${h2}</thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${fh(String(c))}</td>` : `<th>${fh(String(c))}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+};
 const uniqBy = (arr, f) => { const m = new Map(); arr.forEach(x => m.set(f(x), x)); return [...m.values()]; };
 const same = (arr, f) => arr.length > 0 && arr.every(x => f(x) === f(arr[0]));
 /* 보기 후보(pool)에서 서로 다른 갈래로 3개를 뽑아 ㄱ·ㄴ·ㄷ과 5개 선지를 만든다 */
@@ -6168,8 +6227,9 @@ DG.dCod = { name: '전사 · 번역 · 돌연변이', gen() {
   return null;
 } };
 function dCodeTab() {
-  const rows = BASES.map(a => BASES.map(c => `<td>${BASES.map(b => { const cd = a + b + c, x = aaOf(cd); return `<span>${cd} ${x === '*' ? '종결' : AA1[x][1]}</span>`; }).join('')}</td>`).join(''));
-  return `<details class="dq-code"><summary>유전부호 표 펼치기</summary><div class="pz-wrap"><table class="pt dq-ct"><tbody>${BASES.map((a, i) => `<tr><th>${a}</th>${BASES.map(c => `<td>${BASES.map(b => { const cd = a + b + c, x = aaOf(cd); return `<span>${cd} ${x === '*' ? '종결' : AA1[x][1]}</span>`; }).join('')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="dq-cn">행: 첫째 염기 · 칸 안: 둘째 염기 U, C, A, G 순 · 열: 셋째 염기 U, C, A, G</p></details>`;
+  const B = ['U', 'C', 'A', 'G'], nm = x => x === '*' ? '종결 코돈' : AA1[x][1];
+  const rows = B.map(a => `<tr>${B.map(b => { const cs = B.map(c => a + b + c); return `<td class="cd">${cs.join('<br>')}</td><td class="an">${cs.map(c => nm(aaOf(c))).join('<br>')}</td>`; }).join('')}</tr>`).join('');
+  return `<details class="dq-code" open><summary>유전부호 표</summary><div class="pz-wrap"><table class="pt dq-ct"><tbody>${rows}</tbody></table></div></details>`;
 }
 
 /* ===== Ⅱ-2. 젖당 오페론 돌연변이 ===== */
@@ -6243,7 +6303,7 @@ DG.dEuk = { name: '진핵생물 전사 조절', gen() {
     const rtxt = rule.map(r => r.length === 1 ? `${r[0]}에 전사 인자가 결합` : `${r.join('와 ')}에 모두 전사 인자가 결합`).join('하거나, ') + '하면';
     const sol = `규칙: ${rtxt} x의 전사가 촉진된다. 표의 ○/×를 모두 만족하는 결합 관계는 ${fit.length === 1 ? '하나뿐' : `${fit.length}가지`}이다: ${fit.map(m => TF.map(f => `${f}→${m[f]}`).join(', ')).join(' / ')}.`;
     return { pool, intro: ['그림은 어떤 동물의 유전자 x의 프로모터와 전사 인자 결합 부위 A~D를 나타낸 것이다.', `전사 인자 W, X, Y, Z는 A~D 중 서로 다른 한 부위에만 각각 결합한다. x의 전사는 ${rtxt} 촉진된다.`, '표는 세포 Ⅰ~Ⅴ에서 발현된 전사 인자와 x의 전사 여부를 나타낸 것이다. (○: 전사됨, ×: 전사 안 됨)'],
-      fig: `<div class="dq-prom"><span>A</span><span>B</span><span>C</span><span>D</span><b>프로모터</b><em>유전자 x</em></div>` + dTab(['세포', ...RMN.slice(0, 5)], [['발현된 전사 인자', ...cells.map(c => c.join(', '))], ['x의 전사', ...res.map((r, i) => i === hidden ? '?' : r ? '○' : '×')]]),
+      fig: `<div class="dq-prom-list"><div class="dq-prom"><span>A</span><span>B</span><span>C</span><span>D</span><b>프로모터</b><em>유전자 x</em></div></div>` + dTab(['세포', ...RMN.slice(0, 5)], [['발현된 전사 인자', ...cells.map(c => c.join(', '))], ['x의 전사', ...res.map((r, i) => i === hidden ? '?' : r ? '○' : '×')]]),
       note: '(단, 제시된 조건 이외는 고려하지 않는다.)', sol };
   }
   return null;
@@ -6315,10 +6375,17 @@ function dqPaper(k, p) {
   const figFirst = p.fig && !refs.length && ref(stem);
   const body = (figFirst ? fig : '') + items.map((l, i) => (bullet ? `<p class="xm-b"><span>◦</span><span>${mixed(l)}</span></p>` : `<p class="xm-p">${mixed(l)}</p>`) + (i === at && !figFirst ? fig : '')).join('') + (at < 0 && !figFirst ? fig : '');
   const KR = ['ㄱ', 'ㄴ', 'ㄷ'];
-  return `<div class="xm"><p class="xm-q"><b>${DQ_NO[k] || 17}.</b> ${mixed(stem)}</p>${ref(stem) && at < 0 ? '' : ''}${body}
-<p class="xm-ask">이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? ${fh(p.note || '')}${DQ_3.has(k) ? ' <b class="xm-pt">[3점]</b>' : ''}</p>
-<div class="xm-bogi"><div class="xm-bh">&lt; 보 기 &gt;</div>${p.st.map((x, i) => `<p><span>${KR[i]}.</span><span>${mixed(x.t)}</span></p>`).join('')}</div>
+  // 단서 속 (○: …, ×: …)는 표 바로 아래 오른쪽 범례로 옮긴다
+  let note = p.note || '', leg = '';
+  const m = note.match(/^\((○:[^.]*?)\.\s*(.*)\)$/); if (m) { leg = `(${m[1]})`; note = `(${m[2]})`; }
+  const box = bullet ? `<div class="xm-box">${body}</div>` : body;
+  const html = `<div class="xm"><p class="xm-q"><b>${DQ_NO[k] || 17}.</b> ${mixed(stem)}</p>${box}
+<p class="xm-ask">이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? ${fh(note)}${DQ_3.has(k) ? ' [3점]' : ''}</p>
+<div class="xm-bogi"><div class="xm-bh">&lt;보&nbsp;&nbsp;기&gt;</div>${p.st.map((x, i) => `<p><span>${KR[i]}.</span><span>${mixed(x.t)}</span></p>`).join('')}</div>
 <div class="xm-opts">${p.opts.map((o, i) => `<span>${CIRC[i]} ${o[1]}</span>`).join('')}</div></div>`;
+  // 범례를 마지막 표 아래에, 분수는 위아래로 쌓아서
+  const withLeg = leg ? html.replace(/(<\/table><\/div>)(?![\s\S]*<\/table>)/, `$1<p class="xm-leg">${leg}</p>`) : html;
+  return withLeg.replace(/(>[^<]*)/g, seg => seg.replace(/(^|[^\w/.′])(\d{1,3})\/(\d{1,3})(?![\w/])/g, (_, pre, n, d) => `${pre}<span class="fr"><i>${n}</i><i>${d}</i></span>`));
 }
 function dqHTML(id) {
   const s = state.dq[id]; if (!s || !s.p) return '<p class="ex-none">문제를 만들지 못했습니다. 새 문제를 눌러 주세요.</p>';
@@ -6361,15 +6428,20 @@ const SYM = ['㉠', '㉡', '㉢', '㉣'];
 
 /* ===== 가계도 2형질 + 기호로 가린 DNA 상대량 표 ===== */
 function ped2Svg(F) {
-  const P = { 1: [70, 22], 2: [150, 22], 3: [44, 82], 4: [150, 82], 5: [236, 82], 6: [168, 142], 7: [222, 142] };
+  // 평가원식: 빗금 = (가), 격자 = (나), 회색 = (가)·(나) 모두, 오른쪽에 성별까지 적은 범례
+  const P = { 1: [40, 24], 2: [120, 24], 3: [18, 84], 4: [120, 84], 5: [200, 84], 6: [140, 144], 7: [192, 144] };
   const cls = f => f.on[0] && f.on[1] ? 'gab' : f.on[0] ? 'ga' : f.on[1] ? 'gb' : '';
-  const sym = i => { const [x, y] = P[i], c = cls(F[i]); return (F[i].sex === 'm' ? `<rect class="pd ${c}" x="${x - 8}" y="${y - 8}" width="16" height="16" rx="2"/>` : `<circle class="pd ${c}" cx="${x}" cy="${y}" r="8.5"/>`) + sT(x, y + 25, String(i), 'tn'); };
-  let s = `<defs><pattern id="dqh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" class="dqh-bg"/><line x1="0" y1="0" x2="0" y2="4" class="dqh-ln"/></pattern></defs>`;
-  s += pMar(70, 150, 22) + `<path class="pln" d="M110,22 V52 M44,52 H150 M44,52 V73 M150,52 V73"/>` + pMar(150, 236, 82) + `<path class="pln" d="M193,82 V112 M168,112 H222 M168,112 V133 M222,112 V133"/>`;
-  for (let i = 1; i <= 7; i++) s += sym(i);
-  const lg = [['', '정상'], ['ga', '(가) 발현'], ['gb', '(나) 발현'], ['gab', '(가), (나) 발현']];
-  lg.forEach(([c, t], k) => { const x = 14 + (k % 2) * 140, y = 186 + Math.floor(k / 2) * 22; s += `<rect class="pd ${c}" x="${x - 7}" y="${y - 7}" width="14" height="14" rx="2"/>` + sT(x + 12, y + 4, t, 'tn', 'start'); });
-  return sv(222, s, '가계도');
+  const shape = (x, y, sex, c, r = 9) => sex === 'm' ? `<rect class="pd ${c}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>` : `<circle class="pd ${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  let s = `<defs><pattern id="dqh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" class="dqh-bg"/><line x1="0" y1="0" x2="0" y2="4" class="dqh-ln"/></pattern>`
+    + `<pattern id="dqg" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><rect width="4.5" height="4.5" class="dqh-bg"/><path d="M0,0 H4.5 M0,0 V4.5" class="dqh-ln"/></pattern></defs>`;
+  s += `<path class="pln" d="M49,24 H111 M80,24 V54 M18,54 H120 M18,54 V75 M120,54 V75 M129,84 H191 M160,84 V114 M140,114 H192 M140,114 V135 M192,114 V135"/>`;
+  for (let i = 1; i <= 7; i++) { const [x, y] = P[i]; s += shape(x, y, F[i].sex, cls(F[i])) + `<text class="pn" x="${x}" y="${y + 24}" text-anchor="middle">${i}</text>`; }
+  const used = []; for (let i = 1; i <= 7; i++) { const c = cls(F[i]); if (c && !used.some(u => u[0] === c && u[1] === F[i].sex)) used.push([c, F[i].sex]); }
+  const ord = { ga: 0, gb: 1, gab: 2 }; used.sort((a, b) => ord[a[0]] - ord[b[0]] || (a[1] === 'm' ? -1 : 1));
+  const LT = { ga: '(가) 발현', gb: '(나) 발현', gab: '(가), (나) 발현' };
+  [['', 'm'], ['', 'f'], ...used].forEach(([c, sx], k) => { const y = 14 + k * 19; s += shape(238, y, sx, c, 6.5) + `<text class="pl2" x="250" y="${y + 4}">${c ? LT[c] : '정상'} ${sx === 'm' ? '남자' : '여자'}</text>`; });
+  const H = Math.max(172, 14 + (used.length + 2) * 19);
+  return `<svg class="skv ped2" viewBox="0 0 330 ${H}" role="img" aria-label="가계도">${s}</svg>`;
 }
 const MD2 = []; for (const xt of [0, 1]) for (const d0 of [0, 1]) for (const d1 of [0, 1]) MD2.push({ xt, m: [0, 1].map(k => (k === xt ? 'X' : 'A') + ([d0, d1][k] ? 'D' : 'R')) });
 const md2Txt = c => `(가) ${MODE_KO[c.m[0]]}, (나) ${MODE_KO[c.m[1]]}`;
@@ -6512,7 +6584,7 @@ DG.dMei2 = { name: '감수 분열 · ? 표 추론', gen() {
     const rows = disp.map((r, i) => [RMN[i], ...r.map((v, c) => shown[i][c] ? v : '?')]);
     const sol = `G_1기 세포와 감수 1분열 중기 세포는 2n, 감수 2분열 중기 세포와 생식세포는 n이다. 복제된 세포(감수 1분열·2분열 중기)는 값이 모두 짝수다. ㉠과 ㉡에 남은 두 대립유전자를 넣고 세포 종류를 맞춰 보면 모두 맞는 경우는 하나뿐이다: ㉠ ${ALN[lab[2]]}, ㉡ ${ALN[lab[3]]}; ${perm.map((ty, i) => `${RMN[i]} ${name(ty)}`).join(', ')}.<br>2n 세포에서 대립유전자 쌍의 값을 더하면 상염색체 쪽은 2(복제 후 4), X 염색체 쪽은 1(복제 후 2)이므로 P는 남자이고 ${P.xt === 'A' ? '(가)' : '(나)'}의 유전자가 X 염색체에 있다.`;
     return { pool, intro: ['사람의 유전 형질 (가)는 대립유전자 A와 a에 의해, (나)는 대립유전자 B와 b에 의해 결정된다. (가)와 (나)의 유전자 중 하나는 상염색체에, 나머지 하나는 X 염색체에 있다.', `표는 사람 P의 세포 Ⅰ~Ⅳ에서 ${HD[0]}, ${HD[1]}, ㉠, ㉡의 DNA 상대량을 나타낸 것이다. Ⅰ~Ⅳ는 G_1기 세포, 감수 1분열 중기 세포, 감수 2분열 중기 세포, 생식세포를 순서 없이 나타낸 것이고, ㉠과 ㉡은 ${ALN[rest[0]]}와 ${ALN[rest[1]]}를 순서 없이 나타낸 것이다.`],
-      fig: dTab(['세포', ...HD], rows), note: '(단, 돌연변이와 교차는 고려하지 않으며, A, a, B, b 각각의 1개당 DNA 상대량은 1이다.)', sol };
+      fig: dTab(['세포', ['DNA 상대량', HD]], rows), note: '(단, 돌연변이와 교차는 고려하지 않으며, A, a, B, b 각각의 1개당 DNA 상대량은 1이다.)', sol };
   }
   return null;
 } };
@@ -6691,7 +6763,7 @@ DG.dNd = { name: '가족 · 염색체 비분리', gen() {
     const evTxt = { f1: '아버지의 감수 1분열에서 X와 Y가 분리되지 않은 정자(XY)', m1: '어머니의 감수 1분열에서 두 X가 분리되지 않은 난자(XX)', m2: '어머니의 감수 2분열에서 염색 분체가 분리되지 않은 난자(XX)', f: '아버지의 감수 분열에서 성염색체가 비분리되어 성염색체가 없는 정자', m: '어머니의 감수 분열에서 성염색체가 비분리되어 성염색체가 없는 난자' };
     const sol = `(가)와 (나)는 X 염색체에, (다)는 상염색체에 있다. 아버지의 X에는 ${T.fx[0] ? 'A' : 'a'}${T.fx[1] ? 'B' : 'b'}, 어머니의 두 X에는 ${T.m1[0] ? 'A' : 'a'}${T.m1[1] ? 'B' : 'b'}와 ${T.m2[0] ? 'A' : 'a'}${T.m2[1] ? 'B' : 'b'}가 있다. 정상 자녀는 아버지 X(딸) 또는 Y(아들)와 어머니 X 하나를 받는다. 자녀 3의 대립유전자 조합은 ${evTxt[ev]}가 정상 생식세포와 수정된 경우로만 설명된다.`;
     return { pool, intro: [`(가)는 대립유전자 A와 a에 의해, (나)는 B와 b에 의해, (다)는 D와 d에 의해 결정된다. (가)와 (나)의 유전자는 X 염색체에, (다)의 유전자는 상염색체에 있다.`, `표는 이 가족 구성원의 성별과 체세포 1개당 ${cols.join(', ')}의 DNA 상대량을 나타낸 것이다.`, `부모 중 한 명의 생식세포 형성 과정에서 성염색체 비분리가 1회 일어나 형성된 생식세포가 정상 생식세포와 수정되어 자녀 3이 태어났다. 자녀 3은 ${typ === 'XXY' ? '클라인펠터 증후군(XXY)' : '터너 증후군(X)'}을 나타낸다. 자녀 1과 2는 정상 생식세포가 수정되어 태어났다.`],
-      fig: dTab(['구성원', '성별', ...cols], rows), note: '(단, 제시된 비분리 이외의 돌연변이와 교차는 고려하지 않으며, 각 대립유전자 1개당 DNA 상대량은 1이다.)', sol };
+      fig: dTab(['구성원', '성별', ['DNA 상대량', cols]], rows), note: '(단, 제시된 비분리 이외의 돌연변이와 교차는 고려하지 않으며, 각 대립유전자 1개당 DNA 상대량은 1이다.)', sol };
   }
   return null;
 } };
@@ -7107,7 +7179,7 @@ DG.dCellP = { name: '세포 · ㉠~㉣ 유무 표', gen() {
     const tab = disp.map((r, i) => [NMK[i], ...r.map((v, c) => !shown[i][c] ? '?' : c < 4 ? (v ? '○' : '×') : v)]);
     const sol = `G_1기·감수 1분열 중기 세포는 대립유전자 쌍을 모두 가지고, 감수 2분열 중기 세포·생식세포는 쌍 중 하나만 가진다. 복제된 세포는 값이 2배다. ㉠~㉣에 ${four.map(a => ALN[a]).join(', ')}를 넣고 P의 유전자형 27가지와 세포 배치를 모두 대입하면 맞는 경우는 하나뿐이다: ${SYM.map((s, i) => `${s} ${ALN[lab[i]]}`).join(', ')}, P ${gTxt(g)}, ${perm.map((ty, i) => `${NMK[i]} ${name(ty)}`).join(', ')}.`;
     return { pool, intro: ['사람의 유전 형질 ㉮는 서로 다른 3개의 상염색체에 있는 3쌍의 대립유전자 A와 a, B와 b, D와 d에 의해 결정된다.', `표는 사람 P의 세포 (가)~(라)에서 ㉠~㉣의 유무와 ${ALN[amt[0]]}, ${ALN[amt[1]]}의 DNA 상대량을 나타낸 것이다. (가)~(라)는 G_1기 세포, 감수 1분열 중기 세포, 감수 2분열 중기 세포, 생식세포를 순서 없이 나타낸 것이고, ㉠~㉣은 ${four.map(a => ALN[a]).join(', ')}를 순서 없이 나타낸 것이다.`],
-      fig: dTab(['세포', ...SYM, ALN[amt[0]], ALN[amt[1]]], tab), note: '(○: 있음, ×: 없음. 단, 돌연변이와 교차는 고려하지 않으며, 각 대립유전자 1개당 DNA 상대량은 1이다.)', sol };
+      fig: dTab(['세포', ['대립유전자', SYM], ['DNA 상대량', [ALN[amt[0]], ALN[amt[1]]]]], tab), note: '(○: 있음, ×: 없음. 단, 돌연변이와 교차는 고려하지 않으며, 각 대립유전자 1개당 DNA 상대량은 1이다.)', sol };
   }
   return null;
 } };
@@ -7202,12 +7274,20 @@ DG.dTrl = { name: '번역 복합체 · A와 P 자리', gen() {
     pool.push({ g: 'mv', t: '번역이 진행되면 리보솜은 ⓑ 쪽으로 이동한다.', v: ori === 0, w: `리보솜은 mRNA의 5′→3′ 방향, 즉 ${ori === 0 ? 'ⓑ' : 'ⓐ'} 쪽으로 이동한다.` });
     const okn = coinV(), wn = pick(Object.keys(AA1).filter(c => c !== '*' && c !== T.next)); pool.push({ g: 'next', t: `다음으로 A 자리에 들어올 tRNA가 운반하는 아미노산은 ${KO(okn ? T.next : wn)}이다.`, v: okn, w: `다음 코돈은 ${KO(T.next)}을 지정한다.` });
     if (!used.some(f => f.t.startsWith('㉡의 안티코돈'))) { const oka = coinV(); pool.push({ g: 'anti', t: `㉠의 안티코돈은 5′-${oka ? rc(T.cA) : [...rc(T.cA)].reverse().join('')}-3′이다.`, v: oka || rc(T.cA) === [...rc(T.cA)].reverse().join(''), w: `㉠ 아래 코돈이 5′-${T.cA}-3′이므로 안티코돈은 5′-${rc(T.cA)}-3′이다.` }); }
-    const X0 = 40, W = 16, bx = k => X0 + 3 * k * W;
-    let g = `<path class="pln" d="M${X0 - 14},96 H${X0 + 15 * W + 6}"/>` + sT(X0 - 22, 100, 'ⓐ', 'tn') + sT(X0 + 15 * W + 14, 100, 'ⓑ', 'tn');
-    [...s].forEach((b, i) => { g += sT(X0 + i * W + W / 2, 116, b, 'tn'); });
-    [[j, '㉠'], [j + 1, '㉡']].forEach(([k, l]) => { g += `<rect class="pd" x="${bx(k) + 4}" y="40" width="${3 * W - 8}" height="40" rx="6"/>` + sT(bx(k) + 1.5 * W, 64, l, 'tn'); });
-    g += `<rect class="dq-rib" x="${bx(j) - 6}" y="30" width="${6 * W + 12}" height="64" rx="14"/>`;
-    const fig = sv(130, g, '번역 중인 리보솜과 tRNA ㉠, ㉡');
+    // 평가원식 그림: 리보솜(큰·작은 단위체), tRNA ㉠·㉡, mRNA와 ⓐ·ⓑ
+    const X0 = 30, W = 16, bx = k => X0 + 3 * k * W, mid = k => bx(k) + 1.5 * W;
+    let g = `<path class="pln" d="M${X0 - 8},112 H${X0 + 15 * W + 8}"/>` + `<text class="pl2" x="${X0 - 14}" y="116" text-anchor="middle">ⓐ</text><text class="pl2" x="${X0 + 15 * W + 14}" y="116" text-anchor="middle">ⓑ</text>`;
+    [...s].forEach((b, i) => { g += `<text class="sq" x="${X0 + i * W + W / 2}" y="130" text-anchor="middle">${b}</text>`; });
+    const L = bx(j) - 10, R = bx(j + 2) + 10;
+    g += `<path class="rib" d="M${L},${108} C${L - 6},${60} ${L + 10},${26} ${(L + R) / 2},${24} C${R - 10},${26} ${R + 6},${60} ${R},${108} Z"/>`;
+    g += `<path class="rib" d="M${L - 4},${114} Q${(L + R) / 2},${148} ${R + 4},${114} Z"/>`;
+    [[j, '㉠', -1], [j + 1, '㉡', 1]].forEach(([k, l, d]) => { const x = mid(k); g += `<path class="trna" d="M${x - 13},106 H${x + 13} V92 H${x + 4} V60 H${x + 12} V50 H${x - 12} V60 H${x - 4} V92 H${x - 13} Z"/>`; });
+    const lx = mid(j), rx = mid(j + 1);
+    g += `<path class="pln" d="M${lx - 8},54 L${L - 14},40"/><text class="pl2" x="${L - 16}" y="38" text-anchor="end">tRNA ㉠</text>`;
+    g += `<path class="pln" d="M${rx + 8},54 L${R + 14},40"/><text class="pl2" x="${R + 16}" y="38">tRNA ㉡</text>`;
+    g += `<path class="pln" d="M${R - 4},80 L${R + 14},74"/><text class="pl2" x="${R + 16}" y="76">리보솜</text><text class="pl2" x="${X0 - 6}" y="104">mRNA</text>`;
+    const fig = `<svg class="skv trl" viewBox="-30 10 380 128" role="img" aria-label="번역 중인 리보솜과 tRNA ㉠, ㉡">${g}</svg>`;
+
     const sol = `ⓐ를 5′으로 두면 ㉠ 아래 코돈은 ${info(0).cA}(${KO(info(0).aA)}), ㉡ 아래는 ${info(0).cB}(${KO(info(0).aB)})이고, ⓐ를 3′으로 두면 각각 ${info(1).cA}(${KO(info(1).aA)}), ${info(1).cB}(${KO(info(1).aB)})이다. 조건과 맞는 쪽은 ⓐ가 ${ori ? '3′' : '5′'}인 경우다. 리보솜은 5′→3′으로 이동하므로 5′ 쪽 tRNA가 P 자리(폴리펩타이드가 붙어 있음), 3′ 쪽 tRNA가 A 자리다.`;
     return { pool, intro: ['그림은 폴리펩타이드 합성 과정 중 형성되는 복합체를 나타낸 것이다. tRNA ㉠과 ㉡은 각각 리보솜의 A 자리와 P 자리 중 하나에 위치하고, ⓐ와 ⓑ는 mRNA의 5′ 말단과 3′ 말단을 순서 없이 나타낸 것이다.', ...used.map(f => f.t), '표는 유전부호를 나타낸 것이다.'],
       fig: fig + dCodeTab(), note: '(단, 제시된 mRNA는 번역되는 부분의 일부이다.)', sol };
@@ -7247,7 +7327,7 @@ DG.dEuk2 = { name: '유전자 x~z 전사 조절 · 분화', gen() {
         : { g: 'add', t: `${NMK[i]}에서 ${SYM[f]}을 추가로 발현시키면 ${genes[k]}가 전사된다.`, v: o[k], w: `추가 후 결합 부위는 ${nc2.map(x => mp[x]).sort().join(', ')}이다.` }); }
     const k1 = rI(0, genes.length - 1), cnt = R.filter(r => r[k1]).length, okc = coinV(); pool.push({ g: 'cnt', t: `${NMK[0]}~${NMK[nc - 1]} 중 ${genes[k1]}가 전사되는 세포는 ${okc ? cnt : offN(cnt)}개이다.`, v: okc, w: `${genes[k1]}가 전사되는 세포는 ${R.map((r, i) => r[k1] ? NMK[i] : null).filter(Boolean).join(', ') || '없음'}이다.` });
     const rq = genes.map((gn, k) => `${gn}는 ${req[k].length === 1 ? `${req[k][0]}에` : `${req[k].join('와 ')}에 모두`} 전사 인자가 결합했을 때 전사된다`).join(', ');
-    const prom = `<div class="dq-prom-list">${genes.map((gn, k) => `<div class="dq-prom">${SITE.filter(s => req[k].includes(s)).map(s => `<span>${s}</span>`).join('')}<b>프로모터</b><em>${gn}</em></div>`).join('')}</div>`;
+    const prom = `<div class="dq-prom-list">${genes.map((gn, k) => `<div class="dq-prom">${SITE.map(s => req[k].includes(s) ? `<span>${s}</span>` : '<span class="no"></span>').join('')}<b>프로모터</b><em>${gn}</em></div>`).join('')}</div>`;
     const head = ['세포', ...SYM, ...(diff ? ['분화 결과'] : genes.map(g2 => `${g2} 전사`))];
     const rows = cells.map((c, i) => [NMK[i], ...[0, 1, 2, 3].map(f => c.includes(f) ? '○' : '×'), ...(diff ? [shown[i][0] ? fate(R[i]) : '?'] : R[i].map((v, k) => shown[i][k] ? (v ? '○' : '×') : '?'))]);
     const sol = `전사 인자 ㉠~㉣이 결합하는 부위를 24가지로 모두 넣어 보면, 표와 맞는 경우는 ${SYM.map((s, i) => `${s}→${mp[i]}`).join(', ')}뿐이다. ${rq}.`;
@@ -7354,7 +7434,7 @@ DG.dFzNdPed = { name: '융합 · 비분리 + 우열 추론', fuse: true, gen() {
     const evTxt = { f1: '아버지의 감수 1분열 비분리로 생긴 XY 정자', m1: '어머니의 감수 1분열 비분리로 생긴 XX 난자', m2: '어머니의 감수 2분열 비분리로 생긴 XX 난자', f: '아버지의 비분리로 생긴 성염색체 없는 정자', m: '어머니의 비분리로 생긴 성염색체 없는 난자' };
     const sol = `(가)·(나)는 X 염색체에, (다)는 상염색체에 있다. 우열 4가지와 부모의 X 염색체 조합을 모두 넣어 보면 (가) ${dm[0] ? '우성' : '열성'}, (나) ${dm[1] ? '우성' : '열성'}일 때만 표와 맞는다. 아버지 X: ${T.fx[0] ? 'A' : 'a'}${T.fx[1] ? 'B' : 'b'}, 어머니 X: ${T.m1[0] ? 'A' : 'a'}${T.m1[1] ? 'B' : 'b'} / ${T.m2[0] ? 'A' : 'a'}${T.m2[1] ? 'B' : 'b'}. 자녀 3은 ${evTxt[ev]}가 수정되어 태어났다.`;
     return { pool, intro: ['(가)는 대립유전자 A와 a에 의해, (나)는 B와 b에 의해, (다)는 D와 d에 의해 결정된다. A는 a에 대해, B는 b에 대해 각각 완전 우성이다.', '(가)와 (나)의 유전자는 X 염색체에, (다)의 유전자는 상염색체에 있다.', `표는 가족 구성원의 성별, (가)와 (나)의 발현 여부, 체세포 1개당 ${cols.join('와 ')}의 DNA 상대량을 나타낸 것이다.`, `부모 중 한 명의 생식세포 형성 과정에서 성염색체 비분리가 1회 일어나 형성된 생식세포가 정상 생식세포와 수정되어 자녀 3이 태어났으며, 자녀 3은 ${typ === 'XXY' ? '클라인펠터 증후군(XXY)' : '터너 증후군(X)'}을 나타낸다.`],
-      fig: dTab(['구성원', '성별', '(가)', '(나)', ...cols], rows), note: '(○: 발현됨, ×: 발현 안 됨. 단, 제시된 비분리 이외의 돌연변이와 교차는 고려하지 않으며, 각 대립유전자 1개당 DNA 상대량은 1이다.)', sol };
+      fig: dTab(['구성원', '성별', ['발현 여부', ['(가)', '(나)']], ['DNA 상대량', cols]], rows), note: '(○: 발현됨, ×: 발현 안 됨. 단, 제시된 비분리 이외의 돌연변이와 교차는 고려하지 않으며, 각 대립유전자 1개당 DNA 상대량은 1이다.)', sol };
   }
   return null;
 } };
