@@ -436,11 +436,11 @@ table.pt th{background:var(--sunk);font-weight:700;color:var(--ink-2)}
 table.pz{min-width:100%;font-size:14px}
 table.pz td,table.pz th{padding:7px 10px;white-space:nowrap}
 table.pz th:first-child{text-align:left}
-td.pzq{cursor:pointer;font-weight:800;color:var(--accent);background:var(--accent-soft);transition:background .15s,box-shadow .15s}
-td.pzq.pz-fill{color:var(--ink);background:var(--surface)}
-td.pzq.pz-on{outline:2px solid var(--accent);outline-offset:-3px}
-td.pzq.pz-ok{background:var(--ok-soft);color:var(--ok)}
-td.pzq.pz-no{background:var(--bad-soft);color:var(--bad)}
+td.pzq,span.pzq{cursor:pointer;font-weight:800;color:var(--accent);background:var(--accent-soft);transition:background .15s,box-shadow .15s}
+.pzq.pz-fill{color:var(--ink);background:var(--surface)}
+.pzq.pz-on{outline:2px solid var(--accent);outline-offset:-3px}
+.pzq.pz-ok{background:var(--ok-soft);color:var(--ok)}
+.pzq.pz-no{background:var(--bad-soft);color:var(--bad)}
 .pz-hint{margin:10px 0 4px;font-size:13px;color:var(--ink-3)}
 .pz-pad{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .pz-pad.num{display:grid;grid-template-columns:repeat(6,1fr);max-width:360px}
@@ -451,6 +451,38 @@ td.pzq.pz-no{background:var(--bad-soft);color:var(--bad)}
 .pz-res{margin:10px 0 0;font-size:14px;font-weight:700}
 .pz-res.ok{color:var(--ok)} .pz-res.no{color:var(--bad)}
 @media (max-width:520px){.sk-pr .cr-h .sk-tag{display:none}}
+
+span.pzq{display:inline-block;min-width:2.2em;padding:2px 6px;border-radius:6px;text-align:center}
+table.pz td.pz-l{white-space:normal;min-width:7em}
+/* 제한 효소 */
+.re{display:grid;gap:16px;margin-top:18px}
+.re-g h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--ink-3)}
+.re-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.re-c{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.re-h{display:flex;align-items:center;gap:8px}
+.re-h b{font-size:16px;color:var(--ink)}
+.re-t{margin-left:auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--sunk);color:var(--ink-2)}
+.re-t.t5{background:var(--accent-soft);color:var(--accent-strong)} .re-t.t3{background:var(--nadh-bg);color:var(--nadh)}
+.re .cell{display:block;padding:0;border:0;min-height:0;margin-top:6px;min-width:0}
+.re .cell .veil{inset:0}
+.re-o{margin:2px 0 0;font-size:12.5px;color:var(--ink-2);text-align:center}
+.re-x{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.re-x span{font-size:11px;color:var(--ink-3);background:var(--sunk);border-radius:6px;padding:1px 6px}
+svg.ref{display:block;width:100%;max-width:190px;height:auto;margin:0 auto}
+svg.ref text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;font-weight:600;fill:var(--ink)}
+svg.ref text.e{font-size:10px;fill:var(--ink-3)}
+svg.ref text.nm{font-family:inherit;font-size:12px;fill:var(--ink-2)}
+svg.ref .cut{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 2}
+.skv .cutm{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:3 2}
+.re-pairs ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.65;color:var(--ink)}
+.re-pairs li{margin:3px 0}
+.re-figs{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}
+.re-figs svg.ref{width:165px}
+.re-seq{margin-top:10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:2.3;color:var(--ink);word-break:break-all;text-align:center}
+.re-seq .g{position:relative;display:inline-block;margin-right:6px;letter-spacing:.04em}
+.re-seq .g i{position:absolute;right:0;top:85%;font-size:9px;line-height:1;font-style:normal;color:var(--ink-3);letter-spacing:0}
+.crs>.sk-pr{min-width:0;max-width:100%}
+@media (max-width:520px){.re-figs svg.ref{width:44%}}
 
 svg.stepping .keep.fut{opacity:1}
 svg [data-s]{transition:opacity .28s}
@@ -5072,14 +5104,17 @@ const SK = [
     ''],
 ];
 
+function skCards(id, topics) {
+  let n = 0;
+  return SK.map((s, i) => [s, i]).filter(([s]) => topics.includes(s[0])).sort((a, b) => topics.indexOf(a[0][0]) - topics.indexOf(b[0][0]) || a[1] - b[1]).map(([[k, t, rule, why, ex, trap], i]) => `<section class="cr sk"><div class="cr-h"><span class="cr-n">${++n}</span><h2>${fh(t)}</h2>${topics.length > 1 ? `<span class="sk-tag">${SKN[k]}</span>` : ''}</div>
+<div class="sk-body"><figure class="sk-fig">${SKFIG[i] ? SKFIG[i]() : ''}</figure><div class="sk-txt"><p class="sk-rule">${rich(rule)}</p><p class="sk-why"><b>왜</b> ${rich(why)}</p></div></div>
+<details class="sk-ex"><summary><span>예</span>${rich(ex[0])}</summary><p>${rich(ex[1])}</p></details>${trap ? `<p class="sk-trap"><b>주의</b> ${rich(trap)}</p>` : ''}${(() => { const k = (PRAC[id] || []).find(k => PG[k].sk.includes(i)); return k ? `<button type="button" class="btn sm sk-go" data-pgo="${k}">이 스킬로 빈칸 문제 ›</button>` : ''; })()}</section>`).join('');
+}
 function skBoard(id, nav, title, group, topics, lead) {
   BOARDS[id] = {
     id, nav, title, group, lead, custom: true,
     render() {
-      let n = 0;
-      const cards = SK.map((s, i) => [s, i]).filter(([s]) => topics.includes(s[0])).sort((a, b) => topics.indexOf(a[0][0]) - topics.indexOf(b[0][0]) || a[1] - b[1]).map(([[k, t, rule, why, ex, trap], i]) => `<section class="cr sk"><div class="cr-h"><span class="cr-n">${++n}</span><h2>${fh(t)}</h2>${topics.length > 1 ? `<span class="sk-tag">${SKN[k]}</span>` : ''}</div>
-<div class="sk-body"><figure class="sk-fig">${SKFIG[i] ? SKFIG[i]() : ''}</figure><div class="sk-txt"><p class="sk-rule">${rich(rule)}</p><p class="sk-why"><b>왜</b> ${rich(why)}</p></div></div>
-<details class="sk-ex"><summary><span>예</span>${rich(ex[0])}</summary><p>${rich(ex[1])}</p></details>${trap ? `<p class="sk-trap"><b>주의</b> ${rich(trap)}</p>` : ''}${(() => { const k = (PRAC[id] || []).find(k => PG[k].sk.includes(i)); return k ? `<button type="button" class="btn sm sk-go" data-pgo="${k}">이 스킬로 빈칸 문제 ›</button>` : ''; })()}</section>`).join('');
+      const cards = skCards(id, topics);
       if (!PRAC[id]) return `${boardHead(this)}<div class="crs">${cards}</div>`;
       const bar = `<div class="toolbar"><div class="modebar">${modeSeg()}</div></div>`;
       return `${boardHead(this)}${bar}<div class="crs">${state.mode === 'blank' ? `<section class="cr sk-pr" id="pq-${id}">${pqHTML(id)}</section>` : cards}</div>`;
@@ -5461,7 +5496,8 @@ function pqHTML(id) {
   const s = state.pq[id], p = s.p; if (!p) return '<p>문제를 만들지 못했습니다. 새 문제를 눌러 주세요.</p>';
   const ids = Object.keys(p.cells);
   if (s.sel == null || !p.cells[s.sel]) s.sel = ids.find(c => s.fill[c] == null) || ids[0];
-  const td = x => { if (x && typeof x === 'object') { const sp = x.span ? ` colspan="${x.span}"` : ''; if (!x.q) return `<td${sp}>${fh(x.t)}</td>`; const v = s.shown ? p.cells[x.q].ans : s.fill[x.q]; const m = s.mark && s.mark[x.q]; return `<td${sp} class="pzq${s.sel === x.q && !s.shown ? ' pz-on' : ''}${m ? ' pz-' + m : ''}${v != null ? ' pz-fill' : ''}" data-pc="${x.q}">${v != null ? fh(v) : '?'}</td>`; } return `<td>${fh(x)}</td>`; };
+  const qc = (q, tag, sp) => { const v = s.shown ? p.cells[q].ans : s.fill[q], m = s.mark && s.mark[q]; return `<${tag}${sp || ''} class="pzq${s.sel === q && !s.shown ? ' pz-on' : ''}${m ? ' pz-' + m : ''}${v != null ? ' pz-fill' : ''}" data-pc="${q}">${v != null ? fh(v) : '?'}</${tag}>`; };
+  const td = x => { if (x && x.list) return `<td class="pz-l">${x.list.map(y => typeof y === 'object' ? qc(y.q, 'span') : fh(y)).join(', ')}</td>`; if (x && typeof x === 'object') { const sp = x.span ? ` colspan="${x.span}"` : ''; if (!x.q) return `<td${sp}>${fh(x.t)}</td>`; const v = s.shown ? p.cells[x.q].ans : s.fill[x.q]; const m = s.mark && s.mark[x.q]; return `<td${sp} class="pzq${s.sel === x.q && !s.shown ? ' pz-on' : ''}${m ? ' pz-' + m : ''}${v != null ? ' pz-fill' : ''}" data-pc="${x.q}">${v != null ? fh(v) : '?'}</td>`; } return `<td>${fh(x)}</td>`; };
   const tbl = `<div class="pz-wrap"><table class="pt pz"><tr>${p.head.map(h => `<th>${fh(h)}</th>`).join('')}</tr>${p.rows.map(r => `<tr><th>${fh(r[0])}</th>${r.slice(1).map(td).join('')}</tr>`).join('')}</table></div>`;
   const c = p.cells[s.sel], pad = s.shown ? '' : c.opts ? `<div class="pz-pad">${c.opts.map(o => `<button type="button" class="pz-k${s.fill[s.sel] === o ? ' on' : ''}" data-pv="${esc(o)}">${fh(o)}</button>`).join('')}</div>`
     : `<div class="pz-pad num">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(d => `<button type="button" class="pz-k" data-pd="${d}">${d}</button>`).join('')}<button type="button" class="pz-k" data-pd="del">지우기</button></div>`;
@@ -5478,7 +5514,7 @@ function pqPaint(id) { const el = document.getElementById('pq-' + id); if (el) e
 document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-pc],[data-pv],[data-pd],[data-pzc],[data-pzs],[data-pqn],[data-pqmix],[data-pgo]'); if (!t) return;
   const id = state.board; if (!PRAC[id]) return;
-  if (t.dataset.pgo) { pqNew(id, t.dataset.pgo); state.mode = 'blank'; state.step = 0; render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.pgo) { pqNew(id, t.dataset.pgo); state.mode = 'blank'; state.step = 0; render(); const el = document.getElementById('pq-' + id); if (el && el.getBoundingClientRect().top > 200) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); return; }
   const s = state.pq[id]; if (!s) return;
   if (t.dataset.pqmix) { pqNew(id); pqPaint(id); return; }
   if (t.dataset.pqn) { pqNew(id, s.lock ? s.k : null); pqPaint(id); return; }
@@ -5491,6 +5527,142 @@ document.addEventListener('click', e => {
   if (t.dataset.pzc) { s.mark = {}; ids.forEach(c => { if (s.fill[c] != null) s.mark[c] = s.fill[c] === s.p.cells[c].ans ? 'ok' : 'no'; }); pqPaint(id); }
 });
 
+/* ---------- 제한 효소 (평가원 생명과학Ⅱ 기출에 나온 것만) ---------- */
+// [이름, 인식 서열(5′→3′), 위 가닥 절단 위치(앞에서 몇 개 뒤), 나온 시험]
+const RE = [
+  ['BamHⅠ', 'GGATCC', 1, ['2025 수능', '2025 9월', '2024 9월', '2023 수능', '2023 9월', '2021 수능']],
+  ['BglⅡ', 'AGATCT', 1, ['2027 9월', '2026 9월', '2024 수능', '2021 수능']],
+  ['EcoRⅠ', 'GAATTC', 1, ['2026 9월', '2025 9월', '2024 9월', '2023 9월', '2022 수능', '2021 수능']],
+  ['XhoⅠ', 'CTCGAG', 1, ['2027 9월', '2026 수능', '2025 수능', '2025 9월', '2024 수능', '2022 수능']],
+  ['XmaⅠ', 'CCCGGG', 1, ['2026 수능']],
+  ['NdeⅠ', 'CATATG', 2, ['2023 수능']],
+  ['KpnⅠ', 'GGTACC', 5, ['2025 수능', '2025 9월', '2024 수능', '2023 수능']],
+  ['PstⅠ', 'CTGCAG', 5, ['2027 9월', '2026 9월']],
+  ['PvuⅠ', 'CGATCG', 4, ['2026 수능', '2023 수능', '2022 수능']],
+  ['SacⅠ', 'GAGCTC', 5, ['2026 수능', '2025 수능']],
+  ['SmaⅠ', 'CCCGGG', 3, ['2024 9월', '2023 9월', '2021 수능']],
+  ['AfeⅠ', 'AGCGCT', 3, ['2027 9월']],
+  ['RsaⅠ', 'GTAC', 2, ['2022 수능']],
+];
+const reComp = s => [...s].map(b => ({ A: 'T', T: 'A', G: 'C', C: 'G' })[b]).join('');
+const reEnd = e => { const n = e[1].length, k = e[2]; return k * 2 < n ? ['5′ 돌출', 't5', '5′-' + e[1].slice(k, n - k)] : k * 2 > n ? ['3′ 돌출', 't3', e[1].slice(n - k, k) + '-3′'] : ['평활', 'tb', '']; };
+/* 평가원 그림처럼: 위 가닥 5′→3′, 아래 가닥 3′→5′, 절단선은 계단 모양 */
+function reFig(e, name) {
+  const s = e[1], n = s.length, k = e[2], dx = 15, x0 = 30, W = x0 * 2 + n * dx, H = name ? 78 : 60;
+  const L = (str, y) => [...str].map((c, i) => `<text x="${x0 + i * dx + dx / 2}" y="${y}" text-anchor="middle">${c}</text>`).join('');
+  const xt = x0 + k * dx, xb = x0 + (n - k) * dx;
+  return `<svg class="ref" style="max-width:${Math.round(W * (name ? 1.15 : 0.9))}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${e[0]}: 5′-${s.slice(0, k)}/${s.slice(k)}-3′">`
+    + `<text class="e" x="${x0 - 4}" y="22" text-anchor="end">5′</text><text class="e" x="${W - x0 + 4}" y="22">3′</text><text class="e" x="${x0 - 4}" y="48" text-anchor="end">3′</text><text class="e" x="${W - x0 + 4}" y="48">5′</text>`
+    + L(s, 22) + L(reComp(s), 48) + `<path class="cut" d="M${xt},6 V31 H${xb} V56"/>`
+    + (name ? `<text class="nm" x="${W / 2}" y="74" text-anchor="middle">${e[0]}</text>` : '') + '</svg>';
+}
+
+/* ---------- 스킬 ---------- */
+SKN.re = '제한 효소';
+const RE_SK = SK.length;
+SK.push(
+  ['re', '조각 염기 수는 인식 서열 가운데에서 자른 것처럼',
+    'DNA 조각의 염기 수 = *2 × (이웃한 인식 서열 가운데 사이의 염기쌍 수)*. 점착 말단이든 평활 말단이든 똑같이 센다.',
+    '인식 서열은 회문이라 위 가닥과 아래 가닥의 절단점이 가운데를 기준으로 대칭이다. 한 가닥이 덜 가져간 만큼 다른 가닥이 더 가져간다.',
+    ['40 bp인 DNA에서 6염기 인식 서열이 12~17번째 자리에 하나 있다. 생성된 조각의 염기 수는?', '가운데는 14번째 염기 뒤 → *28, 52* (2 × 14, 2 × 26). 2026학년도 수능 20번의 Ⅰ이 이 모양이다.'],
+    '절단 표시가 있는 자리까지 세면 틀린다. 끝에서 인식 서열 가운데까지 센다.'],
+  ['re', '조각 수와 염기 수의 합부터 확인',
+    '선형 DNA를 *n군데* 자르면 조각은 *n + 1개*, 조각 염기 수의 합은 언제나 *2 × 염기쌍 수*.',
+    '조각마다 두 가닥을 함께 세므로 합은 전체 뉴클레오타이드 수와 같다. 표에서 "?"인 조각은 합에서 빼서 바로 구한다.',
+    ['38 bp인 DNA를 두 군데 자른 결과가 12, 20, ? 이다.', '합은 76 → *44*. 조각 3개 = 자른 자리 2군데.'],
+    '원형 DNA(플라스미드)는 n군데 자르면 조각이 n개다.'],
+  ['re', '두 효소를 함께 넣으면 경계를 합친다',
+    '이중 처리 결과 = 각 단일 처리의 *자르는 가운데 위치를 모두 합친 것*. 수직선에 경계를 찍고 합쳐 본다.',
+    '한 효소가 자른다고 다른 효소의 인식 서열이 바뀌지 않으므로 절단점은 따로 생긴다(인식 서열이 겹치지 않을 때).',
+    ['40 bp: ⓐ만 넣으면 28, 52 / ⓑ만 넣으면 32, 48 / 둘 다 넣으면 20, 28, 32. ⓑ는 어디를 잘랐나?', 'ⓐ 경계는 왼쪽에서 14 bp. ⓑ 경계가 16 bp면 28, 4, 48이 되므로 아니다 → ⓑ 경계는 *왼쪽에서 24 bp*(오른쪽에서 16 bp). 14와 24로 자르면 28, 20, 32.'],
+    '단일 처리 결과만으로는 어느 끝에서 잰 거리인지 모른다. 이중 처리 결과로 위치를 정한다.'],
+  ['re', '인식 서열은 한 가닥에서만 찾는다',
+    '인식 서열은 *회문*이라 위 가닥 5′→3′과 아래 가닥 5′→3′이 같다. 주어진 5′→3′ 가닥에서 그 6글자(RsaⅠ은 4글자)를 찾으면 끝. 앞 절반의 상보 서열을 거꾸로 쓰면 뒤 절반이다.',
+    '그래서 두 가닥을 다 볼 필요가 없고, 빈칸 (가) · (나) 안의 서열도 앞 절반만 알면 뒤 절반이 정해진다.',
+    ['5′-…GAA???…-3′에서 ??? 가 무엇이면 EcoRⅠ 인식 서열이 되나?', 'GAA의 상보 서열 CTT를 거꾸로 → *TTC*. GAATTC.'],
+    '3′→5′로 적힌 가닥에서는 인식 서열의 상보 서열(EcoRⅠ이면 3′-CTTAAG-5′)을 찾는다.'],
+  ['re', '조각 속 염기는 두 가닥을 따로 센다',
+    '조각 안의 특정 염기 수는 *위 가닥 구간 + 아래 가닥 구간*을 따로 세어 더한다. 점착 말단의 한 가닥 돌출 부분도 조각에 들어간다.',
+    '점착 말단에서는 두 가닥의 길이가 다르다. 예를 들어 EcoRⅠ 왼쪽 조각의 위 가닥은 G까지, 아래 가닥은 인식 서열 5번째 자리까지 가져간다.',
+    ['EcoRⅠ이 자른 왼쪽 조각의 오른쪽 끝에서, 아래 가닥이 위 가닥보다 더 가져간 염기는?', '인식 서열 2~5번째 자리의 상보 염기 *4개*(3′-TTAA-5′, 곧 5′-AATT). 이것이 점착 말단이다.'],
+    'C의 개수를 물으면 위 가닥의 C와 아래 가닥의 C(= 위 가닥 G 자리)를 각각 센다.'],
+);
+const reLine = (y, xs, lab) => `<path class="dn" d="M20,${y} H280"/>` + xs.map(x => `<path class="cutm" d="M${x},${y - 9} V${y + 9}"/>`).join('') + (lab || '');
+SKFIG.push(
+  () => sv(100, `<path class="dn" d="M20,30 H280"/><rect class="sc a" x="96" y="20" width="60" height="20" rx="4"/>` + sT(126, 34, 'GAATTC', 'st') + `<path class="cutm" d="M126,12 V48"/>` + sT(73, 66, '14 bp → 28', 'em') + sT(203, 66, '26 bp → 52', 'em') + sT(150, 92, '가운데에서 자른 것처럼 센다', 'tn'), '조각 염기 수는 인식 서열 가운데 기준'),
+  () => sv(92, reLine(30, [110, 196]) + sT(65, 56, '1', 'em') + sT(153, 56, '2', 'em') + sT(238, 56, '3', 'em') + sT(150, 84, '2군데 → 3조각 · 합 = 2 × bp', 'tn'), '조각 수 = 절단 수 + 1'),
+  () => { const X = bp => 36 + bp * 6.25, ln = (y, bps, c) => `<path class="dn${c ? ' nw' : ''}" d="M36,${y} H286"/>` + bps.map(v => `<path class="cutm" d="M${X(v)},${y - 9} V${y + 9}"/>`).join('');
+    return sv(122, ln(20, [14]) + sT(28, 24, 'ⓐ', 'pl', 'end') + ln(52, [16, 24]) + sT(28, 56, 'ⓑ', 'pl', 'end') + sT(X(16), 74, '16?', 'tn') + sT(X(24), 74, '24?', 'tn') + ln(98, [14, 24], 1) + sT(28, 102, '둘', 'tn', 'end') + sT(X(7), 118, '28', 'em') + sT(X(19), 118, '20', 'em') + sT(X(32), 118, '32', 'em'), '이중 처리는 경계를 합친다'); },
+  () => sv(96, sT(150, 30, '5′-G A A | T T C-3′', 'em') + sT(150, 56, '3′-C T T | A A G-5′', 'em') + sA(96, 74, 204, 74) + sT(150, 92, '거꾸로 읽어도 같다 (회문)', 'tn'), '인식 서열은 회문'),
+  () => sv(96, sT(134, 30, '5′-…G', 'em', 'end') + sT(142, 30, 'AATTC…-3′', 'em', 'start') + sT(170, 56, '3′-…CTTAA', 'em', 'end') + sT(178, 56, 'G…-5′', 'em', 'start') + `<path class="cutm" d="M138,14 V42 H174 V66"/>` + sT(150, 88, '돌출된 AATT도 조각의 염기', 'tn'), '점착 말단'),
+);
+
+/* ---------- 빈칸 문제: 서열을 주고 조각을 계산 ---------- */
+const reCenters = (seq, e) => { const out = []; for (let i = 0; i + e[1].length <= seq.length; i++) if (seq.substr(i, e[1].length) === e[1]) out.push(i + e[1].length / 2); return out; };
+const reFrags = (seq, es) => { const c = [...new Set(es.flatMap(e => reCenters(seq, e)))].sort((a, b) => a - b), pts = [0, ...c, seq.length]; return pts.slice(1).map((p, i) => 2 * (p - pts[i])).sort((a, b) => a - b); };
+PG.reT = { sk: [RE_SK, RE_SK + 1, RE_SK + 2, RE_SK + 3], gen() {
+  const RM = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];
+  for (let t = 0; t < 500; t++) {
+    const ch = [];
+    for (const e of shuffle(RE.slice())) { if (ch.length === 4) break; if (ch.some(c => c[1].includes(e[1]) || e[1].includes(c[1]))) continue; ch.push(e); }
+    const N = rI(34, 44), cnt = ch.map(() => 1); if (Math.random() < 0.35) cnt[rI(0, 3)] = 2;
+    const arr = Array(N).fill(null), sites = shuffle(ch.flatMap((e, i) => Array(cnt[i]).fill(e)));
+    let ok = true;
+    for (const e of sites) {
+      const n = e[1].length; let placed = false;
+      for (let tr = 0; tr < 60 && !placed; tr++) { const s = rI(3, N - 3 - n); if (arr.slice(s - 1, s + n + 1).every(x => x === null)) { [...e[1]].forEach((b, j) => arr[s + j] = b); placed = true; } }
+      if (!placed) { ok = false; break; }
+    }
+    if (!ok) continue;
+    const seq = arr.map(b => b || pick(['A', 'T', 'G', 'C'])).join('');
+    if (!ch.every((e, i) => reCenters(seq, e).length === cnt[i])) continue;
+    const pairs = []; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) pairs.push([ch[i], ch[j]]);
+    const tubes = [...shuffle(ch.slice()).map(e => [e]), pick(pairs)];
+    const F = tubes.map(es => reFrags(seq, es)), key = f => f.join(',');
+    const nm = es => es.map(e => e[0]).join(', ');
+    const uniq = j => j < 4 ? ch.filter(e => key(reFrags(seq, [e])) === key(F[j])).length === 1 : pairs.filter(p => key(reFrags(seq, p)) === key(F[4])).length === 1;
+    const cells = {}, enzRow = ['첨가한 제한 효소'], cntRow = ['생성된 DNA 조각 수'], frRow = ['각 DNA 조각의 염기 수'];
+    tubes.forEach((es, j) => {
+      const mode = pick(uniq(j) ? ['enz', 'cnt', 'frag', 'frag', 'none'] : ['cnt', 'frag', 'frag', 'none']);
+      if (mode === 'enz') { cells['e' + j] = { ans: nm(es), opts: j < 4 ? ch.map(e => e[0]) : pairs.map(nm) }; enzRow.push({ q: 'e' + j }); } else enzRow.push(nm(es));
+      if (mode === 'cnt') { cells['c' + j] = { ans: String(F[j].length), opts: null }; cntRow.push({ q: 'c' + j }); } else cntRow.push(String(F[j].length));
+      const hideF = mode === 'frag' ? shuffle(F[j].map((_, i) => i)).slice(0, Math.min(2, F[j].length - 1)) : mode === 'cnt' && F[j].length > 2 ? [rI(0, F[j].length - 1)] : [];
+      frRow.push({ list: F[j].map((v, i) => { if (!hideF.includes(i)) return String(v); cells[`f${j}_${i}`] = { ans: String(v), opts: null }; return { q: `f${j}_${i}` }; }) });
+    });
+    const nh = Object.keys(cells).length; if (nh < 4 || nh > 8) continue;
+    const pos = e => reCenters(seq, e).map(c => `${c - e[1].length / 2 + 1}~${c + e[1].length / 2}번째(가운데 ${c})`).join(', ');
+    const ex = ch.map(e => `${e[0]} ${e[1]}: ${pos(e)}`).join('<br>') + '<br>' + tubes.map((es, j) => `${RM[j]}(${nm(es)}): 경계 ${[...new Set(es.flatMap(e => reCenters(seq, e)))].sort((a, b) => a - b).join(', ')} → ${F[j].join(', ')}`).join('<br>') + `<br>경계는 왼쪽 끝에서 인식 서열 가운데까지의 염기쌍 수, 조각 염기 수는 그 차이의 2배. 합은 언제나 ${2 * N}.`;
+    const seqHTML = `<div class="re-seq">5′-${seq.match(/.{1,5}/g).map((g, i) => `<span class="g">${g}<i>${Math.min((i + 1) * 5, N)}</i></span>`).join('')}-3′</div>`;
+    return {
+      intro: [`이중 가닥 DNA x는 ${N}개의 염기쌍으로 이루어져 있고, 아래는 x 중 한 가닥의 염기 서열이다.`, '그림은 제한 효소 4가지가 인식하는 염기 서열과 절단 위치이다.', 'x를 시험관 Ⅰ～Ⅴ에 넣고 제한 효소를 첨가하여 완전히 자른 결과는 표와 같다. 조각의 염기 수는 작은 것부터 적었다.'],
+      fig: `<div class="re-figs">${ch.map(e => reFig(e, true)).join('')}</div>${seqHTML}`,
+      head: ['시험관', ...RM], rows: [enzRow, cntRow, frRow], cells, ex,
+    };
+  }
+} };
+PRAC.renz = ['reT'];
+
+/* ---------- 보드 ---------- */
+BOARDS.renz = {
+  id: 'renz', nav: '제한 효소', title: '제한 효소', group: '유전자의 발현', custom: true,
+  lead: '평가원 생명과학Ⅱ 기출(2021~2027학년도)에 나온 제한 효소 13가지. 문제에서 그림을 주지만, 인식 서열과 절단 위치가 손에 익으면 서열에서 자리를 바로 찾는다.',
+  render() {
+    const blank = state.mode === 'blank';
+    const card = e => { const [t, c, o] = reEnd(e); return `<article class="re-c"><div class="re-h"><b>${e[0]}</b><span class="re-t ${c}">${t}</span></div>
+<div class="cell"><span class="val">${reFig(e)}<p class="re-o">${o ? '돌출 ' + o : '돌출 없음'}</p></span>${veil}</div>
+<div class="re-x">${e[3].map(x => `<span>${x}</span>`).join('')}</div></article>`; };
+    const G = [['5′ 돌출 말단', e => e[2] * 2 < e[1].length], ['3′ 돌출 말단', e => e[2] * 2 > e[1].length], ['평활 말단', e => e[2] * 2 === e[1].length]];
+    const grid = `<div class="re${blank ? ' covering' : ''}">${G.map(([h, f]) => `<section class="re-g"><h3>${h}</h3><div class="re-grid">${RE.filter(f).map(card).join('')}</div></section>`).join('')}</div>`;
+    const pairs = `<section class="cr re-pairs"><div class="cr-h"><span class="cr-n">!</span><h2>헷갈리는 짝</h2></div><ul>
+<li><b>BamHⅠ · BglⅡ</b> 인식 서열은 다르지만(GGATCC · AGATCT) 돌출 말단은 둘 다 5′-GATC라 서로 붙일 수 있다.</li>
+<li><b>SmaⅠ · XmaⅠ</b> 인식 서열이 CCCGGG로 같고 자르는 위치만 다르다(평활 · 5′-CCGG 돌출). 조각의 염기 수는 같게 나온다.</li>
+<li><b>KpnⅠ ⊃ RsaⅠ</b> KpnⅠ의 GGTACC 안에 RsaⅠ의 GTAC가 들어 있어, KpnⅠ 자리는 RsaⅠ도 자른다.</li>
+<li><b>AfeⅠ</b> 2027학년도 9월 모의평가에서는 가운데 두 염기를 ㉠ · ㉡(서로 다른 염기)으로 가려서 냈다. 실제 서열은 AGCGCT.</li>
+<li>2027학년도 수능 18번의 P, Q, R는 가상의 효소라 여기서 뺐다.</li></ul></section>`;
+    return `${boardHead(this)}<div class="toolbar">${modeBar()}</div>${grid}<div class="crs">${blank ? `<section class="cr sk-pr" id="pq-renz">${pqHTML('renz')}</section>` : pairs + skCards('renz', ['re'])}</div>`;
+  },
+};
+
 /* 화면 전환, 단계 보기, 빈칸 풀이 */
 /* 단원: 세포와 물질대사(세포호흡 · 광합성) / 생물의 유전(코돈표). 단원마다 목록이 따로다 */
 const NAVS = {
@@ -5502,7 +5674,7 @@ const NAVS = {
 ],
   gene: [
     ['유전자와 유전물질', ['inherit', 'skped', 'skpoly', 'disease', 'sknd', 'evidence', 'dnastruct', 'genome', 'replication', 'skdna']],
-    ['유전자의 발현', ['onegene', 'transcription', 'translation', 'codon', 'codonrule', 'codonquiz', 'operon', 'eukreg', 'develop', 'skexp']],
+    ['유전자의 발현', ['onegene', 'transcription', 'translation', 'codon', 'codonrule', 'codonquiz', 'operon', 'eukreg', 'develop', 'renz', 'skexp']],
   ],
 };
 const UNITS = { gene: ['생물의 유전', '유전물질 · 유전자발현', 'inherit'], meta: ['세포와 물질대사', '세포호흡 · 광합성', 'home'] };   // 생물의 유전을 먼저
