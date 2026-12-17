@@ -965,7 +965,7 @@ figure{margin:0}
 <div class="prefs" id="prefs" data-open="0">
 <div class="pref"><span>표기</span><div class="seg wrap" role="group" aria-label="용어 표기"><button type="button" id="term-new" data-term="new" aria-pressed="true">2022 교과서</button><button type="button" id="term-old" data-term="old" aria-pressed="false">2015 · 기출</button></div><small>마이토콘드리아 · 타이라코이드 · 바탕질처럼 새 교과서 표기로 볼지, 기출 문제의 표기로 볼지 고릅니다.</small></div>
 <div class="pref"><span>범위</span><div class="seg wrap" role="group" aria-label="내용 범위"><button type="button" id="adv-off" data-adv="0" aria-pressed="true">교과서</button><button type="button" id="adv-on" data-adv="1" aria-pressed="false">심화 이름 포함</button></div><small>심화를 켜면 물질의 풀네임, 전자운반체, 효소 이름 같은 심화 내용이 더 나옵니다. 해당 과정, TCA 회로, 발효, 호흡기질, 캘빈회로는 그림 위의 '화학적 메커니즘'으로 반응 하나하나를 구조식으로 볼 수 있습니다.</small></div>
-<div class="pref"><span>기록</span><div><button type="button" class="btn sm ghost" data-wipeall>처음부터 다시</button></div><small>선지 O/X, 기출 문제, 빈칸에서 풀던 것과 푼 기록을 모두 지우고 처음 상태로 돌립니다. 표기와 범위 설정은 그대로 둡니다.</small><small id="sync-st">이 기기에만 저장됩니다.</small></div>
+<div class="pref"><span>기록</span><div><button type="button" class="btn sm ghost" data-wipeall>처음부터 다시</button></div><small>선지 O/X, 빈칸에서 풀던 것과 푼 기록을 모두 지우고 처음 상태로 돌립니다. 표기와 범위 설정은 그대로 둡니다.</small><small id="sync-st">이 기기에만 저장됩니다.</small></div>
 </div>
 <nav class="nav" id="nav" aria-label="회로 목록"></nav>
 </div>
@@ -3313,7 +3313,6 @@ BOARDS.home = {
 <li><b>보기</b>다음을 누를 때마다 경로가 한 단계씩 쌓입니다. 탄소 수는 구슬로 셉니다.</li>
 <li><b>빈칸</b>물질 이름과 생성물을 가리고, 보기에서 골라 채웁니다.</li>
 <li><b>선지 O/X</b>시험에 나오는 문장을 읽고 맞는지 판단합니다.</li>
-<li><b><a href="#exam" data-go="exam">기출 문제</a></b>평가원 문항을 풀고 보기별 해설로 확인합니다.</li>
 </ol>
 <div class="map">
 <section class="org chl" aria-label="엽록체에서 일어나는 광합성">
@@ -3324,7 +3323,6 @@ BOARDS.home = {
 <a class="st" href="#calvin"><b>탄소 고정반응 · 캘빈회로</b><i>스트로마</i><span class="yield">${mol('포도당', 'glc')}</span></a>
 </div>
 <div class="org-io"><span>들어가는 것 · 빛 ${mol('H_2O', 'h2o')}${mol('CO_2', 'co2')}</span><span>나오는 것 · ${mol('O_2', 'o2')}${mol('포도당', 'glc')}</span></div>
-<div class="flow" style="margin-top:8px"><a class="st" href="#history"><b>광합성 연구사</b><i>프리스틀리부터 야겐도르프까지 실험 열 가지</i></a></div>
 </section>
 <div class="xchg"><div><svg viewBox="0 0 14 26" aria-hidden="true"><path d="M7,1 V24 M2,19 L7,24.5 L12,19"/></svg><span>${mol('포도당', 'glc')} ${mol('O_2', 'o2')}</span></div><div><svg viewBox="0 0 14 26" aria-hidden="true"><path d="M7,25 V2 M2,7 L7,1.5 L12,7"/></svg><span>${mol('CO_2', 'co2')} ${mol('H_2O', 'h2o')}</span></div></div>
 <section class="org" aria-label="세포질과 마이토콘드리아에서 일어나는 세포호흡">
@@ -3346,7 +3344,7 @@ BOARDS.home = {
 <div class="eq"><small>광합성</small>${fh('6CO_2 + 12H_2O → C_6H_{12}O_6 + 6O_2 + 6H_2O')}</div>
 <div class="eq"><small>세포호흡</small>${fh('C_6H_{12}O_6 + 6O_2 + 6H_2O → 6CO_2 + 12H_2O + 에너지 (최대 32 ATP + 열)')}</div>
 </div>
-<p class="footnote">물질 이름과 용어는 2022 개정 교과서 표기(마이토콘드리아, 타이라코이드, 바탕질, BPGA)를 따릅니다. 기출 문제의 표기(미토콘드리아, 틸라코이드, 기질, DPGA)로 보려면 ‘표기 · 범위’에서 바꿀 수 있습니다. ATP 수는 NADH 1분자당 약 2.5, FADH₂ 1분자당 약 1.5로 계산한 교과서 값입니다.</p>`;
+<p class="footnote">물질 이름과 용어는 2022 개정 교과서 표기(마이토콘드리아, 타이라코이드, 바탕질, BPGA)를 따릅니다. 이전 교과서 · 기출 표기(미토콘드리아, 틸라코이드, 기질, DPGA)로 보려면 ‘표기 · 범위’에서 바꿀 수 있습니다. ATP 수는 NADH 1분자당 약 2.5, FADH₂ 1분자당 약 1.5로 계산한 교과서 값입니다.</p>`;
   },
 };
 
@@ -5414,8 +5412,8 @@ const NAVS = {
   meta: [
   ['시작', ['home']],
   ['세포호흡', ['mito', 'glycolysis', 'tca', 'oxphos', 'fermentation', 'substrate']],
-  ['광합성', ['chloroplast', 'light', 'calvin', 'history']],
-  ['정리', ['compare', 'ledger', 'ox', 'exam']],
+  ['광합성', ['chloroplast', 'light', 'calvin']],
+  ['정리', ['compare', 'ledger', 'ox']],
 ],
   gene: [
     ['유전자와 유전물질', ['inherit', 'skped', 'skpoly', 'disease', 'sknd', 'evidence', 'dnastruct', 'genome', 'replication', 'skdna']],
@@ -5802,7 +5800,7 @@ function prefsOpen(open) {
 document.addEventListener('click', e => { const p = $('#prefs'); if (p && p.dataset.open === '1' && !e.target.closest('#prefs, .prefs-btn')) prefsOpen(false); }, true);
 document.addEventListener('keydown', e => { const p = $('#prefs'); if (e.key === 'Escape' && p && p.dataset.open === '1') { prefsOpen(false); const b = $('.prefs-btn'); if (b) b.focus({ preventScroll: true }); } });
 function route() {
-  const id = (location.hash || '').slice(1); const next = BOARDS[id] ? id : UNITS[state.unit][2];
+  const id = (location.hash || '').slice(1); const next = id === 'exam' || id === 'history' ? 'home' : BOARDS[id] ? id : UNITS[state.unit][2];   // 기출 문제 · 광합성 연구사는 뺐다
   if (unitOf(next) !== state.unit) setUnit(unitOf(next));
   const changed = next !== state.board;
   if (changed) { state.board = next; state.step = 0; }
