@@ -5079,8 +5079,10 @@ function skBoard(id, nav, title, group, topics, lead) {
       let n = 0;
       const cards = SK.map((s, i) => [s, i]).filter(([s]) => topics.includes(s[0])).sort((a, b) => topics.indexOf(a[0][0]) - topics.indexOf(b[0][0]) || a[1] - b[1]).map(([[k, t, rule, why, ex, trap], i]) => `<section class="cr sk"><div class="cr-h"><span class="cr-n">${++n}</span><h2>${fh(t)}</h2>${topics.length > 1 ? `<span class="sk-tag">${SKN[k]}</span>` : ''}</div>
 <div class="sk-body"><figure class="sk-fig">${SKFIG[i] ? SKFIG[i]() : ''}</figure><div class="sk-txt"><p class="sk-rule">${rich(rule)}</p><p class="sk-why"><b>왜</b> ${rich(why)}</p></div></div>
-<details class="sk-ex"><summary><span>예</span>${rich(ex[0])}</summary><p>${rich(ex[1])}</p></details>${trap ? `<p class="sk-trap"><b>주의</b> ${rich(trap)}</p>` : ''}${(() => { const k = (PRAC[id] || []).find(k => PG[k].sk.includes(i)); return k ? `<button type="button" class="btn sm sk-go" data-pgo="${k}">이 스킬로 연습 문제 ›</button>` : ''; })()}</section>`).join('');
-      return `${boardHead(this)}${PRAC[id] ? '<div class="sk-top"><button type="button" class="btn sm" data-pqjump="1">적용 연습 문제로 ↓</button></div>' : ''}<div class="crs">${cards}<section class="cr sk-pr" id="pq-${id}">${pqHTML(id)}</section></div>`;
+<details class="sk-ex"><summary><span>예</span>${rich(ex[0])}</summary><p>${rich(ex[1])}</p></details>${trap ? `<p class="sk-trap"><b>주의</b> ${rich(trap)}</p>` : ''}${(() => { const k = (PRAC[id] || []).find(k => PG[k].sk.includes(i)); return k ? `<button type="button" class="btn sm sk-go" data-pgo="${k}">이 스킬로 빈칸 문제 ›</button>` : ''; })()}</section>`).join('');
+      if (!PRAC[id]) return `${boardHead(this)}<div class="crs">${cards}</div>`;
+      const bar = `<div class="toolbar"><div class="modebar">${modeSeg()}</div></div>`;
+      return `${boardHead(this)}${bar}<div class="crs">${state.mode === 'blank' ? `<section class="cr sk-pr" id="pq-${id}">${pqHTML(id)}</section>` : cards}</div>`;
     },
   };
 }
@@ -5465,21 +5467,20 @@ function pqHTML(id) {
     : `<div class="pz-pad num">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(d => `<button type="button" class="pz-k" data-pd="${d}">${d}</button>`).join('')}<button type="button" class="pz-k" data-pd="del">지우기</button></div>`;
   const done = ids.filter(x => s.fill[x] != null).length, ok = s.mark && ids.every(x => s.mark[x] === 'ok');
   const sk = SK[PG[s.k].sk[0]];
-  return `<div class="cr-h"><span class="cr-n">✎</span><h2>적용 연습 · 평가원식 빈칸</h2><span class="sk-tag">${fh(sk[1])}${PG[s.k].sk.length > 1 ? ' 외' : ''}</span></div>
+  return `<div class="cr-h"><span class="cr-n">✎</span><h2>평가원식 빈칸 문제</h2><span class="sk-tag">${fh(sk[1])}${PG[s.k].sk.length > 1 ? ' 외' : ''}</span></div>
 <ul class="pz-intro">${p.intro.map(l => `<li>${mixed(l)}</li>`).join('')}</ul>${p.fig ? `<figure class="sk-fig pq-fig">${p.fig}</figure>` : ''}${tbl}
 ${s.shown ? '' : `<p class="pz-hint">? 칸을 눌러 고른 뒤 아래에서 값을 넣는다. (${done} / ${ids.length})</p>`}${pad}
 ${s.mark && !s.shown ? `<p class="pz-res ${ok ? 'ok' : 'no'}">${ok ? '모두 맞았습니다.' : `틀린 칸 ${ids.filter(x => s.mark[x] === 'no').length}개 · 빈칸 ${ids.filter(x => s.fill[x] == null).length}개`}</p>` : ''}
 ${s.shown || ok ? `<div class="pq-ex"><b>풀이</b><p>${mixed(p.ex)}</p></div>` : ''}
-<div class="ctl"><button type="button" class="btn pri" data-pzc="1"${s.shown ? ' disabled' : ''}>채점</button><button type="button" class="btn" data-pzs="1">정답 보기</button><button type="button" class="btn" data-pqn="1">새 문제</button></div>`;
+<div class="ctl"><button type="button" class="btn pri" data-pzc="1"${s.shown ? ' disabled' : ''}>채점</button><button type="button" class="btn" data-pzs="1">정답 보기</button><button type="button" class="btn" data-pqn="1">새 문제</button>${s.lock && PRAC[id].length > 1 ? '<button type="button" class="btn" data-pqmix="1">유형 섞기</button>' : ''}</div>`;
 }
 function pqPaint(id) { const el = document.getElementById('pq-' + id); if (el) el.innerHTML = tx(pqHTML(id)); }
 document.addEventListener('click', e => {
-  const t = e.target.closest && e.target.closest('[data-pc],[data-pv],[data-pd],[data-pzc],[data-pzs],[data-pqn],[data-pgo],[data-pqjump]'); if (!t) return;
+  const t = e.target.closest && e.target.closest('[data-pc],[data-pv],[data-pd],[data-pzc],[data-pzs],[data-pqn],[data-pqmix],[data-pgo]'); if (!t) return;
   const id = state.board; if (!PRAC[id]) return;
-  const jump = () => { const el = document.getElementById('pq-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  if (t.dataset.pqjump) { jump(); return; }
-  if (t.dataset.pgo) { pqNew(id, t.dataset.pgo); pqPaint(id); jump(); return; }
+  if (t.dataset.pgo) { pqNew(id, t.dataset.pgo); state.mode = 'blank'; state.step = 0; render(); window.scrollTo(0, 0); return; }
   const s = state.pq[id]; if (!s) return;
+  if (t.dataset.pqmix) { pqNew(id); pqPaint(id); return; }
   if (t.dataset.pqn) { pqNew(id, s.lock ? s.k : null); pqPaint(id); return; }
   if (t.dataset.pzs) { s.shown = true; pqPaint(id); return; }
   if (s.shown) return;
