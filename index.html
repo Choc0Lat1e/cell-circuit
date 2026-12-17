@@ -619,6 +619,7 @@ svg.skv.trl{max-width:340px}
 .dq-subs button{font-size:13px}
 .xm .xm-sub{margin:12px 0 2px;text-indent:0}
 .dq-aa{display:block;text-align:center;margin:8px 0 4px;letter-spacing:.01em;word-break:keep-all;line-height:1.7}
+svg.skv.ped2.pk{max-width:430px}.skv .pk-h{font-size:15px;fill:var(--ink)}.xm .skv .pk-h{fill:#000;font-family:'Noto Serif KR',serif}
 .xm .xm-sub b{font-family:var(--font);font-weight:700;margin-right:4px}
 
 svg.stepping .keep.fut{opacity:1}
@@ -6354,7 +6355,7 @@ DG.dAux = { name: '1유전자 1효소 · 영양 요구', gen() {
 /* ===== 화면 ===== */
 /* 심화 유형: 큰 틀(분류) 안에 세부 틀을 넣는다. '융합'은 하나의 버튼에서 모든 융합이 나온다. */
 const DEEP_CAT = {
-  deep1: [['가계도', ['dPed2', 'dLink', 'dMulti']], ['가족 · 비분리', ['dNd']], ['세포 · DNA 상대량', ['dMei2', 'dCellP', 'dRR']], ['다유전자 · 복대립', ['dPoly']], ['염색체 · 핵상', ['dChr', 'dChr2']]],
+  deep1: [['가계도', ['dPed2', 'dLink', 'dMulti', 'dPedK']], ['가족 · 비분리', ['dNd']], ['세포 · DNA 상대량', ['dMei2', 'dCellP', 'dRR']], ['다유전자 · 복대립', ['dPoly']], ['염색체 · 핵상', ['dChr', 'dChr2']]],
   deep2: [['DNA 구조 · 복제', ['dDna3', 'dRep', 'dMs']], ['전사 · 번역', ['dCod2', 'dAa', 'dAa2', 'dXY', 'dTrl']], ['발현 조절', ['dOpr', 'dEuk', 'dEuk2']], ['유전자와 효소', ['dAux']], ['제한 효소', ['dRe']]],
 };
 const DEEP = Object.fromEntries(Object.entries(DEEP_CAT).map(([id, cs]) => [id, cs.flatMap(c => c[1])]));
@@ -6394,17 +6395,28 @@ DG.dFuse2 = { name: '융합', fuse: true, gen: () => fuseGen('deep2') };
 const FUSE_KEY = { deep1: 'dFuse1', deep2: 'dFuse2' };
 state.dq = {};
 /* sel: { cat: 분류 번호 | 'fuse' | null, sub: 세부 틀 | null } */
+/* 난도: 1 = 준킬러, 2 = 킬러 (평가원 19·20번급). 표에 없는 틀은 준킬러. 융합은 킬러로 본다. */
+const DLV = { dPedK: 2, dCod2: 2, dAa2: 2, dRe: 2 };
+const dLv = k => DLV[k] || (DG[k] && DG[k].fuse ? 2 : 1);
+const LV_NM = ['전체', '준킬러', '킬러'];
+state.dqLv = {};
+const lvOk = (lv, k) => !lv || dLv(k) === lv;
+const catKeys = (id, ci, lv) => DEEP_CAT[id][ci][1].filter(k => lvOk(lv, k));
 function dqNew(id, sel) {
   sel = sel || { cat: null, sub: null };
-  if (!MIX_ON[id] && typeof sel.cat !== 'number') sel = { cat: 0, sub: null };
-  const choose = () => sel.sub ? sel.sub : sel.cat === 'fuse' ? FUSE_KEY[id] : sel.cat != null ? pick(DEEP_CAT[id][sel.cat][1]) : (FUSE_ON[id] && Math.random() < FUSE_P ? FUSE_KEY[id] : pick(DEEP[id]));
+  const lv = state.dqLv[id] || 0;
+  if (typeof sel.cat === 'number' && !catKeys(id, sel.cat, lv).length) sel = { cat: null, sub: null };
+  if (sel.sub && !lvOk(lv, sel.sub)) sel = { cat: sel.cat, sub: null };
+  if (!MIX_ON[id] && typeof sel.cat !== 'number') { const ci = DEEP_CAT[id].findIndex((_, i) => catKeys(id, i, lv).length); sel = { cat: Math.max(0, ci), sub: null }; }
+  const fuseOk = FUSE_ON[id] && lv !== 1, fp = lv === 2 ? 0.2 : FUSE_P;
+  const choose = () => sel.sub ? sel.sub : sel.cat === 'fuse' ? FUSE_KEY[id] : sel.cat != null ? pick(catKeys(id, sel.cat, lv).length ? catKeys(id, sel.cat, lv) : DEEP_CAT[id][sel.cat][1]) : (fuseOk && Math.random() < fp ? FUSE_KEY[id] : pick(DEEP[id].filter(k => lvOk(lv, k))));
   let p = null, kk = null; for (let t = 0; t < 10 && !p; t++) { kk = choose(); const raw = DG[kk].gen(); p = raw && dAssemble(raw); }
   state.dq[id] = { k: kk, sel, p, pick: null };
 }
 /* 평가원 시험지처럼: 문항 번호 · 발문 · ◦ 조건 · 그림/표 · <보기> · 선지 한 줄 */
-const DQ_NO = { dAa: 18, dAa2: 20, dPed2: 19, dLink: 19, dMulti: 17, dNd: 17, dFzNdPed: 17, dFzPedCell: 19, dMei2: 16, dCellP: 16, dRR: 8, dPoly: 18, dChr: 12, dChr2: 11, dDna3: 12, dRep: 14, dMs: 13,
+const DQ_NO = { dPedK: 19, dAa: 18, dAa2: 20, dPed2: 19, dLink: 19, dMulti: 17, dNd: 17, dFzNdPed: 17, dFzPedCell: 19, dMei2: 16, dCellP: 16, dRR: 8, dPoly: 18, dChr: 12, dChr2: 11, dDna3: 12, dRep: 14, dMs: 13,
   dCod2: 18, dXY: 11, dTrl: 13, dOpr: 20, dEuk: 15, dEuk2: 16, dAux: 9, dRe: 20, dFzRepCod: 14 };
-const DQ_3 = new Set(['dAa', 'dAa2', 'dPed2', 'dLink', 'dMulti', 'dNd', 'dFzNdPed', 'dFzPedCell', 'dMei2', 'dCellP', 'dPoly', 'dChr', 'dDna3', 'dRep', 'dCod2', 'dOpr', 'dEuk', 'dEuk2', 'dRe', 'dFzRepCod']);
+const DQ_3 = new Set(['dPedK', 'dAa', 'dAa2', 'dPed2', 'dLink', 'dMulti', 'dNd', 'dFzNdPed', 'dFzPedCell', 'dMei2', 'dCellP', 'dPoly', 'dChr', 'dDna3', 'dRep', 'dCod2', 'dOpr', 'dEuk', 'dEuk2', 'dRe', 'dFzRepCod']);
 const DQ_STEM = { dPed2: '어떤 집안의 유전 형질 (가)와 (나)', dFzPedCell: '어떤 집안의 유전 형질 (가)와 (나)', dNd: '어떤 가족의 유전 형질 (가)~(다)', dFzNdPed: '어떤 가족의 유전 형질 (가)~(다)',
   dPoly: '사람의 유전 형질 (가)와 (나)', dOpr: '야생형 대장균과 돌연변이 대장균의 젖당 오페론 조절', dAux: '붉은빵곰팡이의 유전자 발현', dRe: '이중 가닥 DNA x와 제한 효소' };
 const dqRef = l => /가계도는|그림은|그림과 같|표는|다음과 같/.test(l) && !/유전부호를 나타낸/.test(l);
@@ -6448,7 +6460,7 @@ function dqHTML(id) {
   const p = s.p, done = s.pick != null, ok = s.pick === p.ans, peek = s.pick === 0;
   const cls = k => !done ? '' : (k === p.ans ? ' right' : (k === s.pick ? ' wrong' : ''));
   const KR = ['ㄱ', 'ㄴ', 'ㄷ'];
-  return `<div class="cr-h"><h2>심화 문제</h2><span class="sk-tag">${s.p && s.p.sub ? '융합 · ' + [].concat(s.p.sub).map(k => DG[k].name.replace(/^융합 · /, '')).join(' + ') : DG[s.k].name}</span></div>
+  return `<div class="cr-h"><h2>심화 문제</h2><span class="sk-tag">${dLv(s.k) === 2 ? '킬러 · ' : '준킬러 · '}${s.p && s.p.sub ? '융합 · ' + [].concat(s.p.sub).map(k => DG[k].name.replace(/^융합 · /, '')).join(' + ') : DG[s.k].name}</span></div>
 <div class="dq-body">${dqPaper(s.k, p)}
 <div class="ex-btns" role="group" aria-label="답 고르기">${[1, 2, 3, 4, 5].map(k => `<button type="button" class="ex-btn${cls(k)}" data-dqp="${k}" ${done ? 'disabled' : ''} aria-label="${k}번">${CIRC[k - 1]}</button>`).join('')}</div>
 ${done ? `<div class="ex-fb" aria-live="polite"><b class="${peek ? '' : ok ? 'ok' : 'no'}">${peek ? '' : ok ? '맞혔습니다 · ' : '틀렸습니다 · '}정답 ${CIRC[p.ans - 1]} ${p.opts[p.ans - 1][1]}</b>
@@ -6462,10 +6474,12 @@ const dqBoard = (id, title, lead) => ({
     if (!state.dq[id]) dqNew(id);
     const s = state.dq[id], sel = s.sel || { cat: null, sub: null }, cats = DEEP_CAT[id];
     const b = (attr, on, txt) => `<button type="button" ${attr} aria-pressed="${on}">${txt}</button>`;
-    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${MIX_ON[id] ? b('data-dqc=""', sel.cat == null || sel.cat === 'fuse', FUSE_ON[id] ? '유형 섞기 · 융합' : '유형 섞기') : ''}${cats.map((c, i) => b(`data-dqc="${i}"`, sel.cat === i, c[0])).join('')}</div>`;
-    const subs = typeof sel.cat === 'number' && cats[sel.cat][1].length > 1 ? cats[sel.cat][1] : null;
+    const lv = state.dqLv[id] || 0;
+    const row0 = `<div class="seg dq-lv" role="group" aria-label="난도">${LV_NM.map((nm, i) => b(`data-dql="${i}"`, lv === i, nm)).join('')}</div>`;
+    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${MIX_ON[id] ? b('data-dqc=""', sel.cat == null || sel.cat === 'fuse', FUSE_ON[id] && lv !== 1 ? '유형 섞기 · 융합' : '유형 섞기') : ''}${cats.map((c, i) => catKeys(id, i, lv).length ? b(`data-dqc="${i}"`, sel.cat === i, c[0]) : '').join('')}</div>`;
+    const subs = typeof sel.cat === 'number' && catKeys(id, sel.cat, lv).length > 1 ? catKeys(id, sel.cat, lv) : null;
     const row2 = subs ? `<div class="seg dq-subs" role="group" aria-label="세부 틀 고르기">${b('data-dqu=""', !sel.sub, '전체')}${subs.map(k => b(`data-dqu="${k}"`, sel.sub === k, DG[k].name)).join('')}</div>` : '';
-    return `${boardHead(this)}<div class="toolbar dq-bar">${row1}${row2}</div><div class="crs"><section class="cr sk-pr dq" id="dq-${id}">${dqHTML(id)}</section></div>`;
+    return `${boardHead(this)}<div class="toolbar dq-bar">${row0}${row1}${row2}</div><div class="crs"><section class="cr sk-pr dq" id="dq-${id}">${dqHTML(id)}</section></div>`;
   },
 });
 BOARDS.deep1 = dqBoard('deep1', '심화 · 유전', '기출 문제 칸의 유전 유형(가계도, 가족 · 염색체 비분리, 세포의 DNA 상대량, 다유전자 · 복대립, 염색체 수와 핵상)마다 평가원 기출의 조건을 섞고 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
@@ -6473,8 +6487,9 @@ BOARDS.deep2 = dqBoard('deep2', '심화 · DNA', '기출 문제 칸의 DNA 유�
 function dqPaint(id) { const el = document.getElementById('dq-' + id); if (el) el.innerHTML = tx(dqHTML(id)); }
 document.addEventListener('click', e => {
   const id = state.board; if (!DEEP[id]) return;
-  const t = e.target.closest && e.target.closest('[data-dqp],[data-dqs],[data-dqn],[data-dqc],[data-dqu]'); if (!t) return;
+  const t = e.target.closest && e.target.closest('[data-dqp],[data-dqs],[data-dqn],[data-dqc],[data-dqu],[data-dql]'); if (!t) return;
   const s = state.dq[id]; if (!s) return;
+  if (t.dataset.dql != null) { state.dqLv[id] = +t.dataset.dql; dqNew(id, s.sel); render(); return; }
   if (t.dataset.dqc != null) { const v = t.dataset.dqc; dqNew(id, { cat: v === '' ? null : v === 'fuse' ? 'fuse' : +v, sub: null }); render(); return; }
   if (t.dataset.dqu != null) { dqNew(id, { cat: s.sel.cat, sub: t.dataset.dqu || null }); render(); return; }
   if (t.dataset.dqn) { dqNew(id, s.sel); dqPaint(id); const el = document.getElementById('dq-' + id); if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); return; }
@@ -7743,6 +7758,170 @@ function aaGen(two) {
 }
 DG.dAa = { name: '코돈 추론 · 아미노산 서열', gen: () => aaGen(false) };
 DG.dAa2 = { name: '코돈 추론 · 아미노산 서열 (y, z)', gen: () => aaGen(true) };
+
+/* ---------- 심화 문제 (8): 킬러 가계도 ----------
+   평가원 2611 생명과학Ⅰ 19번 틀: 3형질 (가)~(다) 중 1개는 X 염색체, 2개는 서로 다른 상염색체.
+   가계도에서 구성원 ⓐ, ⓑ의 (가)·(나) 발현 여부는 숨기고, (다)는 글로만 준다.
+   표는 ⓐ, 한 구성원, ⓑ에서 서로 다른 두 형질의 대립유전자 DNA 상대량을 더한 값이다(㉠, ㉡ = 1, 2 순서 없이).
+   모든 유전 방식(24가지) × 모든 유전자형 × ㉠·㉡ 배정을 세어, 답이 하나로 정해질 때만 낸다. */
+const PK_MEM = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];   // 9 = ⓐ, 10 = ⓑ
+const pkName = i => i === 9 ? 'ⓐ' : i === 10 ? 'ⓑ' : String(i);
+// 구조: 1 × ⓐ → 4, 5, 6 / 2 × 3 → ⓑ, 7 / 6 × ⓑ → 8
+function pkSvg(F) {
+  const P = { 1: [30, 24], 9: [92, 24], 2: [196, 24], 3: [258, 24], 4: [16, 88], 5: [58, 88], 6: [100, 88], 10: [180, 88], 7: [252, 88], 8: [140, 152] };
+  const cls = f => f.hid ? '' : f.on[0] && f.on[1] ? 'gab' : f.on[0] ? 'ga' : f.on[1] ? 'gb' : '';
+  const shape = (x, y, sex, c, r = 9) => sex === 'm' ? `<rect class="pd ${c}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}"/>` : `<circle class="pd ${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  let s = `<defs><pattern id="dqh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" class="dqh-bg"/><line x1="0" y1="0" x2="0" y2="4" class="dqh-ln"/></pattern>`
+    + `<pattern id="dqg" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><rect width="4.5" height="4.5" class="dqh-bg"/><path d="M0,0 H4.5 M0,0 V4.5" class="dqh-ln"/></pattern></defs>`;
+  s += `<path class="pln" d="M39,24 H83 M61,24 V56 M16,56 H100 M16,56 V79 M58,56 V79 M100,56 V79 M205,24 H249 M227,24 V56 M180,56 H252 M180,56 V79 M252,56 V79 M109,88 H171 M140,88 V143"/>`;
+  for (const i of PK_MEM) {
+    const [x, y] = P[i], f = F[i];
+    if (f.hid) s += `<text class="pk-h" x="${x}" y="${y + 5}" text-anchor="middle">${pkName(i)}</text>`;
+    else s += shape(x, y, f.sex, cls(f)) + `<text class="pn" x="${x}" y="${y + 24}" text-anchor="middle">${i}</text>`;
+  }
+  const used = []; for (const i of PK_MEM) { const c = cls(F[i]); if (!F[i].hid && c && !used.some(u => u[0] === c && u[1] === F[i].sex)) used.push([c, F[i].sex]); }
+  const ord = { ga: 0, gb: 1, gab: 2 }; used.sort((a, b) => ord[a[0]] - ord[b[0]] || (a[1] === 'm' ? -1 : 1));
+  const LT = { ga: '(가) 발현', gb: '(나) 발현', gab: '(가), (나) 발현' };
+  [['', 'm'], ['', 'f'], ...used].forEach(([c, sx], k) => { const y = 14 + k * 19; s += shape(302, y, sx, c, 6.5) + `<text class="pl2" x="314" y="${y + 4}">${c ? LT[c] : '정상'} ${sx === 'm' ? '남자' : '여자'}</text>`; });
+  const H = Math.max(178, 14 + (used.length + 2) * 19);
+  return `<svg class="skv ped2 pk" viewBox="0 0 400 ${H}" role="img" aria-label="가계도">${s}</svg>`;
+}
+// 한 형질(유전 방식 m)에 대해 표현형 조건을 만족하는 10명의 모든 유전자형
+function pkAll(m, F, k) {
+  const out = [], ok = (i, g) => F[i].on[k] == null || phenoOf(m, F[i].sex, g) === F[i].on[k];
+  const g = new Array(11).fill(null);
+  const kids = (fa, mo, list, next) => {
+    const rec = j => { if (j === list.length) return next(); const i = list[j]; for (const v of kidGenos(m, g[fa], g[mo], F[i].sex)) { if (!ok(i, v)) continue; g[i] = v; rec(j + 1); } };
+    rec(0);
+  };
+  for (const a of genos(m, 'm')) { if (!ok(1, a)) continue; g[1] = a;
+    for (const b of genos(m, 'f')) { if (!ok(9, b)) continue; g[9] = b;
+      for (const c of genos(m, 'm')) { if (!ok(2, c)) continue; g[2] = c;
+        for (const d of genos(m, 'f')) { if (!ok(3, d)) continue; g[3] = d;
+          kids(1, 9, [4, 5, 6], () => kids(2, 3, [10, 7], () => { const [fa, mo] = F[6].sex === 'm' ? [6, 10] : [10, 6]; kids(fa, mo, [8], () => out.push(g.slice())); }));
+        } } } }
+  return out;
+}
+DG.dPedK = { name: '가계도 · 숨은 구성원 · 상대량 합', gen() {
+  const LET = pick([['H', 'R', 'T'], ['A', 'B', 'D'], ['E', 'F', 'G']]);
+  const NM = ['(가)', '(나)', '(다)'];
+  const cntA = (mode, sex, g, al) => { const n = nAl(mode, sex), up = mode[1] === 'D' ? g : n - g; return al === al.toUpperCase() ? up : n - up; };
+  const CFG = []; for (let xk = 0; xk < 3; xk++) for (let d = 0; d < 8; d++) CFG.push({ xk, m: [0, 1, 2].map(k => (k === xk ? 'X' : 'A') + ((d >> k) & 1 ? 'D' : 'R')) });
+  const cfgTxt = c => c.m.map((m, k) => `${NM[k]} ${MODE_KO[m]}`).join(', ');
+  const T0 = Date.now();
+  for (let t = 0; t < 3000 && Date.now() - T0 < 2500; t++) {
+    // 1) 가족과 실제 유전자형
+    const F = [null]; const sx = () => pick(['m', 'f']);
+    F[1] = { sex: 'm' }; F[9] = { sex: 'f' }; F[2] = { sex: 'm' }; F[3] = { sex: 'f' };
+    F[4] = { sex: sx() }; F[5] = { sex: sx() }; F[6] = { sex: sx() }; F[10] = { sex: F[6].sex === 'm' ? 'f' : 'm' }; F[7] = { sex: sx() }; F[8] = { sex: sx() };
+    const C = pick(CFG);
+    const samp = (m, fa, mo, sex) => { const d = kidDist(m, fa, mo, sex); let r = Math.random(); for (const [kk, p] of Object.entries(d)) { if ((r -= p) <= 1e-12) return +kk; } return +Object.keys(d).pop(); };
+    const G = [0, 1, 2].map(k => { const m = C.m[k], g = new Array(11).fill(null);
+      g[1] = pick(genos(m, 'm')); g[9] = pick(genos(m, 'f')); g[2] = pick(genos(m, 'm')); g[3] = pick(genos(m, 'f'));
+      for (const i of [4, 5, 6]) g[i] = samp(m, g[1], g[9], F[i].sex);
+      for (const i of [10, 7]) g[i] = samp(m, g[2], g[3], F[i].sex);
+      const [fa, mo] = F[6].sex === 'm' ? [g[6], g[10]] : [g[10], g[6]]; g[8] = samp(m, fa, mo, F[8].sex); return g; });
+    const ON = PK_MEM.map(i => [0, 1, 2].map(k => phenoOf(C.m[k], F[i].sex, G[k][i])));
+    PK_MEM.forEach((i, j) => { F[i].on = ON[j].slice(); });
+    // (가)·(나): 보이는 8명 중 2~6명 발현, (다): 2~4명 발현
+    const vis = [1, 2, 3, 4, 5, 6, 7, 8];
+    if ([0, 1].some(k => { const n = vis.filter(i => F[i].on[k]).length; return n < 2 || n > 6; })) continue;
+    const nD = PK_MEM.filter(i => F[i].on[2]).length; if (nD < 2 || nD > 4) continue;
+    // 숨기기: ⓐ, ⓑ의 (가)·(나)
+    const FH = F.map((f, i) => f && { sex: f.sex, hid: i === 9 || i === 10, on: (i === 9 || i === 10) ? [null, null, f.on[2]] : f.on.slice() });
+    // 2) 형질별 · 유전 방식별 가능한 유전자형
+    const R = [0, 1, 2].map(k => ({ AD: null, AR: null, XD: null, XR: null }));
+    const getR = (k, m) => R[k][m] || (R[k][m] = pkAll(m, FH, k));
+    const byPed = CFG.filter(c => [0, 1, 2].every(k => getR(k, c.m[k]).length));
+    if (byPed.length < 4) continue;   // 가계도만으로는 여러 경우가 남아야 한다
+    // 3) 표: ⓐ, 한 구성원 M, ⓑ × 두 합
+    const M = pick([1, 2, 3, 4, 5, 6, 7, 8]);
+    const cols = [9, M, 10];
+    const pr = shuffle([[0, 1], [1, 2], [0, 2]]).slice(0, 2).map(([a, b]) => coinV() ? [a, b] : [b, a]);
+    const sums = pr.map(([a, b]) => [{ k: a, al: coinV() ? LET[a] : LET[a].toLowerCase() }, { k: b, al: coinV() ? LET[b] : LET[b].toLowerCase() }]);
+    const sv = (cfg, gs, i, s) => s.reduce((acc, e) => acc + cntA(cfg.m[e.k], F[i].sex, gs[e.k][i], e.al), 0);
+    const truth = sums.map(s => cols.map(i => sv(C, G, i, s)));
+    const flat = truth.flat(); if (!flat.includes(1) || !flat.includes(2)) continue;
+    const lab = shuffle([1, 2]);   // ㉠, ㉡의 값
+    // 칸: 0 = 숫자, 1 = 기호, 2 = ?
+    const cell = truth.map(r => r.map(v => (v === 1 || v === 2) ? 1 : 0));
+    // 4) 풀기: 투영(표 칸에 필요한 값)으로 묶어서 센다
+    const solve = () => {
+      const out = [];
+      for (const c of byPed) for (const lb of [[1, 2], [2, 1]]) {
+        const proj = [0, 1, 2].map(k => { const mp = new Map(); for (const g of getR(k, c.m[k])) { const key = cols.map(i => g[i]).join(','); if (!mp.has(key)) mp.set(key, []); mp.get(key).push(g); } return [...mp.values()]; });
+        for (const A of proj[0]) for (const B of proj[1]) for (const Cc of proj[2]) {
+          const gs = [A[0], B[0], Cc[0]];
+          const ok = sums.every((s, r) => cols.every((i, ci) => { const st = cell[r][ci], v = sv(c, gs, i, s); return st === 2 || (st === 0 ? v === truth[r][ci] : v === lb[lab.indexOf(truth[r][ci])]); }));
+          if (ok) out.push({ c, lb, A, B, C: Cc });
+        }
+      }
+      return out;
+    };
+    const key = o => o.c.m.join() + o.lb.join();
+    let S = solve(); if (!S.length || uniqBy(S, key).length !== 1 || S[0].c !== C || S[0].lb.join() !== lab.join()) continue;
+    // ? 칸을 1~2개 만든다 (답이 하나로 남을 때만)
+    for (const [r, ci] of shuffle([0, 1].flatMap(r => [0, 1, 2].map(ci => [r, ci])))) {
+      if (cell.flat().filter(v => v === 2).length >= 2) break;
+      const old = cell[r][ci]; cell[r][ci] = 2; const S2 = solve();
+      if (!S2.length || uniqBy(S2, key).length !== 1) cell[r][ci] = old; else S = S2;
+    }
+    if (!cell.flat().includes(1)) continue;
+    // 5) 보기
+    const pool = [];
+    const kd = rI(0, 2); { const rr = coinV() ? 'R' : 'D'; pool.push({ g: 'dom', t: `${NM[kd]}는 ${rr === 'R' ? '열성' : '우성'} 형질이다.`, v: C.m[kd][1] === rr, w: `${cfgTxt(C)} 형질이다.`, ck: (c) => c.m[kd][1] === rr }); }
+    const kx = rI(0, 2); pool.push({ g: 'chr', t: `${NM[kx]}의 유전자는 X 염색체에 있다.`, v: C.xk === kx, w: `${NM[C.xk]}의 유전자가 X 염색체에 있다.`, ck: (c) => c.xk === kx });
+    // 숨은 구성원의 표현형
+    const hidQ = [];
+    for (const h of [9, 10]) for (const k of [0, 1]) { const vals = new Set(S.map(o => phenoOf(C.m[k], F[h].sex, [o.A, o.B, o.C][k][0][h]))); if (vals.size === 1) hidQ.push([h, k, [...vals][0]]); }
+    if (hidQ.length) { const [h, k, v] = pick(hidQ); pool.push({ g: 'hid', t: `${pkName(h)}에게서 ${NM[k]}가 발현되었다.`, v, ck: (c, gs) => phenoOf(c.m[k], F[h].sex, gs[k][h]), w: `${pkName(h)}는 ${NM[k]}가 ${v ? '' : '발현되지 않'}${v ? '발현되었다' : '았다'}.` }); }
+    // 두 대립유전자를 모두 가진 사람 수 (전체 구성원 10명)
+    { const [a, b] = shuffle([0, 1, 2]).slice(0, 2), aa = coinV() ? LET[a] : LET[a].toLowerCase(), bb = coinV() ? LET[b] : LET[b].toLowerCase();
+      const L3 = o => [o.A, o.B, o.C];
+      const vals = new Set();
+      for (const o of S) { const ga = L3(o)[a], gb = L3(o)[b]; if (ga.length * gb.length > 4000) { vals.add('?'); break; }
+        for (const x of ga) for (const y of gb) vals.add(PK_MEM.filter(i => cntA(C.m[a], F[i].sex, x[i], aa) > 0 && cntA(C.m[b], F[i].sex, y[i], bb) > 0).length); }
+      if (vals.size === 1 && !vals.has('?')) { const n = [...vals][0], tr = coinV(), q = tr ? n : pick([n - 1, n + 1].filter(z => z >= 0));
+        pool.push({ g: 'cnt', t: `이 가계도 구성원 중 ${aa}와 ${bb}를 모두 갖는 사람은 ${q}명이다.`, v: q === n, ck: (c, gs) => PK_MEM.filter(i => cntA(c.m[a], F[i].sex, gs[a][i], aa) > 0 && cntA(c.m[b], F[i].sex, gs[b][i], bb) > 0).length === q, w: `${aa}와 ${bb}를 모두 갖는 사람은 ${n}명이다.` }); } }
+    // 8의 동생: (가)~(다)의 표현형이 모두 ⓐ(또는 다른 구성원)와 같을 확률
+    { const ref = pick([9, 10, 8]), vals = new Set();
+      for (const o of S) {
+        const proj = [o.A, o.B, o.C].map((L, k) => uniqBy(L, g => [g[6], g[10], phenoOf(C.m[k], F[ref].sex, g[ref])].join()));
+        if (proj.reduce((m, L) => m * L.length, 1) > 3000) { vals.add('?'); break; }
+        for (const a of proj[0]) for (const b of proj[1]) for (const c of proj[2]) {
+          const gs = [a, b, c], pa = F[6].sex === 'm' ? g => [g[6], g[10]] : g => [g[10], g[6]];
+          const p = ['m', 'f'].reduce((s, sx) => s + 0.5 * [0, 1, 2].reduce((q, k) => { const on = pOn(C.m[k], ...pa(gs[k]), sx), want = phenoOf(C.m[k], F[ref].sex, gs[k][ref]); return q * (want ? on : 1 - on); }, 1), 0);
+          vals.add(fracP(p));
+        }
+      }
+      if (vals.size === 1 && !vals.has('?')) { const tv = [...vals][0], tr = coinV(), alt = pick(['1/2', '1/4', '1/8', '3/8', '1/16', '3/16', '3/32', '1/32', '0'].filter(x => x !== tv));
+        const qq = tr ? tv : alt; pool.push({ g: 'prob', t: `8의 동생이 태어날 때, 이 아이의 (가)~(다)의 표현형이 모두 ${pkName(ref)}와 같을 확률은 ${qq}이다.`, v: tr, ck: (c, gs) => { const pa = F[6].sex === 'm' ? g => [g[6], g[10]] : g => [g[10], g[6]]; return fracP(['m', 'f'].reduce((s, sx) => s + 0.5 * [0, 1, 2].reduce((q, k) => { const on = pOn(c.m[k], ...pa(gs[k]), sx); return q * (phenoOf(c.m[k], F[ref].sex, gs[k][ref]) ? on : 1 - on); }, 1), 0)) === qq; }, w: `6과 ⓑ의 유전자형으로 계산하면 ${tv}이다.` }); } }
+    // ⓑ 또는 ⓐ의 한 대립유전자 DNA 상대량
+    { const h = pick([9, 10]), k = rI(0, 2), al = coinV() ? LET[k] : LET[k].toLowerCase(), L = [S.map(o => o.A), S.map(o => o.B), S.map(o => o.C)][k].flat();
+      const vals = new Set(L.map(g => cntA(C.m[k], F[h].sex, g[h], al)));
+      if (vals.size === 1) { const n = [...vals][0], tr = coinV(), q = tr ? n : pick([0, 1, 2].filter(z => z !== n));
+        pool.push({ g: 'amt', t: `${pkName(h)}의 체세포 1개당 ${al}의 DNA 상대량은 ${q}이다.`, v: q === n, ck: (c, gs) => cntA(c.m[k], F[h].sex, gs[k][h], al) === q, w: `${pkName(h)}의 ${al}의 DNA 상대량은 ${n}이다.` }); } }
+    if (new Set(pool.map(s => s.g)).size < 4) continue;
+    // 6) 자료
+    const sumLab = s => `${s[0].al}+${s[1].al}`;
+    const head = ['구성원', ...cols.map(pkName)];
+    const rows = sums.map((s, r) => [sumLab(s), ...cols.map((i, ci) => cell[r][ci] === 2 ? '?' : cell[r][ci] === 1 ? ['㉠', '㉡'][lab.indexOf(truth[r][ci])] : String(truth[r][ci]))]);
+    const dList = PK_MEM.filter(i => F[i].on[2]);
+    const dTxt = [...dList.filter(i => i <= 8), ...dList.filter(i => i > 8)].map(pkName).join(', ');
+    const intro = ['다음은 어떤 집안의 유전 형질 (가)~(다)에 대한 자료이다.',
+      '(가)~(다)의 유전자 중 1개는 X 염색체에 있고, 나머지 2개는 서로 다른 상염색체에 있다.',
+      `(가)는 대립유전자 ${LET[0]}와 ${LET[0].toLowerCase()}에 의해, (나)는 대립유전자 ${LET[1]}와 ${LET[1].toLowerCase()}에 의해, (다)는 대립유전자 ${LET[2]}와 ${LET[2].toLowerCase()}에 의해 결정된다. ${LET[0]}는 ${LET[0].toLowerCase()}에 대해, ${LET[1]}는 ${LET[1].toLowerCase()}에 대해, ${LET[2]}는 ${LET[2].toLowerCase()}에 대해 각각 완전 우성이다.`,
+      '가계도는 구성원 ⓐ와 ⓑ를 제외한 구성원 1~8에게서 (가)와 (나)의 발현 여부를 나타낸 것이다.',
+      `표는 구성원 ${cols.map(pkName).join(', ')}에서 체세포 1개당 ${sums[0][0].al}와 ${sums[0][1].al}의 DNA 상대량을 더한 값(${sumLab(sums[0])})과 체세포 1개당 ${sums[1][0].al}와 ${sums[1][1].al}의 DNA 상대량을 더한 값(${sumLab(sums[1])})을 나타낸 것이다. ㉠과 ㉡은 1과 2를 순서 없이 나타낸 것이다.`,
+      `이 가계도 구성원 중 ${dTxt}에서만 (다)가 발현되었다.`];
+    const gl = (k, i) => { const L = [S.map(o => o.A), S.map(o => o.B), S.map(o => o.C)][k].flat(); const v = new Set(L.map(g => g[i])); return v.size === 1 ? gName2(C.m[k], F[i].sex, [...v][0], LET[k]) : '?'; };
+    const sol = `가계도와 (다) 조건만으로는 유전 방식이 ${byPed.length}가지 남는다. 표의 합에 ㉠·㉡ 배정 2가지를 함께 넣어 보면 모두 맞는 경우는 *${cfgTxt(C)}*, ㉠=${lab[0]}, ㉡=${lab[1]}뿐이다.<br>구성원의 유전자형(?는 하나로 정해지지 않음) — ${PK_MEM.map(i => `${pkName(i)}: ${[0, 1, 2].map(k => gl(k, i)).join(' ')}`).join(', ')}.`;
+    if (window.__PK_DEBUG) window.__PK_LAST = { CFG, FH, F, sums, cols, cell, truth, lab, pool: pool.slice(), getR, cntA, C };
+    if (!window.__PK_DEBUG) pool.forEach(x => delete x.ck);
+    return { pool, intro, fig: pkSvg(FH) + dTab(head, rows), note: `(단, 돌연변이와 교차는 고려하지 않으며, ${LET.flatMap(l => [l, l.toLowerCase()]).join(', ')} 각각의 1개당 DNA 상대량은 1이다.)`, sol };
+  }
+  return null;
+} };
 
 /* 화면 전환, 단계 보기, 빈칸 풀이 */
 /* 단원: 세포와 물질대사(세포호흡 · 광합성) / 생물의 유전(코돈표). 단원마다 목록이 따로다 */
