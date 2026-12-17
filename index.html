@@ -5805,10 +5805,10 @@ const GX = [["1-2709-12","1","2709",12,"염색체·핵상",1,0,672,738],["1-2709
 /* ---------- 기출 문제: 평가원 생명과학Ⅰ(사람의 유전 · 세포 분열) · 생명과학Ⅱ(유전) 문항 이미지와 정답 채점 ---------- */
 /* GX 한 줄: [id, 과목('1'|'2'), 시험(YYMM, 11은 수능), 번호, 주제, 정답(0이면 정답표 없음), 배점(0이면 모름), 그림 너비, 그림 높이] */
 const GX_U = {
-  1: ['가계도', '가족·돌연변이', '세포·DNA 상대량', '다유전자·복대립', '염색체·핵상', 'DNA 구조', 'DNA 복제'],
-  2: ['유전자와 효소', '전사·번역', '오페론', '전사 조절·발생', '제한 효소'],
+  1: ['가계도', '가족·돌연변이', '세포·DNA 상대량', '다유전자·복대립', '염색체·핵상'],
+  2: ['DNA 구조', 'DNA 복제', '유전자와 효소', '전사·번역', '오페론', '전사 조절·발생', '제한 효소'],
 };
-const GX_UN = [['all', '전체'], ['1', 'Ⅰ 유전자와 유전물질'], ['2', 'Ⅱ 유전자의 발현']];
+const GX_UN = [['all', '전체'], ['1', '유전'], ['2', 'DNA']];
 const gxName = (ex, short) => {
   const y = ex.slice(0, 2), m = ex.slice(2);
   return short ? `${y} ${m === '11' ? '수능' : +m + '월'}` : `20${y}학년도 ${m === '11' ? '수능' : +m + '월 모의평가'}`;
@@ -6353,8 +6353,8 @@ DG.dAux = { name: '1유전자 1효소 · 영양 요구', gen() {
 /* ===== 화면 ===== */
 /* 심화 유형: 큰 틀(분류) 안에 세부 틀을 넣는다. '융합'은 하나의 버튼에서 모든 융합이 나온다. */
 const DEEP_CAT = {
-  deep1: [['가계도', ['dPed2', 'dLink', 'dMulti']], ['가족 · 비분리', ['dNd']], ['세포 · DNA 상대량', ['dMei2', 'dCellP', 'dRR']], ['다유전자 · 복대립', ['dPoly']], ['염색체 · 핵상', ['dChr', 'dChr2']], ['DNA 구조 · 복제', ['dDna3', 'dRep', 'dMs']]],
-  deep2: [['전사 · 번역', ['dCod2', 'dXY', 'dTrl']], ['발현 조절', ['dOpr', 'dEuk', 'dEuk2']], ['유전자와 효소', ['dAux']], ['제한 효소', ['dRe']]],
+  deep1: [['가계도', ['dPed2', 'dLink', 'dMulti']], ['가족 · 비분리', ['dNd']], ['세포 · DNA 상대량', ['dMei2', 'dCellP', 'dRR']], ['다유전자 · 복대립', ['dPoly']], ['염색체 · 핵상', ['dChr', 'dChr2']]],
+  deep2: [['DNA 구조 · 복제', ['dDna3', 'dRep', 'dMs']], ['전사 · 번역', ['dCod2', 'dXY', 'dTrl']], ['발현 조절', ['dOpr', 'dEuk', 'dEuk2']], ['유전자와 효소', ['dAux']], ['제한 효소', ['dRe']]],
 };
 const DEEP = Object.fromEntries(Object.entries(DEEP_CAT).map(([id, cs]) => [id, cs.flatMap(c => c[1])]));
 /* 틀끼리 맞물린 융합(같은 대상을 함께 쓰는 것) + 아무 두 틀을 자료 1·자료 2로 엮는 융합 */
@@ -6364,7 +6364,7 @@ const FUSE = { deep1: ['dFzPedCell', 'dFzNdPed'], deep2: [] }, FUSE_P = 0.07, FU
 // [자료 수, 가벼움(작은 표·서열 1개)] — 자료가 2개 이상인 틀은 조합에 쓰지 않음
 const DWT = { dPoly: [0, 1], dRR: [1, 1], dChr: [1, 1], dMulti: [1, 0], dNd: [1, 0], dMei2: [1, 0], dCellP: [1, 0], dChr2: [1, 0],
   dDna3: [1, 1], dRep: [1, 1], dMs: [1, 1], dXY: [0, 1], dCod2: [1, 0], dTrl: [1, 0], dOpr: [1, 0], dAux: [1, 0] };
-const DGRP = { deep1: [['dPoly', 'dRR', 'dChr', 'dMulti', 'dNd', 'dMei2', 'dCellP', 'dChr2'], ['dDna3', 'dRep', 'dMs']], deep2: [['dXY', 'dCod2', 'dTrl', 'dOpr', 'dAux']] };
+const DGRP = { deep1: [['dPoly', 'dRR', 'dChr', 'dMulti', 'dNd', 'dMei2', 'dCellP', 'dChr2']], deep2: [['dDna3', 'dRep', 'dMs'], ['dXY', 'dCod2', 'dTrl', 'dOpr', 'dAux']] };
 const FPAIRS = {};
 for (const id in DGRP) { const L = []; for (const g of DGRP[id]) for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) {
   const [na, la] = DWT[g[i]], [nb, lb] = DWT[g[j]], n = na + nb;
@@ -6466,8 +6466,8 @@ const dqBoard = (id, title, lead) => ({
     return `${boardHead(this)}<div class="toolbar dq-bar">${row1}${row2}</div><div class="crs"><section class="cr sk-pr dq" id="dq-${id}">${dqHTML(id)}</section></div>`;
   },
 });
-BOARDS.deep1 = dqBoard('deep1', '심화 · 유전자와 유전물질', '기출 문제 칸의 Ⅰ단원 유형(가계도, 가족 · 염색체 비분리, 감수 분열 세포의 DNA 상대량, 다유전자 · 복대립, 염색체 수와 핵상, DNA 복제)마다 평가원 기출의 조건을 섞고 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
-BOARDS.deep2 = dqBoard('deep2', '심화 · 유전자의 발현', '기출 문제 칸의 Ⅱ단원 유형(코돈 추론, DNA와 mRNA의 염기 조성, 젖당 오페론, 진핵생물 전사 조절, 1유전자 1효소, 제한 효소)마다 평가원 기출의 조건을 섞고 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
+BOARDS.deep1 = dqBoard('deep1', '심화 · 유전', '기출 문제 칸의 유전 유형(가계도, 가족 · 염색체 비분리, 세포의 DNA 상대량, 다유전자 · 복대립, 염색체 수와 핵상)마다 평가원 기출의 조건을 섞고 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
+BOARDS.deep2 = dqBoard('deep2', '심화 · DNA', '기출 문제 칸의 DNA 유형(DNA 구조 · 복제, 코돈 추론, DNA와 mRNA의 염기 조성, 젖당 오페론, 진핵생물 전사 조절, 1유전자 1효소, 제한 효소)마다 평가원 기출의 조건을 섞고 다시 조합해 5지선다 문항을 새로 만든다. 모든 경우를 세어 답이 하나로 정해지는 문항만 낸다.');
 function dqPaint(id) { const el = document.getElementById('dq-' + id); if (el) el.innerHTML = tx(dqHTML(id)); }
 document.addEventListener('click', e => {
   const id = state.board; if (!DEEP[id]) return;
