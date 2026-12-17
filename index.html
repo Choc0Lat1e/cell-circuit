@@ -611,6 +611,8 @@ svg.skv.trl{max-width:340px}
 .xm .re-seq{font-family:'Noto Serif KR',serif;color:#000;letter-spacing:.02em;line-height:1.9;margin:4px 0}
 .xm .re-seq .g i{display:none}
 @media (max-width:520px){.xm table.dq-ct{font-size:7.6px}.xm table.dq-ct td{padding:1px 2px}.xm table.dq-ct td.an{font-size:7.4px}}
+/* 다크 모드: 기출 문항 이미지와 같은 방식(반전 + screen)으로 시험지를 어둡게 */
+.xm{filter:var(--qfilter);mix-blend-mode:var(--qblend);opacity:var(--qop)}
 
 svg.stepping .keep.fut{opacity:1}
 svg [data-s]{transition:opacity .28s}
