@@ -517,6 +517,46 @@ table.dq-ct td span{display:block;white-space:nowrap}
 .dq-seq b.sym{font-weight:700;color:var(--accent-strong,var(--accent));font-family:var(--font)}
 .skv .dq-rib{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 3}
 .dq-prom-list{display:grid;gap:6px}
+/* 심화 문제: 평가원 시험지 모양 */
+.xm{--xk:#111;--xl:#000;background:#fff;color:var(--xk);border:1px solid #cfd4dc;border-radius:6px;padding:20px 20px 18px;font-family:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','NanumMyeongjo','Batang','AppleMyungjo',serif;font-size:15px;line-height:1.75;letter-spacing:-.01em;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.xm p{margin:0}
+.xm .xm-q{margin-bottom:6px;text-indent:-1.45em;padding-left:1.45em}
+.xm .xm-q b{font-family:var(--font);font-weight:800;margin-right:2px}
+.xm .xm-b{display:grid;grid-template-columns:1.05em minmax(0,1fr);margin:3px 0}
+.xm .xm-b>span:first-child{font-weight:700}
+.xm .xm-p{margin:3px 0;text-indent:0}
+.xm .xm-ask{margin-top:12px}
+.xm .xm-pt{font-family:var(--font);font-weight:700;white-space:nowrap}
+.xm-fig{margin:10px 0 8px;display:grid;gap:10px;justify-items:center;max-width:100%;overflow-x:auto}
+.xm-fig .skv{max-width:330px;width:100%}
+.xm .skv .pd{fill:#fff;stroke:#000;stroke-width:1.3}
+.xm .skv .pd.gb{fill:#bdbdbd}.xm .skv .pd.gab{fill:#111}.xm .skv .pd.ga{fill:url(#dqh)}
+.xm .skv .dqh-bg{fill:#fff}.xm .skv .dqh-ln{stroke:#000}
+.xm .skv .pln{stroke:#000}.xm .skv text{fill:#000}
+.xm .skv .dq-rib{stroke:#000}
+.xm table.pt{border-collapse:collapse;background:#fff;color:#000;font-family:inherit;font-size:14px;margin:0 auto}
+.xm table.pt th,.xm table.pt td{border:1px solid #000;background:#fff !important;color:#000;padding:5px 10px;font-weight:400;text-align:center}
+.xm table.pt thead th{border-top:1.6px solid #000;border-bottom:1.3px solid #000}
+.xm table.pt tbody tr:last-child>*{border-bottom:1.6px solid #000}
+.xm table.pt tr>*:first-child{border-left:0}.xm table.pt tr>*:last-child{border-right:0}
+.xm .pz-wrap{max-width:100%;overflow-x:auto}
+.xm .dq-seq{color:#000;font-family:'Noto Serif KR',serif;letter-spacing:.08em}
+.xm .dq-seq .g i{color:#555}
+.xm .dq-seq b.sym{color:#000}
+.xm .dq-code{border:1px solid #000;border-radius:0;background:#fff}
+.xm .dq-code summary{color:#000}
+.xm .dq-prom span,.xm .dq-prom em{border-color:#000;color:#000}.xm .dq-prom b{background:#e6e6e6;color:#000}
+.xm .re-figs svg text{fill:#000}
+.xm-bogi{margin:10px 0 0;border:1px solid #000;padding:6px 14px 10px}
+.xm-bh{text-align:center;margin:0 0 4px;letter-spacing:.15em;font-size:14px}
+.xm-bogi p{display:grid;grid-template-columns:1.7em minmax(0,1fr);margin:3px 0}
+.xm-opts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin:12px 2px 0}
+.xm-opts span{white-space:nowrap}
+.dq .xm+.ex-btns{margin-top:14px}
+@media (max-width:520px){.xm{padding:16px 14px;font-size:14.5px}.xm table.pt{font-size:13px}.xm table.pt th,.xm table.pt td{padding:4px 6px}.xm-opts{justify-content:flex-start;gap:4px 16px}}
+.xm p,.xm span,.xm li{color:#111}
+.dq .xm p,.dq .xm .xm-ask,.dq .xm span{color:#111 !important}
+.dq .xm .dq-seq .g i{color:#666 !important}
 
 svg.stepping .keep.fut{opacity:1}
 svg [data-s]{transition:opacity .28s}
@@ -6255,16 +6295,38 @@ function dqNew(id, k) {
   let p = null; for (let t = 0; t < 8 && !p; t++) { const raw = DG[kk].gen(); p = raw && dAssemble(raw); }
   state.dq[id] = { k: kk, lock: !!k, p, pick: null };
 }
+/* 평가원 시험지처럼: 문항 번호 · 발문 · ◦ 조건 · 그림/표 · <보기> · 선지 한 줄 */
+const DQ_NO = { dPed2: 19, dLink: 19, dMulti: 17, dNd: 17, dFzNdPed: 17, dFzPedCell: 19, dMei2: 16, dCellP: 16, dRR: 8, dPoly: 18, dChr: 12, dChr2: 11, dDna3: 12, dRep: 14, dMs: 13,
+  dCod2: 18, dXY: 11, dTrl: 13, dOpr: 20, dEuk: 15, dEuk2: 16, dAux: 9, dRe: 20, dFzRepCod: 14 };
+const DQ_3 = new Set(['dPed2', 'dLink', 'dMulti', 'dNd', 'dFzNdPed', 'dFzPedCell', 'dMei2', 'dCellP', 'dPoly', 'dChr', 'dDna3', 'dRep', 'dCod2', 'dOpr', 'dEuk', 'dEuk2', 'dRe', 'dFzRepCod']);
+const DQ_STEM = { dPed2: '어떤 집안의 유전 형질 (가)와 (나)', dFzPedCell: '어떤 집안의 유전 형질 (가)와 (나)', dNd: '어떤 가족의 유전 형질 (가)~(다)', dFzNdPed: '어떤 가족의 유전 형질 (가)~(다)',
+  dPoly: '사람의 유전 형질 (가)와 (나)', dOpr: '야생형 대장균과 돌연변이 대장균의 젖당 오페론 조절', dAux: '붉은빵곰팡이의 유전자 발현', dRe: '이중 가닥 DNA x와 제한 효소' };
+function dqPaper(k, p) {
+  let stem, items;
+  if (/^다음은/.test(p.intro[0])) { stem = p.intro[0]; items = p.intro.slice(1); }
+  else if (DQ_STEM[k]) { stem = `다음은 ${DQ_STEM[k]}에 대한 자료이다.`; items = p.intro.slice(); }
+  else { stem = p.intro[0]; items = p.intro.slice(1); }   // 발문 없는 문항은 첫 문장을 번호 옆에 둔다
+  const bullet = /^다음은/.test(stem);
+  // 그림·표는 그것을 가리키는 문장 바로 뒤에 둔다
+  const ref = l => /가계도는|그림은|그림과 같|표는|다음과 같/.test(l) && !/유전부호를 나타낸/.test(l);
+  const refs = items.map((l, i) => ref(l) ? i : -1).filter(i => i >= 0);
+  const at = !p.fig ? -1 : refs.length ? (/dq-code|dq-seq/.test(p.fig) ? refs[0] : refs[refs.length - 1]) : items.length - 1;
+  const fig = p.fig ? `<figure class="xm-fig">${p.fig}</figure>` : '';
+  const figFirst = p.fig && !refs.length && ref(stem);
+  const body = (figFirst ? fig : '') + items.map((l, i) => (bullet ? `<p class="xm-b"><span>◦</span><span>${mixed(l)}</span></p>` : `<p class="xm-p">${mixed(l)}</p>`) + (i === at && !figFirst ? fig : '')).join('') + (at < 0 && !figFirst ? fig : '');
+  const KR = ['ㄱ', 'ㄴ', 'ㄷ'];
+  return `<div class="xm"><p class="xm-q"><b>${DQ_NO[k] || 17}.</b> ${mixed(stem)}</p>${ref(stem) && at < 0 ? '' : ''}${body}
+<p class="xm-ask">이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? ${fh(p.note || '')}${DQ_3.has(k) ? ' <b class="xm-pt">[3점]</b>' : ''}</p>
+<div class="xm-bogi"><div class="xm-bh">&lt; 보 기 &gt;</div>${p.st.map((x, i) => `<p><span>${KR[i]}.</span><span>${mixed(x.t)}</span></p>`).join('')}</div>
+<div class="xm-opts">${p.opts.map((o, i) => `<span>${CIRC[i]} ${o[1]}</span>`).join('')}</div></div>`;
+}
 function dqHTML(id) {
   const s = state.dq[id]; if (!s || !s.p) return '<p class="ex-none">문제를 만들지 못했습니다. 새 문제를 눌러 주세요.</p>';
   const p = s.p, done = s.pick != null, ok = s.pick === p.ans, peek = s.pick === 0;
   const cls = k => !done ? '' : (k === p.ans ? ' right' : (k === s.pick ? ' wrong' : ''));
   const KR = ['ㄱ', 'ㄴ', 'ㄷ'];
   return `<div class="cr-h"><h2>심화 문제</h2><span class="sk-tag">${DG[s.k].name}</span></div>
-<div class="dq-body"><ul class="pz-intro">${p.intro.map(l => `<li>${mixed(l)}</li>`).join('')}</ul>${p.fig ? `<figure class="dq-fig">${p.fig}</figure>` : ''}
-<p class="dq-ask">이에 대한 설명으로 옳은 것만을 <span class="dq-bx">&lt;보기&gt;</span>에서 있는 대로 고른 것은? ${fh(p.note || '')}</p>
-<div class="dq-bogi"><b>&lt;보 기&gt;</b>${p.st.map((x, i) => `<p><span>${KR[i]}.</span><span>${mixed(x.t)}</span></p>`).join('')}</div>
-<div class="dq-opts">${p.opts.map((o, i) => `<span>${CIRC[i]} ${o[1]}</span>`).join('')}</div>
+<div class="dq-body">${dqPaper(s.k, p)}
 <div class="ex-btns" role="group" aria-label="답 고르기">${[1, 2, 3, 4, 5].map(k => `<button type="button" class="ex-btn${cls(k)}" data-dqp="${k}" ${done ? 'disabled' : ''} aria-label="${k}번">${CIRC[k - 1]}</button>`).join('')}</div>
 ${done ? `<div class="ex-fb" aria-live="polite"><b class="${peek ? '' : ok ? 'ok' : 'no'}">${peek ? '' : ok ? '맞혔습니다 · ' : '틀렸습니다 · '}정답 ${CIRC[p.ans - 1]} ${p.opts[p.ans - 1][1]}</b>
 <div class="ex-x"><p>${mixed(p.sol)}</p></div>
