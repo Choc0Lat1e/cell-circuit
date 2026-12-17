@@ -4085,8 +4085,8 @@ const NAVS = {
     ['코돈표 암기', ['codon', 'codonrule', 'codonquiz']],
   ],
 };
-const UNITS = { meta: ['세포와 물질대사', '세포호흡 · 광합성', 'home'], gene: ['생물의 유전', '코돈표', 'codon'] };
-state.unit = store.get('unit', 'meta') === 'gene' ? 'gene' : 'meta';
+const UNITS = { gene: ['생물의 유전', '코돈표', 'codon'], meta: ['세포와 물질대사', '세포호흡 · 광합성', 'home'] };   // 생물의 유전을 먼저
+state.unit = store.get('unit', 'gene') === 'meta' ? 'meta' : 'gene';   // 처음 열면 생물의 유전
 let NAV = NAVS[state.unit], ORDER = NAV.flatMap(g => g[1]);
 const unitOf = id => NAVS.gene.some(g => g[1].includes(id)) ? 'gene' : 'meta';
 function setUnit(u) {
