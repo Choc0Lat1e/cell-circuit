@@ -6253,7 +6253,7 @@ function dqHTML(id) {
   const p = s.p, done = s.pick != null, ok = s.pick === p.ans, peek = s.pick === 0;
   const cls = k => !done ? '' : (k === p.ans ? ' right' : (k === s.pick ? ' wrong' : ''));
   const KR = ['ㄱ', 'ㄴ', 'ㄷ'];
-  return `<div class="cr-h"><span class="cr-n">✦</span><h2>심화 문제</h2><span class="sk-tag">${DG[s.k].name}</span></div>
+  return `<div class="cr-h"><h2>심화 문제</h2><span class="sk-tag">${DG[s.k].name}</span></div>
 <div class="dq-body"><ul class="pz-intro">${p.intro.map(l => `<li>${mixed(l)}</li>`).join('')}</ul>${p.fig ? `<figure class="dq-fig">${p.fig}</figure>` : ''}
 <p class="dq-ask">이에 대한 설명으로 옳은 것만을 <span class="dq-bx">&lt;보기&gt;</span>에서 있는 대로 고른 것은? ${fh(p.note || '')}</p>
 <div class="dq-bogi"><b>&lt;보 기&gt;</b>${p.st.map((x, i) => `<p><span>${KR[i]}.</span><span>${mixed(x.t)}</span></p>`).join('')}</div>
