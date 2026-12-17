@@ -6360,7 +6360,7 @@ const DEEP = Object.fromEntries(Object.entries(DEEP_CAT).map(([id, cs]) => [id, 
 /* 틀끼리 맞물린 융합(같은 대상을 함께 쓰는 것) + 아무 두 틀을 자료 1·자료 2로 엮는 융합 */
 /* 융합 규칙: 같은 단원 안에서만, 코돈·발현(2단원)과 유전(1단원)은 섞지 않음.
    자료(표·그림)는 되도록 1개, 2개면 그중 하나는 가벼운 자료. 코돈표는 참고 자료라 세지 않음. */
-const FUSE = { deep1: ['dFzPedCell', 'dFzNdPed'], deep2: [] }, FUSE_P = 0.07, FUSE_ON = { deep1: true, deep2: false };   // 2단원은 융합 없음
+const FUSE = { deep1: ['dFzPedCell', 'dFzNdPed'], deep2: [] }, FUSE_P = 0.07, FUSE_ON = { deep1: true, deep2: false }, MIX_ON = { deep1: true, deep2: false };   // 2단원은 융합·유형 섞기 없음 (큰 틀을 하나 골라서 풂)
 // [자료 수, 가벼움(작은 표·서열 1개)] — 자료가 2개 이상인 틀은 조합에 쓰지 않음
 const DWT = { dPoly: [0, 1], dRR: [1, 1], dChr: [1, 1], dMulti: [1, 0], dNd: [1, 0], dMei2: [1, 0], dCellP: [1, 0], dChr2: [1, 0],
   dDna3: [1, 1], dRep: [1, 1], dMs: [1, 1], dXY: [0, 1], dCod2: [1, 0], dTrl: [1, 0], dOpr: [1, 0], dAux: [1, 0] };
@@ -6395,6 +6395,7 @@ state.dq = {};
 /* sel: { cat: 분류 번호 | 'fuse' | null, sub: 세부 틀 | null } */
 function dqNew(id, sel) {
   sel = sel || { cat: null, sub: null };
+  if (!MIX_ON[id] && typeof sel.cat !== 'number') sel = { cat: 0, sub: null };
   const choose = () => sel.sub ? sel.sub : sel.cat === 'fuse' ? FUSE_KEY[id] : sel.cat != null ? pick(DEEP_CAT[id][sel.cat][1]) : (FUSE_ON[id] && Math.random() < FUSE_P ? FUSE_KEY[id] : pick(DEEP[id]));
   let p = null, kk = null; for (let t = 0; t < 10 && !p; t++) { kk = choose(); const raw = DG[kk].gen(); p = raw && dAssemble(raw); }
   state.dq[id] = { k: kk, sel, p, pick: null };
@@ -6459,7 +6460,7 @@ const dqBoard = (id, title, lead) => ({
     if (!state.dq[id]) dqNew(id);
     const s = state.dq[id], sel = s.sel || { cat: null, sub: null }, cats = DEEP_CAT[id];
     const b = (attr, on, txt) => `<button type="button" ${attr} aria-pressed="${on}">${txt}</button>`;
-    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${b('data-dqc=""', sel.cat == null || sel.cat === 'fuse', FUSE_ON[id] ? '유형 섞기 · 융합' : '유형 섞기')}${cats.map((c, i) => b(`data-dqc="${i}"`, sel.cat === i, c[0])).join('')}</div>`;
+    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${MIX_ON[id] ? b('data-dqc=""', sel.cat == null || sel.cat === 'fuse', FUSE_ON[id] ? '유형 섞기 · 융합' : '유형 섞기') : ''}${cats.map((c, i) => b(`data-dqc="${i}"`, sel.cat === i, c[0])).join('')}</div>`;
     const subs = typeof sel.cat === 'number' && cats[sel.cat][1].length > 1 ? cats[sel.cat][1] : null;
     const row2 = subs ? `<div class="seg dq-subs" role="group" aria-label="세부 틀 고르기">${b('data-dqu=""', !sel.sub, '전체')}${subs.map(k => b(`data-dqu="${k}"`, sel.sub === k, DG[k].name)).join('')}</div>` : '';
     return `${boardHead(this)}<div class="toolbar dq-bar">${row1}${row2}</div><div class="crs"><section class="cr sk-pr dq" id="dq-${id}">${dqHTML(id)}</section></div>`;
