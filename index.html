@@ -4813,10 +4813,10 @@ BOARDS.onegene = {
   },
 };
 
-/* ---------- Ⅱ-1 중심원리와 전사 ---------- */
+/* ---------- Ⅱ-1 센트럴도그마와 전사 ---------- */
 BOARDS.transcription = {
-  id: 'transcription', nav: '중심원리 · 전사', title: '중심원리와 전사', group: '유전자의 발현',
-  lead: 'DNA의 유전정보는 *전사*로 mRNA에, *번역*으로 폴리펩타이드에 전달된다. 이 흐름이 *중심원리*다.',
+  id: 'transcription', nav: '센트럴도그마 · 전사', title: '센트럴도그마와 전사', group: '유전자의 발현',
+  lead: 'DNA의 유전정보는 *전사*로 mRNA에, *번역*으로 폴리펩타이드에 전달된다. 이 흐름이 *센트럴도그마*다.',
   build() {
     const d = Dia(400, 470);
     gN(d, 56, 40, 'DNA', [1], { b: false }); gN(d, 196, 40, 'mRNA', [1], { b: false }); gN(d, 330, 40, '폴리펩타이드', [1], { b: false });
@@ -4841,9 +4841,9 @@ BOARDS.transcription = {
     gSub(d, 200, 432, '3염기조합: 4^1 = 4, 4^2 = 16 < 20 ≤ 4^3 = 64', [2]);
     gSub(d, 200, 452, '전사 · 번역을 거쳐 형질이 나타나는 과정 = 유전자발현', [1]);
     return {
-      dia: d, aria: '중심원리 DNA-전사-mRNA-번역-폴리펩타이드와 전사 과정: 프로모터, RNA 중합효소, 주형가닥',
+      dia: d, aria: '센트럴도그마 DNA-전사-mRNA-번역-폴리펩타이드와 전사 과정: 프로모터, RNA 중합효소, 주형가닥',
       steps: [
-        { t: '중심원리', d: 'DNA의 유전정보가 mRNA로 전달되는 *전사*, mRNA의 정보로 라이보솜에서 폴리펩타이드가 합성되는 *번역*. 이 흐름이 *중심원리*이고, 이를 거쳐 유전자가 폴리펩타이드로 합성되는 과정이 *유전자발현*이다.' },
+        { t: '센트럴도그마', d: 'DNA의 유전정보가 mRNA로 전달되는 *전사*, mRNA의 정보로 라이보솜에서 폴리펩타이드가 합성되는 *번역*. 이 흐름이 *센트럴도그마*이고, 이를 거쳐 유전자가 폴리펩타이드로 합성되는 과정이 *유전자발현*이다.' },
         { t: '3염기조합', d: '아미노산은 20종류. 염기 1개(4종류)나 2개(16종류)로는 모자라고, *염기 3개*(64종류)면 남는다. DNA의 유전부호는 연속된 염기 3개(*3염기조합*), mRNA에서는 *코돈*이다.' },
         { t: '전사 시작', d: 'DNA의 특정 염기서열인 *프로모터*에 *RNA 중합효소*가 결합하면서 전사가 시작된다. RNA 중합효소가 이중나선을 단일 가닥으로 푼다.' },
         { t: 'RNA 합성', d: '두 가닥 중 *한쪽 가닥만 주형*이 된다. 주형의 염기와 상보적인 뉴클레오타이드를 *5′ → 3′* 방향으로 붙여 RNA를 만든다. DNA의 A에는 *U*가 짝지어진다. 합성 중인 RNA와 주형가닥은 방향이 반대이고, 합성이 끝난 부분은 다시 이중나선이 된다. 끝나면 RNA와 RNA 중합효소가 DNA에서 떨어진다.' },
@@ -6360,7 +6360,7 @@ const DEEP = Object.fromEntries(Object.entries(DEEP_CAT).map(([id, cs]) => [id, 
 /* 틀끼리 맞물린 융합(같은 대상을 함께 쓰는 것) + 아무 두 틀을 자료 1·자료 2로 엮는 융합 */
 /* 융합 규칙: 같은 단원 안에서만, 코돈·발현(2단원)과 유전(1단원)은 섞지 않음.
    자료(표·그림)는 되도록 1개, 2개면 그중 하나는 가벼운 자료. 코돈표는 참고 자료라 세지 않음. */
-const FUSE = { deep1: ['dFzPedCell', 'dFzNdPed'], deep2: [] }, FUSE_P = 0.07;
+const FUSE = { deep1: ['dFzPedCell', 'dFzNdPed'], deep2: [] }, FUSE_P = 0.07, FUSE_ON = { deep1: true, deep2: false };   // 2단원은 융합 없음
 // [자료 수, 가벼움(작은 표·서열 1개)] — 자료가 2개 이상인 틀은 조합에 쓰지 않음
 const DWT = { dPoly: [0, 1], dRR: [1, 1], dChr: [1, 1], dMulti: [1, 0], dNd: [1, 0], dMei2: [1, 0], dCellP: [1, 0], dChr2: [1, 0],
   dDna3: [1, 1], dRep: [1, 1], dMs: [1, 1], dXY: [0, 1], dCod2: [1, 0], dTrl: [1, 0], dOpr: [1, 0], dAux: [1, 0] };
@@ -6395,7 +6395,7 @@ state.dq = {};
 /* sel: { cat: 분류 번호 | 'fuse' | null, sub: 세부 틀 | null } */
 function dqNew(id, sel) {
   sel = sel || { cat: null, sub: null };
-  const choose = () => sel.sub ? sel.sub : sel.cat === 'fuse' ? FUSE_KEY[id] : sel.cat != null ? pick(DEEP_CAT[id][sel.cat][1]) : (Math.random() < FUSE_P ? FUSE_KEY[id] : pick(DEEP[id]));
+  const choose = () => sel.sub ? sel.sub : sel.cat === 'fuse' ? FUSE_KEY[id] : sel.cat != null ? pick(DEEP_CAT[id][sel.cat][1]) : (FUSE_ON[id] && Math.random() < FUSE_P ? FUSE_KEY[id] : pick(DEEP[id]));
   let p = null, kk = null; for (let t = 0; t < 10 && !p; t++) { kk = choose(); const raw = DG[kk].gen(); p = raw && dAssemble(raw); }
   state.dq[id] = { k: kk, sel, p, pick: null };
 }
@@ -6459,7 +6459,7 @@ const dqBoard = (id, title, lead) => ({
     if (!state.dq[id]) dqNew(id);
     const s = state.dq[id], sel = s.sel || { cat: null, sub: null }, cats = DEEP_CAT[id];
     const b = (attr, on, txt) => `<button type="button" ${attr} aria-pressed="${on}">${txt}</button>`;
-    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${b('data-dqc=""', sel.cat == null || sel.cat === 'fuse', '유형 섞기 · 융합')}${cats.map((c, i) => b(`data-dqc="${i}"`, sel.cat === i, c[0])).join('')}</div>`;
+    const row1 = `<div class="seg dq-cats" role="group" aria-label="큰 틀 고르기">${b('data-dqc=""', sel.cat == null || sel.cat === 'fuse', FUSE_ON[id] ? '유형 섞기 · 융합' : '유형 섞기')}${cats.map((c, i) => b(`data-dqc="${i}"`, sel.cat === i, c[0])).join('')}</div>`;
     const subs = typeof sel.cat === 'number' && cats[sel.cat][1].length > 1 ? cats[sel.cat][1] : null;
     const row2 = subs ? `<div class="seg dq-subs" role="group" aria-label="세부 틀 고르기">${b('data-dqu=""', !sel.sub, '전체')}${subs.map(k => b(`data-dqu="${k}"`, sel.sub === k, DG[k].name)).join('')}</div>` : '';
     return `${boardHead(this)}<div class="toolbar dq-bar">${row1}${row2}</div><div class="crs"><section class="cr sk-pr dq" id="dq-${id}">${dqHTML(id)}</section></div>`;
