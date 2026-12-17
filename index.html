@@ -5467,7 +5467,7 @@ function pqHTML(id) {
     : `<div class="pz-pad num">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(d => `<button type="button" class="pz-k" data-pd="${d}">${d}</button>`).join('')}<button type="button" class="pz-k" data-pd="del">지우기</button></div>`;
   const done = ids.filter(x => s.fill[x] != null).length, ok = s.mark && ids.every(x => s.mark[x] === 'ok');
   const sk = SK[PG[s.k].sk[0]];
-  return `<div class="cr-h"><span class="cr-n">✎</span><h2>평가원식 빈칸 문제</h2><span class="sk-tag">${fh(sk[1])}${PG[s.k].sk.length > 1 ? ' 외' : ''}</span></div>
+  return `<div class="cr-h"><span class="cr-n">✎</span><h2>빈칸 문제</h2><span class="sk-tag">${fh(sk[1])}${PG[s.k].sk.length > 1 ? ' 외' : ''}</span></div>
 <ul class="pz-intro">${p.intro.map(l => `<li>${mixed(l)}</li>`).join('')}</ul>${p.fig ? `<figure class="sk-fig pq-fig">${p.fig}</figure>` : ''}${tbl}
 ${s.shown ? '' : `<p class="pz-hint">? 칸을 눌러 고른 뒤 아래에서 값을 넣는다. (${done} / ${ids.length})</p>`}${pad}
 ${s.mark && !s.shown ? `<p class="pz-res ${ok ? 'ok' : 'no'}">${ok ? '모두 맞았습니다.' : `틀린 칸 ${ids.filter(x => s.mark[x] === 'no').length}개 · 빈칸 ${ids.filter(x => s.fill[x] == null).length}개`}</p>` : ''}
