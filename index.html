@@ -8557,13 +8557,81 @@ DG.dAuxK = { name: '1유전자 1효소 · 이중 돌연변이 · ㉠~㉢ 순서'
 
 /* ---------- 세포와 물질대사: 광호흡 · C₃ · C₄ · CAM을 메뉴에 따로 ----------
    원본은 캘빈회로 화면의 '상세' 탭(광호흡, C₃ · C₄ · CAM)으로만 들어 있어 찾기 어려웠다.
-   같은 그림(photoResp, c4Cam)을 쓰는 화면을 광합성 묶음에 따로 두고, 캘빈회로에서는 그 탭을 뺀다. */
+   광호흡은 RuBP 2분자 기준으로 다시 그려, ATP 2분자가 쓰이는 두 곳(글리세르산 → 3PG, NH₃ 재고정)을 보인다. */
+function photoResp2() {
+  const d = Dia(460, 512);
+  const L = 105, R = 290, G = 392, yC = 6, yP = 214, yM = 406, yE = 508;
+  d.raw(`<rect class="zone lo cpt-g" x="6" y="${yC}" width="448" height="${yP - yC - 6}" rx="14"/><rect class="zone hi" x="6" y="${yP}" width="448" height="${yM - yP - 6}" rx="14"/><rect class="zone lo" x="6" y="${yM}" width="448" height="${yE - yM}" rx="14"/>`);
+  d.text({ x: 446, y: 24, t: '엽록체', cls: 'sub', a: 'end' }).text({ x: 446, y: yP + 18, t: '퍼옥시좀', cls: 'sub', a: 'end' }).text({ x: 446, y: yM + 18, t: '마이토콘드리아', cls: 'sub', a: 'end' });
+  // ① 루비스코: RuBP 2 + O2 2 → 2-포스포글리콜산 2 + 3PG 2
+  d.edge(`M212,44 L${L + 78},44`, { s: [1] });
+  d.edge(`M${L},58 L${L},91.5`, { s: [1] });
+  d.edge(`M${L},74 L${R},74 L${R},91.5`, { s: [1] });
+  d.text({ x: 200, y: 67, t: '루비스코', cls: 'enz', a: 'middle', s: [1] });
+  d.text({ x: R + 64, y: 110, t: '캘빈회로로', cls: 'tiny', a: 'start', s: [1] });
+  // ② 인산기 제거 → 퍼옥시좀: 글리콜산 → 글리옥실산 → 글라이신
+  d.edge(`M${L},120 L${L},${yP + 11.5}`, { s: [2] });
+  d.prod({ at: [L, 168], side: 'L', d: 34, s: [2], items: [{ t: 'P_i', n: 2, k: 'emp', b: false }] });
+  d.edge(`M${L},${yP + 40} L${L},${yP + 91.5}`, { s: [2] });
+  d.prod({ at: [L, yP + 64], side: 'R', d: 40, gap: 26, s: [2], items: [{ t: 'O_2', n: 2, k: 'o2', dir: 'in', b: false }, { t: 'H_2O_2', n: 2, k: 'emp', b: false }] });
+  d.edge(`M${L},${yP + 120} L${L},${yP + 147.5}`, { s: [2] });
+  d.text({ x: L + 10, y: yP + 138, t: '아미노기를 받는다', cls: 'tiny', s: [2] });
+  // ③ 마이토콘드리아: 글라이신 2 → 세린 1 + CO2 1 + NH3 1
+  d.edge(`M${L},${yP + 176} L${L},${yM + 25.5}`, { s: [3] });
+  d.edge(`M${L + 46},${yM + 40} L${R - 34},${yM + 40}`, { s: [3] });
+  d.prod({ at: [196, yM + 40], side: 'D', d: 32, gap: 62, s: [3], items: [{ t: 'CO_2', k: 'co2', b: false }, { t: 'NH_3', k: 'emp', b: false }] });
+  // ④ 세린 → (퍼옥시좀) 글리세르산 → (엽록체) 3PG, ATP ①
+  d.edge(`M${R},${yM + 26} L${R},${yP + 62.5}`, { s: [4] });
+  d.text({ x: R + 10, y: yP + 128, t: '여러 단계', cls: 'tiny', s: [4] });
+  d.edge(`M${R},${yP + 34} L${R},172.5`, { s: [4] });
+  d.prod({ at: [R, 196], side: 'L', d: 26, s: [4], pair: 'ATP → ADP', items: [{ t: 'ATP', k: 'atp', dir: 'in' }, { t: 'ADP', k: 'emp' }] });
+  d.text({ x: R - 78, y: 200, t: 'ATP ①', cls: 'ph-name', a: 'end', s: [4] });
+  // ⑤ NH3 재고정(엽록체): NH3 + 글루탐산 → 글루타민, ATP ②
+  d.edge(`M${196 + 52},${yM + 72} L446,${yM + 72} L446,180 Q446,166 434,166 L${G + 40},166`, { s: [5], cls: 'dash' });
+  d.prod({ at: [G, 166], side: 'D', d: 30, gap: 50, s: [5], pair: 'ATP → ADP', items: [{ t: 'ATP', k: 'atp', dir: 'in' }, { t: 'ADP', k: 'emp' }] });
+  d.text({ x: G, y: 140, t: 'ATP ②', cls: 'ph-name', a: 'middle', s: [5] });
+  d.text({ x: 438, y: yP + 96, t: 'NH₃는 엽록체로', cls: 'tiny', a: 'end', s: [5] });
+  d.text({ x: 438, y: yP + 109, t: '돌아가 다시 고정', cls: 'tiny', a: 'end', s: [5] });
+  // 물질
+  d.rx({ x: 236, y: 44, t: 'O_2', n: 2, k: 'o2', s: [1] });
+  d.node({ x: L, y: 44, t: 'RuBP', c: 5, p: 2, n: 2, s: [1] });
+  d.node({ x: L, y: 106, t: '2-포스포글리콜산', c: 2, p: 1, n: 2, s: [1, 2], b: {} });
+  d.node({ x: R, y: 106, t: '3PG', c: 3, p: 1, n: 2, s: [1] });
+  d.node({ x: L, y: yP + 26, t: '글리콜산', c: 2, n: 2, s: [2], b: {} });
+  d.node({ x: L, y: yP + 106, t: '글리옥실산', c: 2, n: 2, s: [2], b: {} });
+  d.node({ x: L, y: yP + 162, t: '글라이신', c: 2, n: 2, s: [2, 3], b: {} });
+  d.node({ x: L, y: yM + 40, t: '글라이신', c: 2, n: 2, s: [3] });
+  d.node({ x: R, y: yM + 40, t: '세린', c: 3, n: 1, s: [3, 4], b: {} });
+  d.node({ x: R, y: yP + 48, t: '글리세르산', c: 3, n: 1, s: [4], b: {} });
+  d.node({ x: R, y: 158, t: '3PG', c: 3, p: 1, n: 1, s: [4] });
+  d.node({ x: G, y: 166, t: '글루타민', s: [5], b: {} });
+  return {
+    dia: d, legend: ['bead', 'ph'],
+    aria: '광호흡(RuBP 2분자 기준): 루비스코가 RuBP 2분자에 O2를 붙여 3PG 2분자와 2-포스포글리콜산 2분자를 만들고, 2-포스포글리콜산은 퍼옥시좀과 마이토콘드리아를 거쳐 CO2 1분자를 잃고 3PG 1분자로 돌아온다. ATP는 글리세르산이 3PG가 될 때 1분자, NH3를 글루타민으로 다시 고정할 때 1분자, 모두 2분자가 쓰인다.',
+    steps: [
+      { t: '① 루비스코가 O_2와 반응', d: 'RuBP 2분자에 루비스코가 CO_2 대신 O_2 2분자를 붙인다. 그러면 3PG 2분자와 탄소 2개짜리 2-포스포글리콜산 2분자가 생긴다. 3PG 2분자는 바로 캘빈회로로 들어간다.' },
+      { t: '② 엽록체 → 퍼옥시좀', d: '2-포스포글리콜산 2분자는 엽록체에서 인산기가 떨어져 글리콜산 2분자가 되고, 퍼옥시좀으로 옮겨진다. 퍼옥시좀에서 O_2를 써서 글리옥실산이 되고(이때 생긴 H_2O_2는 카탈레이스가 분해한다), 아미노기를 받아 글라이신 2분자가 된다.' },
+      { t: '③ 마이토콘드리아: CO_2와 NH_3가 나온다', d: '글라이신 2분자(탄소 4개)가 세린 1분자(탄소 3개)가 되면서 CO_2 1분자와 NH_3 1분자가 떨어져 나온다. 고정했던 탄소 하나를 여기서 CO_2로 잃는다.' },
+      { t: '④ 3PG로 되돌아옴 — ATP ①', d: '세린은 퍼옥시좀에서 여러 단계를 거쳐 글리세르산 1분자가 되고, 엽록체에서 *ATP 1분자*를 써서 3PG 1분자가 되어 캘빈회로로 돌아간다.', g: { atp: 1 } },
+      { t: '⑤ NH_3 다시 고정 — ATP ②', d: '③에서 나온 NH_3 1분자는 독성이 있어 그대로 두지 않는다. 엽록체로 옮겨져 글루탐산과 결합해 글루타민이 되는데, 이때 *ATP 1분자*가 쓰인다. 글루타민은 다시 글루탐산이 되어 ②의 아미노기 공급에 쓰인다.', g: { atp: 1 } },
+    ],
+    tally: { head: '쓴 양 · RuBP 2분자 기준', keys: [['atp', '쓴 ATP', 'atp']] },
+    notes: [
+      'RuBP 2분자당 *ATP 2분자*를 쓴다: 글리세르산 → 3PG에서 1분자, NH_3를 글루타민으로 다시 고정할 때 1분자.',
+      '탄소 셈: RuBP 2분자(C 10개) → 3PG 2분자(C 6개)는 바로 캘빈회로로, 2-포스포글리콜산 2분자(C 4개)는 3PG 1분자(C 3개) + CO_2 1분자(C 1개)로. 결국 *3PG 3분자와 CO_2 1분자*가 된다.',
+      '같은 RuBP 2분자가 CO_2와 반응했다면 3PG 4분자가 생긴다. 광호흡에서는 3PG가 1분자 적고, 그 1분자를 되찾는 데 ATP를 더 쓴다.',
+      '광호흡은 빛이 있을 때 O_2를 쓰고 CO_2를 내지만, *ATP를 만들지 않고 오히려 쓴다*. *덥고 건조*하면 기공이 닫혀 잎 속 CO_2는 줄고 O_2는 늘어나 광호흡이 늘어난다.',
+      '심화: 글라이신 → 세린에서 NADH가 생기고 세린 → 글리세르산에서 NADH가 쓰여 서로 상쇄된다. NH_3 재고정에는 ATP 말고도 환원된 페레독신이 쓰인다.',
+    ],
+    tip: 'ATP 2분자 = ④ 글리세르산 인산화 1 + ⑤ NH₃ 재고정 1. 탄소는 C 10 → 3PG 3분자(C 9) + CO₂ 1분자(C 1).',
+  };
+}
 BOARDS.photoresp = {
   id: 'photoresp', nav: '광호흡 · C₄ · CAM', title: '광호흡 · C₃ · C₄ · CAM 식물', group: '광합성', place: '엽록체 · 퍼옥시좀 · 마이토콘드리아',
-  lead: '루비스코가 CO_2 대신 O_2를 RuBP에 붙이면 광호흡이 일어나 고정한 탄소 일부를 CO_2로 잃는다. C₄ 식물과 CAM 식물은 루비스코 주변의 CO_2 농도를 높여 광호흡을 줄인다.',
+  lead: '루비스코가 CO_2 대신 O_2를 RuBP에 붙이면 광호흡이 일어난다. RuBP 2분자당 CO_2 1분자를 잃고 ATP 2분자를 쓴다. C₄ 식물과 CAM 식물은 루비스코 주변의 CO_2 농도를 높여 광호흡을 줄인다.',
   legend: ['bead', 'ph'],
   variants: [{ id: 'photoresp', label: '광호흡' }, { id: 'c4', label: 'C₃ · C₄ · CAM' }],
-  build(ctx) { return ctx.v === 'c4' ? c4Cam(ctx) : photoResp(ctx); },
+  build(ctx) { return ctx.v === 'c4' ? c4Cam(ctx) : photoResp2(ctx); },
 };
 BOARDS.calvin.fullVariants = undefined;
 
