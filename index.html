@@ -8555,13 +8555,25 @@ DG.dAuxK = { name: '1유전자 1효소 · 이중 돌연변이 · ㉠~㉢ 순서'
   return null;
 } };
 
+/* ---------- 세포와 물질대사: 광호흡 · C₃ · C₄ · CAM을 메뉴에 따로 ----------
+   원본은 캘빈회로 화면의 '상세' 탭(광호흡, C₃ · C₄ · CAM)으로만 들어 있어 찾기 어려웠다.
+   같은 그림(photoResp, c4Cam)을 쓰는 화면을 광합성 묶음에 따로 두고, 캘빈회로에서는 그 탭을 뺀다. */
+BOARDS.photoresp = {
+  id: 'photoresp', nav: '광호흡 · C₄ · CAM', title: '광호흡 · C₃ · C₄ · CAM 식물', group: '광합성', place: '엽록체 · 퍼옥시좀 · 마이토콘드리아',
+  lead: '루비스코가 CO_2 대신 O_2를 RuBP에 붙이면 광호흡이 일어나 고정한 탄소 일부를 CO_2로 잃는다. C₄ 식물과 CAM 식물은 루비스코 주변의 CO_2 농도를 높여 광호흡을 줄인다.',
+  legend: ['bead', 'ph'],
+  variants: [{ id: 'photoresp', label: '광호흡' }, { id: 'c4', label: 'C₃ · C₄ · CAM' }],
+  build(ctx) { return ctx.v === 'c4' ? c4Cam(ctx) : photoResp(ctx); },
+};
+BOARDS.calvin.fullVariants = undefined;
+
 /* 화면 전환, 단계 보기, 빈칸 풀이 */
 /* 단원: 세포와 물질대사(세포호흡 · 광합성) / 생물의 유전(코돈표). 단원마다 목록이 따로다 */
 const NAVS = {
   meta: [
   ['시작', ['home']],
   ['세포호흡', ['mito', 'glycolysis', 'tca', 'oxphos', 'fermentation', 'substrate']],
-  ['광합성', ['chloroplast', 'light', 'calvin']],
+  ['광합성', ['chloroplast', 'light', 'calvin', 'photoresp']],
   ['정리', ['compare', 'ledger', 'ox']],
 ],
   gene: [
